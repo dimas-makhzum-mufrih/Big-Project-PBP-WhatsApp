@@ -1078,7 +1078,7 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
     window.NgumpulPapan = {
-        MIME: MIME, kartu: kartu, buka: buka, tutup: tutup, menuGrup: menuGrup, mulaiBuat: mulaiBuat,
+        MIME: MIME, kartu: kartu, buka: buka, tutup: tutup, menuGrup: menuGrup, buatGrup: buatGrup, mulaiBuat: mulaiBuat,
         ringkas: function (id, nama) { return 'Papan gambar: ' + (nama || (bacaMeta(id) || {}).nama || ''); },
         meta: bacaMeta,
         _jumlahTampil: function () { return P ? (P.kotor && bangunLayer(), P.tampil.length) : 0; }

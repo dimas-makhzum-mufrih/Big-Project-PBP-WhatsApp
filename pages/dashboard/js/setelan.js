@@ -9,19 +9,22 @@ const PACK_BARU = [
         ]
     },
     {
-        id: 'cosmos', judul: 'Cosmos', ket: 'Gelap berbintang, ada bintang jatuh \u00b7 3 tema',
+        id: 'cosmos', judul: 'Andromeda', ket: 'Galaksi, planet asing, dan lubang hitam \u00b7 5 tema',
         tema: [
+            ['proximaterra', 'Proxima Terra', 'Planet bercincin, dua matahari, UI kaca'],
+            ['eventhorizon', 'Event Horizon', 'Lubang hitam, cakram dan garis merah'],
             ['nebula', 'Nebula', 'Awan ungu, latar mengikuti kursor'],
             ['supernova', 'Supernova', 'Magenta menyala, bubble berpendar'],
             ['stardust', 'Stardust', 'Debu bintang emas yang berkelip']
         ]
     },
     {
-        id: 'bunga', judul: 'Bunga', ket: 'Terang, ada hiasan tanaman \u00b7 3 tema',
+        id: 'bunga', judul: 'Bunga', ket: 'Hiasan tanaman, ada kunang-kunang \u00b7 4 tema',
         tema: [
             ['lavender', 'Lavender Field', 'Hamparan lavender, kelopak jatuh'],
             ['sunflower', 'Sunflower', 'Bunga menghadap matahari sesuai jam'],
-            ['lotus', 'Lotus Pond', 'Kolam teratai, riak saat kirim']
+            ['lotus', 'Lotus Pond', 'Kolam teratai, riak saat kirim'],
+            ['wisteriadusk', 'Wisteria Dusk', 'Wisteria senja, kunang-kunang beterbangan']
         ]
     },
     {
@@ -63,6 +66,7 @@ function bangunTemaBaru() {
     const daftarSatu = single.querySelector('.tema-daftar-satu');
     if (daftarSatu) {
         daftarSatu.insertAdjacentHTML('beforeend',
+            htmlKartuTema('liquidglass', 'Liquid Glass', 'Kaca cair bening, gradasi bergerak, UI modern', false) +
             htmlKartuTema('goldenhour', 'Golden Hour', 'Langit berganti lima fase, halus mengikuti jam', false) +
             '<div class="sky-cycle" id="panel-golden" hidden>' +
             '<div class="sky-cycle-kepala"><b>Golden Hour</b><small id="golden-status"></small></div>' +

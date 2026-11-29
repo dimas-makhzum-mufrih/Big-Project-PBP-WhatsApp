@@ -55,6 +55,8 @@
     return result;
   }
   async function tampilkan(file, preview = false) {
+    if (file && file.mime === 'application/x-ngumpul-kartu' && window.NgumpulLampiran && file.data)
+      return window.NgumpulLampiran.kartuGrup(file);
     if (file && file.mime === 'application/x-ngumpul-papan' && window.NgumpulPapan)
       return window.NgumpulPapan.kartu({ id: file.papanId, nama: file.papanNama });
     const link = document.createElement("a");

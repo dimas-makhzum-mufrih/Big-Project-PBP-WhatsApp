@@ -54,3 +54,8 @@ html[data-theme="pastelparty"] .lmp-dlg { border: 3px solid var(--tinta, #3b2d4f
 html[data-theme="pastelparty"] .lmp-btn, html[data-theme="pastelparty"] .lmp-input, html[data-theme="pastelparty"] .lmp-opsi-btn { border: 2px solid var(--tinta, #3b2d4f); }
 html[data-theme="gameboy"] .lmp-dlg, html[data-theme="gameboy"] .lmp-btn, html[data-theme="gameboy"] .lmp-input, html[data-theme="gameboy"] .lmp-opsi-btn, html[data-theme="gameboy"] .lmp-tglbox, html[data-theme="gameboy"] .lmp-av, html[data-theme="gameboy"] .lmp-ikonbtn { border-radius: 0; }
 html[data-theme="terminal"] .lmp-dlg, html[data-theme="terminal"] .lmp-btn, html[data-theme="terminal"] .lmp-input, html[data-theme="terminal"] .lmp-opsi-btn { border-radius: 2px; font-family: "Courier New", monospace; }
+/* popover "+" di chat grup (memakai grid .lampiran-item yang sama dengan chat pribadi) */
+.lmp-gpop { position: fixed; z-index: 6400; width: min(420px, calc(100vw - 16px)); padding: 14px 8px 6px; border-radius: 16px; background: var(--bg-putih, #fff); color: var(--teks-gelap, #1b1f24); border: 1px solid var(--border-warna, #e2e5ea); box-shadow: 0 14px 40px rgba(0,0,0,.28); }
+.lmp-gpop .lampiran-grid { padding: 0; }
+html[data-theme="pastelparty"] .lmp-gpop { border: 3px solid var(--tinta, #3b2d4f); box-shadow: 5px 5px 0 var(--tinta, #3b2d4f); }
+.lmp-bungkus { max-width: 100%; }

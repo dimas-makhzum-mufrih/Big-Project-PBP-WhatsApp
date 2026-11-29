@@ -2848,10 +2848,22 @@
     }
   };
   $("ruang-lampiran").onclick = (e) =>
-    window.NgumpulPapan
-      ? window.NgumpulPapan.menuGrup(e.currentTarget, () => $("ruang-files").click())
-      : $("ruang-files").click();
+    window.NgumpulLampiran
+      ? window.NgumpulLampiran.menuGrup(e.currentTarget)
+      : window.NgumpulPapan
+        ? window.NgumpulPapan.menuGrup(e.currentTarget, () => $("ruang-files").click())
+        : $("ruang-files").click();
   window.NgumpulGrupPapan = {
+    bukaBerkas: (accept) => {
+      const input = $("ruang-files");
+      if (accept) input.accept = accept; else input.removeAttribute("accept");
+      input.click();
+    },
+    tambahBerkas: (files) => {
+      if (files.some((f) => f.size > 25 * 1024 * 1024)) return toast("Ukuran setiap berkas maksimal 25 MB.");
+      attachments.set(key(), { files: [...(attachments.get(key())?.files || []), ...files] });
+      renderPreview().catch(error);
+    },
     konteks: () => (gid && cid && group && !group.keluar ? { gid, cid, anggotaIds: [...group.anggotaIds] } : null),
     kirim: async (lampiran) => {
       const id = gid, channel = cid;

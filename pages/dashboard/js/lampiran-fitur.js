@@ -46,6 +46,23 @@
   }
   const namaAkun = (id) => String(id) === String(userAktif.id) ? 'Kamu' : ((typeof getProfil === 'function' && getProfil(id).nama) || (getUserById(id) || {}).nama || 'Pengguna');
 
+  const PRIBADI = { ok: () => bisaKirim(), kirim: (l) => kirim(l) };
+  // Konteks grup: mengirim kartu sebagai lampiran bermime khusus; keadaan (suara/RSVP) disimpan per kartu (kid)
+  const MIME_KARTU = 'application/x-ngumpul-kartu';
+  const konteksGrup = () => (window.NgumpulGrupPapan && NgumpulGrupPapan.konteks()) || null;
+  const GRUP = {
+    ok: () => { if (konteksGrup()) return true; toast('Buka channel teks dulu.'); return false; },
+    kirim: async (l) => {
+      const kid = 'k' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      const nama = { polling: 'Polling: ' + l.tanya, kontak: 'Kontak: ' + l.nama, acara: 'Acara: ' + l.judul }[l.jenis] || 'Lampiran';
+      try { await NgumpulGrupPapan.kirim({ nama, mime: MIME_KARTU, kid, data: l, ukuran: 0 }); return true; }
+      catch (e) { toast((e && e.message) || 'Gagal mengirim.'); return false; }
+    },
+  };
+  const KUNCI_KARTU = 'ngumpul_kartu_grup:';
+  const bacaKartu = (kid) => { try { return JSON.parse(localStorage.getItem(KUNCI_KARTU + kid)) || {}; } catch (e) { return {}; } };
+  const tulisKartu = (kid, o) => { try { localStorage.setItem(KUNCI_KARTU + kid, JSON.stringify(o)); } catch (e) { } };
+
   // ---------- dialog generik ----------
   function dialog(judul, isi, { simpan = 'Kirim', onSimpan } = {}) {
     const d = el('dialog', 'lmp-dlg');
@@ -80,8 +97,8 @@
   const tipeBerkas = (n) => (String(n).split('.').pop() || '').slice(0, 4).toUpperCase();
 
   // ---------- KAMERA ----------
-  async function bukaKamera() {
-    if (!bisaKirim()) return;
+  async function bukaKamera(ctx = PRIBADI) {
+    if (!ctx.ok()) return;
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return toast('Browser ini tidak mendukung kamera (perlu HTTPS atau localhost).');
     let stream;
     try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false }); }
@@ -93,15 +110,15 @@
       const c = el('canvas'); c.width = v.videoWidth; c.height = v.videoHeight; c.getContext('2d').drawImage(v, 0, 0);
       const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.9));
       const file = new File([blob], 'kamera-' + Date.now() + '.jpg', { type: 'image/jpeg' });
-      setTimeout(() => tambahFileKeAntrean([file]), 50);
+      setTimeout(() => (ctx === PRIBADI ? tambahFileKeAntrean([file]) : NgumpulGrupPapan.tambahBerkas([file])), 50);
     } });
     h.d.addEventListener('close', () => stream.getTracks().forEach(t => t.stop()));
     new MutationObserver((m, ob) => { if (!h.d.isConnected) { stream.getTracks().forEach(t => t.stop()); ob.disconnect(); } }).observe(document.body, { childList: true });
   }
 
   // ---------- KONTAK ----------
-  function bukaKontak() {
-    if (!bisaKirim()) return;
+  function bukaKontak(ctx = PRIBADI) {
+    if (!ctx.ok()) return;
     let daftar = [];
     try { daftar = NgumpulKontakData.list(userAktif.id) || []; } catch (e) { }
     const isi = el('div', 'lmp-pilih'), cari = input('search', 'Cari kontak...'); cari.className += ' lmp-cari';
@@ -120,13 +137,13 @@
     dialog('Kirim kontak', isi, { onSimpan: () => {
       if (!dipilih) { toast('Pilih satu kontak dulu.'); return false; }
       const u = (getUsers() || []).find(x => samakanHp(x.hp, dipilih.phone));
-      kirim({ jenis: 'kontak', nama: dipilih.name || dipilih.phone, phone: dipilih.phone, userId: u ? u.id : null });
+      ctx.kirim({ jenis: 'kontak', nama: dipilih.name || dipilih.phone, phone: dipilih.phone, userId: u ? u.id : null });
     } });
   }
 
   // ---------- POLLING ----------
-  function bukaPolling() {
-    if (!bisaKirim()) return;
+  function bukaPolling(ctx = PRIBADI) {
+    if (!ctx.ok()) return;
     const isi = el('div', 'lmp-isi'), tanya = input('text', 'Tanyakan sesuatu...', 120), kotak = el('div', 'lmp-opsi'), tambah = el('button', 'lmp-btn lmp-tambah', '+ Tambah opsi'), banyak = el('input'); tambah.type = 'button'; banyak.type = 'checkbox';
     const barisOpsi = (ph) => { const i = input('text', ph, 60); i.className += ' lmp-opsi-in'; return i; };
     kotak.append(barisOpsi('Opsi 1'), barisOpsi('Opsi 2'));
@@ -138,15 +155,15 @@
       if (!q) { toast('Isi pertanyaannya dulu.'); tanya.focus(); return false; }
       if (opsi.length < 2) { toast('Minimal 2 opsi.'); return false; }
       if (new Set(opsi.map(o => o.toLowerCase())).size !== opsi.length) { toast('Ada opsi yang sama.'); return false; }
-      kirim({ jenis: 'polling', tanya: q, opsi, banyak: banyak.checked, suara: {} });
+      ctx.kirim({ jenis: 'polling', tanya: q, opsi, banyak: banyak.checked, suara: {} });
     } });
     setTimeout(() => tanya.focus(), 30);
   }
 
   // ---------- ACARA ----------
   const fmtTgl = (t) => { try { return new Date(t + 'T00:00').toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return t; } };
-  function bukaAcara() {
-    if (!bisaKirim()) return;
+  function bukaAcara(ctx = PRIBADI) {
+    if (!ctx.ok()) return;
     const isi = el('div', 'lmp-isi'), judul = input('text', 'Nama acara', 80), tgl = input('date'), jam = input('time'), tempat = input('text', 'Lokasi (opsional)', 100), ket = el('textarea', 'lmp-input'); ket.rows = 3; ket.placeholder = 'Keterangan (opsional)'; ket.maxLength = 300;
     const hariIni = new Date(); tgl.min = hariIni.getFullYear() + '-' + String(hariIni.getMonth() + 1).padStart(2, '0') + '-' + String(hariIni.getDate()).padStart(2, '0');
     const baris = el('div', 'lmp-dua'); baris.append(medan('Tanggal', tgl), medan('Jam', jam));
@@ -154,7 +171,7 @@
     dialog('Buat acara', isi, { onSimpan: () => {
       if (!judul.value.trim()) { toast('Nama acara wajib diisi.'); judul.focus(); return false; }
       if (!tgl.value) { toast('Pilih tanggalnya dulu.'); tgl.focus(); return false; }
-      kirim({ jenis: 'acara', judul: judul.value.trim(), tanggal: tgl.value, jam: jam.value || '', tempat: tempat.value.trim(), ket: ket.value.trim(), rsvp: {} });
+      ctx.kirim({ jenis: 'acara', judul: judul.value.trim(), tanggal: tgl.value, jam: jam.value || '', tempat: tempat.value.trim(), ket: ket.value.trim(), rsvp: {} });
     } });
     setTimeout(() => judul.focus(), 30);
   }
@@ -167,7 +184,7 @@
   }
 
   // ---------- kartu di dalam bubble ----------
-  function kartu(item) {
+  function kartu(item, ubah = ubahLampiran) {
     const l = item.lampiran, k = el('div', 'lmp-kartu lmp-' + l.jenis);
     if (l.jenis === 'dokumen') {
       k.innerHTML = '<span class="lmp-ikon-doc">' + ik('file', 22) + '<i>' + esc(tipeBerkas(l.nama)) + '</i></span><span class="lmp-teks"><b title="' + esc(l.nama) + '">' + esc(l.nama) + '</b><small>' + ukuran(l.ukuran || 0) + '</small></span>';
@@ -195,7 +212,7 @@
         const jml = Object.values(suara).filter(a => a.includes(i)).length, persen = total ? Math.round(jml / total * 100) : 0;
         const b = el('button', 'lmp-opsi-btn' + (milik.includes(i) ? ' dipilih' : '')); b.type = 'button'; b.setAttribute('aria-pressed', String(milik.includes(i)));
         b.innerHTML = '<span class="lmp-bar" style="width:' + persen + '%"></span><span class="lmp-cekbul">' + (milik.includes(i) ? '✓' : '') + '</span><span class="lmp-o">' + esc(o) + '</span><span class="lmp-n">' + jml + '</span>';
-        b.onclick = () => ubahLampiran(item.id, (x) => {
+        b.onclick = () => ubah(item.id, (x) => {
           x.suara = x.suara || {}; let a = (x.suara[userAktif.id] || []).slice();
           if (a.includes(i)) a = a.filter(n => n !== i); else a = x.banyak ? a.concat(i) : [i];
           if (a.length) x.suara[userAktif.id] = a; else delete x.suara[userAktif.id];
@@ -208,7 +225,7 @@
       k.innerHTML = '<div class="lmp-acara-kepala"><span class="lmp-tglbox"><b>' + esc(new Date(l.tanggal + 'T00:00').getDate() || '') + '</b><i>' + esc(new Date(l.tanggal + 'T00:00').toLocaleDateString('id-ID', { month: 'short' })) + '</i></span><span class="lmp-teks"><b>' + esc(l.judul) + '</b><small>' + esc(fmtTgl(l.tanggal) + (l.jam ? ' · ' + l.jam : '')) + '</small></span></div>' +
         (l.tempat ? '<p class="lmp-baris-info">' + ik('tempat', 15) + esc(l.tempat) + '</p>' : '') + (l.ket ? '<p class="lmp-ket">' + esc(l.ket) + '</p>' : '');
       const a = el('div', 'lmp-aksi-kartu');
-      [['ya', 'Ikut'], ['tidak', 'Tidak']].forEach(([v, t]) => { const b = el('button', 'lmp-btn' + (saya === v ? ' lmp-utama' : ''), t); b.type = 'button'; b.setAttribute('aria-pressed', String(saya === v)); b.onclick = () => ubahLampiran(item.id, (x) => { x.rsvp = x.rsvp || {}; if (x.rsvp[userAktif.id] === v) delete x.rsvp[userAktif.id]; else x.rsvp[userAktif.id] = v; }); a.append(b); });
+      [['ya', 'Ikut'], ['tidak', 'Tidak']].forEach(([v, t]) => { const b = el('button', 'lmp-btn' + (saya === v ? ' lmp-utama' : ''), t); b.type = 'button'; b.setAttribute('aria-pressed', String(saya === v)); b.onclick = () => ubah(item.id, (x) => { x.rsvp = x.rsvp || {}; if (x.rsvp[userAktif.id] === v) delete x.rsvp[userAktif.id]; else x.rsvp[userAktif.id] = v; }); a.append(b); });
       const kal = el('button', 'lmp-btn', 'Kalender'); kal.type = 'button'; kal.title = 'Tambahkan ke kalender (.ics)'; kal.onclick = () => unduhIcs(l); a.append(kal);
       k.append(a);
       if (ya.length || tdk.length) k.append(el('small', 'lmp-sub', (ya.length ? 'Ikut: ' + ya.map(namaAkun).join(', ') : '') + (ya.length && tdk.length ? ' · ' : '') + (tdk.length ? 'Tidak: ' + tdk.map(namaAkun).join(', ') : '')));
@@ -237,6 +254,46 @@
       }, true);
     }
   }
-  window.NgumpulLampiran = { kartu, ringkas };
+  // kartu untuk pesan grup: data statis dari lampiran, suara/RSVP dari penyimpanan per kartu
+  function kartuGrup(att) {
+    const kid = att.kid, tampung = el('div', 'lmp-bungkus');
+    tampung.dataset.kid = kid;
+    const ubah = (_id, fn) => { const st = bacaKartu(kid); fn(st); tulisKartu(kid, st); gambar(); };
+    function gambar() {
+      const st = bacaKartu(kid), l = Object.assign({}, att.data, { suara: st.suara || {}, rsvp: st.rsvp || {} });
+      tampung.replaceChildren(kartu({ id: kid, lampiran: l }, ubah));
+    }
+    gambar(); tampung._gambar = gambar;
+    return tampung;
+  }
+  window.addEventListener('storage', (e) => {
+    if (!e.key || !e.key.startsWith(KUNCI_KARTU)) return;
+    const kid = e.key.slice(KUNCI_KARTU.length);
+    document.querySelectorAll('.lmp-bungkus').forEach(n => { if (n.dataset.kid === kid && n._gambar) n._gambar(); });
+  });
+  function menuGrup(tombol) {
+    const lama = document.querySelector('.lmp-gpop'); if (lama) { lama.remove(); return; }
+    const sumber = document.querySelector('#panel-lampiran .lampiran-grid'); if (!sumber) return;
+    const p = el('div', 'lmp-gpop'); p.setAttribute('role', 'menu');
+    const grid = sumber.cloneNode(true); grid.removeAttribute('id'); p.append(grid);
+    document.body.append(p);
+    const rc = tombol.getBoundingClientRect(), lebar = p.offsetWidth;
+    p.style.left = Math.max(8, Math.min(rc.left, innerWidth - lebar - 8)) + 'px'; p.style.top = Math.max(8, rc.top - p.offsetHeight - 8) + 'px';
+    const bersih = () => { p.remove(); document.removeEventListener('mousedown', luar, true); document.removeEventListener('keydown', kunci, true); };
+    const luar = (e) => { if (!p.contains(e.target) && !tombol.contains(e.target)) bersih(); };
+    const kunci = (e) => { if (e.key === 'Escape') bersih(); };
+    document.addEventListener('mousedown', luar, true); document.addEventListener('keydown', kunci, true);
+    const aksi = {
+      'lampir-dokumen': () => NgumpulGrupPapan.bukaBerkas(''), 'lampir-media': () => NgumpulGrupPapan.bukaBerkas('image/*,video/*'),
+      'lampir-kamera': () => bukaKamera(GRUP), 'lampir-kontak': () => bukaKontak(GRUP), 'lampir-polling': () => bukaPolling(GRUP), 'lampir-acara': () => bukaAcara(GRUP),
+      'lampir-papan': () => window.NgumpulPapan && NgumpulPapan.buatGrup(),
+    };
+    p.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-fitur]'); if (!b) return;
+      bersih(); const f = b.dataset.fitur; if (aksi[f]) aksi[f]();
+    });
+    const pertama = p.querySelector('button'); if (pertama) pertama.focus();
+  }
+  window.NgumpulLampiran = { kartu, kartuGrup, menuGrup, ringkas, MIME_KARTU };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pasang); else pasang();
 })();

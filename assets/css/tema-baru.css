@@ -1,0 +1,220 @@
+/* HASIL OTOMATIS dari gen/baru.in + build_baru.py. Ubah sumbernya lalu jalankan ulang. Dimuat theme.js untuk tema baru. */
+
+/* proxima */
+html[data-theme="proximaterra"] {
+    --bg:#06121a; --kotak:#0c1f2b; --teks:#e8fbf6; --abu:#8fb8b8; --garis:#17394a;
+    --hijau:#2ee6c8; --hijau-tua:#1fc4aa; --warna-utama:#2ee6c8; --warna-utama-hover:#1fc4aa; --warna-tipis:#0f2f3a; --aksen-teks:#6ff2da;
+    --bg-putih:#0c1f2b; --bg-abu-terang:#06121a; --bg-abu-input:#0f2a38;
+    --teks-gelap:#e8fbf6; --teks-redup:#8fb8b8; --teks-di-utama:#04211c; --teks-kontras:#04211c; --teks-header:#e8fbf6; --header-bg:#0b2a38;
+    --bub-kirim:#14594f; --bub-terima:#0c1f2b; --teks-bubble:#e8fbf6;
+    --border-warna:#17394a; --bg-chat:#07151d; --notif-bg:#031016;
+    --merah:#ff7b6b; --merah-tipis:#3a2528; --bg-hover-merah:#3a2528; --overlay:rgba(0,0,0,.7);
+    --bayangan-dropdown:0 8px 24px rgba(0,0,0,.38); --bg-hover-header:rgba(255,255,255,.12);
+    --grad-header:linear-gradient(110deg,#0b3a4a,#1a8f8a 55%,#ffb454);
+}
+
+/* horizon */
+html[data-theme="eventhorizon"] {
+    --bg:#000000; --kotak:#0a0405; --teks:#f3e9e7; --abu:#a88c88; --garis:#3a0d0b;
+    --hijau:#ff2d1f; --hijau-tua:#d91f14; --warna-utama:#ff2d1f; --warna-utama-hover:#d91f14; --warna-tipis:#1c0505; --aksen-teks:#ff6a55;
+    --bg-putih:#0a0405; --bg-abu-terang:#000000; --bg-abu-input:#120606;
+    --teks-gelap:#f3e9e7; --teks-redup:#a88c88; --teks-di-utama:#1a0000; --teks-kontras:#1a0000; --teks-header:#ffe7e3; --header-bg:#000000;
+    --bub-kirim:#240606; --bub-terima:#0a0505; --teks-bubble:#ffeae6;
+    --border-warna:#3a0d0b; --bg-chat:#000000; --notif-bg:#000000;
+    --merah:#ff7b6b; --merah-tipis:#3a2528; --bg-hover-merah:#3a2528; --overlay:rgba(0,0,0,.7);
+    --bayangan-dropdown:0 8px 24px rgba(0,0,0,.38); --bg-hover-header:rgba(255,255,255,.12);
+    --grad-header:linear-gradient(90deg,#000,#1a0505 70%,#3a0a07);
+}
+
+/* wisteria */
+html[data-theme="wisteriadusk"] {
+    --bg:#120d24; --kotak:#1c1536; --teks:#f1eaff; --abu:#b2a3d6; --garis:#2f2459;
+    --hijau:#b69cff; --hijau-tua:#9b7fe8; --warna-utama:#b69cff; --warna-utama-hover:#9b7fe8; --warna-tipis:#261c4a; --aksen-teks:#cdbaff;
+    --bg-putih:#1c1536; --bg-abu-terang:#120d24; --bg-abu-input:#231a45;
+    --teks-gelap:#f1eaff; --teks-redup:#b2a3d6; --teks-di-utama:#140c2b; --teks-kontras:#140c2b; --teks-header:#f6f0ff; --header-bg:#3a2a7a;
+    --bub-kirim:#4a3790; --bub-terima:#1c1536; --teks-bubble:#f1eaff;
+    --border-warna:#2f2459; --bg-chat:#100b20; --notif-bg:#08051a;
+    --merah:#ff7b6b; --merah-tipis:#3a2528; --bg-hover-merah:#3a2528; --overlay:rgba(0,0,0,.7);
+    --bayangan-dropdown:0 8px 24px rgba(0,0,0,.38); --bg-hover-header:rgba(255,255,255,.12);
+    --grad-header:linear-gradient(110deg,#3a2a7a,#7a5ad0 60%,#b69cff);
+}
+
+/* liquidglass */
+html[data-theme="liquidglass"] {
+    --bg:#e9eefc; --kotak:#f6f8ff; --teks:#1d2440; --abu:#6a7396; --garis:#d5ddf5;
+    --hijau:#5b7cff; --hijau-tua:#4561e6; --warna-utama:#5b7cff; --warna-utama-hover:#4561e6; --warna-tipis:#e1e8ff; --aksen-teks:#3a55d6;
+    --bg-putih:#f6f8ff; --bg-abu-terang:#e9eefc; --bg-abu-input:#eef2ff;
+    --teks-gelap:#1d2440; --teks-redup:#6a7396; --teks-di-utama:#ffffff; --teks-kontras:#ffffff; --teks-header:#ffffff; --header-bg:#5b7cff;
+    --bub-kirim:#dfe6ff; --bub-terima:#ffffff; --teks-bubble:#1d2440;
+    --border-warna:#d5ddf5; --bg-chat:#e6ecfb; --notif-bg:#1d2440;
+    --overlay:rgba(40,30,50,.5);
+    --grad-header:linear-gradient(110deg,#6b8bff,#a07bff 55%,#ff8fd0);
+}
+
+/* =====================================================================
+   TEMA BARU: Proxima Terra, Event Horizon (pack Andromeda), Wisteria Dusk (Bunga), Liquid Glass (Single)
+   Token: [x] = hiasan Penuh/Ringan, [@x] = hanya Penuh (ada gerak). Sumber: gen/baru.in
+   ===================================================================== */
+
+/* ================== PROXIMA TERRA: planet asing, dua matahari, UI kaca ================== */
+html[data-theme="proximaterra"]:not([data-hiasan="polos"]) { font-family: "Inter", "Segoe UI", system-ui, sans-serif; --amber: #ffb454; }
+html[data-theme="proximaterra"]:not([data-hiasan="polos"]) .active-chat-room { background: radial-gradient(120% 80% at 85% 0%, #0f3a44 0%, transparent 55%), radial-gradient(90% 70% at 0% 100%, #2a1a34 0%, transparent 60%), #06121a; }
+html[data-theme="proximaterra"]:not([data-hiasan="polos"]) .header-kiri, html[data-theme="proximaterra"]:not([data-hiasan="polos"]) .active-chat-header { background: linear-gradient(110deg, #0b3a4a, #137f80 60%, #c98a3a); border-bottom: 0; box-shadow: 0 1px 0 rgba(255,180,84,.45), 0 8px 24px rgba(0,0,0,.35); }
+html[data-theme="proximaterra"]:not([data-hiasan="polos"]) .chat-card { width: auto; box-sizing: border-box; margin: 4px 8px; border-radius: 16px; border: 1px solid rgba(46,230,200,.14); background: rgba(14,38,50,.55); backdrop-filter: blur(8px); transition: transform .18s, box-shadow .18s, border-color .18s; }
+html[data-theme="proximaterra"]:not([data-hiasan="polos"]) .chat-card:hover { transform: translateY(-1px); border-color: rgba(46,230,200,.4); box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+html[data-theme="proximaterra"]:not([data-hiasan="polos"]) .chat-card.aktif { border-color: #2ee6c8; background: linear-gradient(100deg, rgba(46,230,200,.2), rgba(255,180,84,.1)); box-shadow: 0 0 0 1px rgba(46,230,200,.35), 0 8px 22px rgba(46,230,200,.12); }
+html[data-theme="proximaterra"]:not([data-hiasan="polos"]) .circle-avatar { box-shadow: 0 0 0 2px #06121a, 0 0 0 3.5px #2ee6c8; }
+html[data-theme="proximaterra"]:not([data-hiasan="polos"]) .chat-bubble { border-radius: 18px 18px 18px 6px; border: 1px solid rgba(46,230,200,.18); backdrop-filter: blur(6px); }
+html[data-theme="proximaterra"]:not([data-hiasan="polos"]) .chat-bubble.terima { background: rgba(14,38,50,.78); }
+html[data-theme="proximaterra"]:not([data-hiasan="polos"]) .chat-bubble.kirim { border-radius: 18px 18px 6px 18px; border: 0; background: linear-gradient(135deg, #14756b, #1b9e8c 60%, #3aa7a0); box-shadow: 0 4px 18px rgba(46,230,200,.22); }
+html[data-theme="proximaterra"]:not([data-hiasan="polos"]) .tab.aktif { border-image: linear-gradient(90deg, #2ee6c8, #ffb454) 1; }
+html[data-theme="proximaterra"]:not([data-hiasan="polos"]) .active-chat-footer { background: rgba(7,24,32,.85); border-top: 1px solid rgba(46,230,200,.16); backdrop-filter: blur(10px); }
+html[data-theme="proximaterra"]:not([data-hiasan="polos"]) .chat-input-field, html[data-theme="proximaterra"]:not([data-hiasan="polos"]) .search-bar-input { border-radius: 999px; border: 1px solid rgba(46,230,200,.2); }
+html[data-theme="proximaterra"]:not([data-hiasan="polos"]) .chat-input-field:focus, html[data-theme="proximaterra"]:not([data-hiasan="polos"]) .search-bar-input:focus { border-color: #2ee6c8; box-shadow: 0 0 0 3px rgba(46,230,200,.18); outline: 0; }
+html[data-theme="proximaterra"]:not([data-hiasan="polos"]) .send-action-btn, html[data-theme="proximaterra"]:not([data-hiasan="polos"]) .btn-mic { background: linear-gradient(135deg, #2ee6c8, #ffb454); color: #04211c; border-radius: 50%; box-shadow: 0 0 16px rgba(46,230,200,.4); }
+html[data-theme="proximaterra"][data-hiasan="penuh"] .message-row.pesan-baru .chat-bubble { animation: tb-muncul .45s cubic-bezier(.2,.9,.3,1.2); }
+
+/* planet + cincin + bulan (dibuat tema-efek.js) */
+.latar-hidup[data-jenis="exoplanet"] .planet { position: absolute; right: -4%; top: -6%; width: min(46vmin, 360px); aspect-ratio: 1; border-radius: 50%;
+    background: radial-gradient(circle at 30% 28%, #ffd89a 0%, #e98a4a 28%, #7a3a5a 62%, #1b1030 100%); box-shadow: inset -22px -14px 40px rgba(0,0,0,.55), 0 0 60px rgba(255,160,80,.28); }
+.latar-hidup[data-jenis="exoplanet"] .planet::before { content: ""; position: absolute; left: -38%; top: 38%; width: 176%; height: 24%; border-radius: 50%; transform: rotate(-16deg);
+    border: 3px solid rgba(255,214,160,.55); border-bottom-color: rgba(255,214,160,.2); box-shadow: 0 0 14px rgba(255,190,120,.35); }
+.latar-hidup[data-jenis="exoplanet"] .bulan { position: absolute; width: var(--s); aspect-ratio: 1; border-radius: 50%; left: var(--x); top: var(--y); background: radial-gradient(circle at 32% 30%, #e8fbf6, #5fb8b0 55%, #16424a); box-shadow: 0 0 18px rgba(95,230,210,.35); }
+html[data-theme="proximaterra"][data-hiasan="penuh"] .latar-hidup .bulan { animation: tb-melayang calc(var(--t, 9s) * var(--kec, 1)) ease-in-out infinite alternate; }
+.latar-hidup[data-jenis="exoplanet"] .matahari { position: absolute; left: 6%; bottom: 10%; width: 14px; height: 14px; border-radius: 50%; background: #fff4c8; box-shadow: 0 0 22px 8px rgba(255,200,90,.65), 0 0 90px 30px rgba(255,150,60,.25); }
+
+/* ================== EVENT HORIZON: lubang hitam, garis merah ================== */
+html[data-theme="eventhorizon"]:not([data-hiasan="polos"]) { font-family: "Rajdhani", "Segoe UI", system-ui, sans-serif; --merah-h: #ff2d1f; }
+html[data-theme="eventhorizon"]:not([data-hiasan="polos"]) .active-chat-room { background: #000; }
+html[data-theme="eventhorizon"]:not([data-hiasan="polos"]) .header-kiri, html[data-theme="eventhorizon"]:not([data-hiasan="polos"]) .active-chat-header { background: #000; border-bottom: 1px solid rgba(255,45,31,.55); box-shadow: 0 1px 18px rgba(255,45,31,.28); }
+html[data-theme="eventhorizon"]:not([data-hiasan="polos"]) .header-kiri h2, html[data-theme="eventhorizon"]:not([data-hiasan="polos"]) .active-chat-header h2, html[data-theme="eventhorizon"]:not([data-hiasan="polos"]) .active-chat-header .chat-title { letter-spacing: .14em; text-transform: uppercase; }
+html[data-theme="eventhorizon"]:not([data-hiasan="polos"]) .chat-card { margin: 0; border-radius: 0; border: 0; border-left: 2px solid transparent; border-bottom: 1px solid #2a0a08; background: transparent; transition: background .2s, border-color .2s; }
+html[data-theme="eventhorizon"]:not([data-hiasan="polos"]) .chat-card:hover { background: linear-gradient(90deg, rgba(255,45,31,.1), transparent); }
+html[data-theme="eventhorizon"]:not([data-hiasan="polos"]) .chat-card.aktif { border-left-color: #ff2d1f; background: linear-gradient(90deg, rgba(255,45,31,.2), transparent 85%); box-shadow: inset 0 0 24px rgba(255,45,31,.08); }
+html[data-theme="eventhorizon"]:not([data-hiasan="polos"]) .circle-avatar { box-shadow: 0 0 0 1.5px #000, 0 0 0 2.5px #ff2d1f, 0 0 14px rgba(255,45,31,.45); }
+html[data-theme="eventhorizon"]:not([data-hiasan="polos"]) .chat-bubble { border-radius: 3px; border: 1px solid #3a0d0b; }
+html[data-theme="eventhorizon"]:not([data-hiasan="polos"]) .chat-bubble.terima { background: #0a0505; }
+html[data-theme="eventhorizon"]:not([data-hiasan="polos"]) .chat-bubble.kirim { background: linear-gradient(135deg, #240606, #120303); border-color: #ff2d1f; box-shadow: 0 0 14px rgba(255,45,31,.35), inset 0 0 0 1px rgba(255,45,31,.15); }
+html[data-theme="eventhorizon"]:not([data-hiasan="polos"]) .settings-panel-header, html[data-theme="eventhorizon"]:not([data-hiasan="polos"]) .settings-panel-header strong, html[data-theme="eventhorizon"]:not([data-hiasan="polos"]) .settings-panel-header button { color: #ffe7e3; }
+html[data-theme="eventhorizon"]:not([data-hiasan="polos"]) .tab { letter-spacing: .08em; text-transform: uppercase; }
+html[data-theme="eventhorizon"]:not([data-hiasan="polos"]) .tab.aktif { border-image: linear-gradient(90deg, transparent, #ff2d1f, transparent) 1; text-shadow: 0 0 10px rgba(255,45,31,.7); }
+html[data-theme="eventhorizon"]:not([data-hiasan="polos"]) .active-chat-footer { background: #000; border-top: 1px solid rgba(255,45,31,.5); }
+html[data-theme="eventhorizon"]:not([data-hiasan="polos"]) .chat-input-field, html[data-theme="eventhorizon"]:not([data-hiasan="polos"]) .search-bar-input { border-radius: 2px; border: 1px solid #3a0d0b; background: #0a0404; }
+html[data-theme="eventhorizon"]:not([data-hiasan="polos"]) .chat-input-field:focus, html[data-theme="eventhorizon"]:not([data-hiasan="polos"]) .search-bar-input:focus { border-color: #ff2d1f; box-shadow: 0 0 0 1px #ff2d1f, 0 0 16px rgba(255,45,31,.35); outline: 0; }
+html[data-theme="eventhorizon"]:not([data-hiasan="polos"]) .send-action-btn, html[data-theme="eventhorizon"]:not([data-hiasan="polos"]) .btn-mic { background: #ff2d1f; color: #1a0000; border-radius: 2px; box-shadow: 0 0 18px rgba(255,45,31,.6); }
+html[data-theme="eventhorizon"][data-hiasan="penuh"] .active-chat-header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: linear-gradient(90deg, transparent, #ff6a55, transparent); background-size: 40% 100%; background-repeat: no-repeat; animation: tb-garis calc(5s * var(--kec, 1)) linear infinite; }
+
+/* ================== WISTERIA DUSK: wisteria senja + kunang-kunang ================== */
+html[data-theme="wisteriadusk"]:not([data-hiasan="polos"]) { font-family: ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif; }
+html[data-theme="wisteriadusk"]:not([data-hiasan="polos"]) .active-chat-room { background: linear-gradient(180deg, #1b1240 0%, #120d24 55%, #0d0a1c 100%); }
+html[data-theme="wisteriadusk"]:not([data-hiasan="polos"]) .header-kiri, html[data-theme="wisteriadusk"]:not([data-hiasan="polos"]) .active-chat-header { background: linear-gradient(110deg, #3a2a7a, #6a4cc0 60%, #9d83e8); border-bottom: 0; box-shadow: 0 8px 26px rgba(10,6,30,.5); }
+html[data-theme="wisteriadusk"]:not([data-hiasan="polos"]) .chat-card { width: auto; box-sizing: border-box; margin: 3px 8px; border-radius: 14px; border: 1px solid transparent; background: transparent; transition: background .2s, border-color .2s; }
+html[data-theme="wisteriadusk"]:not([data-hiasan="polos"]) .chat-card:hover { background: rgba(182,156,255,.1); }
+html[data-theme="wisteriadusk"]:not([data-hiasan="polos"]) .chat-card.aktif { background: linear-gradient(100deg, rgba(182,156,255,.25), rgba(182,156,255,.06)); border-color: rgba(182,156,255,.4); }
+html[data-theme="wisteriadusk"]:not([data-hiasan="polos"]) .circle-avatar { box-shadow: 0 0 0 2px #120d24, 0 0 0 3.5px #b69cff; }
+html[data-theme="wisteriadusk"]:not([data-hiasan="polos"]) .chat-bubble { border-radius: 20px 20px 20px 6px; border: 1px solid rgba(182,156,255,.2); }
+html[data-theme="wisteriadusk"]:not([data-hiasan="polos"]) .chat-bubble.kirim { border-radius: 20px 20px 6px 20px; border: 0; background: linear-gradient(135deg, #4a3790, #6a4cc0); box-shadow: 0 4px 18px rgba(106,76,192,.4); }
+html[data-theme="wisteriadusk"]:not([data-hiasan="polos"]) .tab.aktif { border-image: linear-gradient(90deg, #b69cff, #ffe08a) 1; }
+html[data-theme="wisteriadusk"]:not([data-hiasan="polos"]) .active-chat-footer { background: rgba(18,13,36,.9); border-top: 1px solid rgba(182,156,255,.2); }
+html[data-theme="wisteriadusk"]:not([data-hiasan="polos"]) .chat-input-field, html[data-theme="wisteriadusk"]:not([data-hiasan="polos"]) .search-bar-input { border-radius: 999px; border: 1px solid rgba(182,156,255,.25); }
+html[data-theme="wisteriadusk"]:not([data-hiasan="polos"]) .chat-input-field:focus, html[data-theme="wisteriadusk"]:not([data-hiasan="polos"]) .search-bar-input:focus { border-color: #b69cff; box-shadow: 0 0 0 3px rgba(182,156,255,.2); outline: 0; }
+html[data-theme="wisteriadusk"]:not([data-hiasan="polos"]) .send-action-btn, html[data-theme="wisteriadusk"]:not([data-hiasan="polos"]) .btn-mic { background: linear-gradient(135deg, #b69cff, #8a6af0); color: #140c2b; border-radius: 50%; box-shadow: 0 0 16px rgba(182,156,255,.45); }
+.latar-hidup[data-jenis="kunang"] svg { position: absolute; left: 0; top: 0; width: 100%; opacity: .9; }
+.latar-hidup[data-jenis="kunang"] .ayun { transform-origin: var(--ox) 0; }
+html[data-theme="wisteriadusk"][data-hiasan="penuh"] .latar-hidup .ayun { animation: tb-ayun calc(var(--t, 5s) * var(--kec, 1)) ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
+.latar-hidup .kunang { position: absolute; left: var(--x); top: var(--y); width: var(--s, 5px); height: var(--s, 5px); border-radius: 50%; background: #fff7b0; box-shadow: 0 0 10px 3px rgba(255,235,120,.85), 0 0 26px 8px rgba(255,220,90,.35); opacity: .0; }
+html[data-theme="wisteriadusk"][data-hiasan="penuh"] .latar-hidup .kunang { animation: tb-kunang calc(var(--t, 12s) * var(--kec, 1)) ease-in-out infinite, tb-kedip calc(var(--k, 2.6s) * var(--kec, 1)) ease-in-out infinite; animation-delay: var(--d, 0s); }
+html[data-theme="wisteriadusk"]:not([data-hiasan="polos"]) .latar-hidup .kunang { opacity: .8; }
+
+html[data-theme="eventhorizon"] .efek-kirim .riak { border-color: #ff2d1f; box-shadow: 0 0 14px rgba(255,45,31,.6), inset 0 0 10px rgba(255,45,31,.4); }
+/* efek kirim: kunang-kunang naik dari pesan */
+.efek-kirim .kunang-efek { position: absolute; right: calc(6% + var(--ox, 0px)); bottom: 9%; width: 6px; height: 6px; border-radius: 50%; background: #fff7b0; box-shadow: 0 0 12px 4px rgba(255,235,120,.9); opacity: 0; animation: tb-kunang-naik 2.2s ease-out forwards; animation-delay: var(--d, 0s); }
+
+/* ================== LIQUID GLASS: kaca cair, modern ================== */
+html[data-theme="liquidglass"]:not([data-hiasan="polos"]) { font-family: "Inter", "SF Pro Display", "Segoe UI", system-ui, sans-serif; }
+html[data-theme="liquidglass"]:not([data-hiasan="polos"]) .active-chat-room { background: #e9eefc; }
+html[data-theme="liquidglass"]:not([data-hiasan="polos"]) .active-chat-room::before { content: ""; inset: -20%; background:
+    radial-gradient(38% 38% at 18% 22%, rgba(120,150,255,.55), transparent 70%),
+    radial-gradient(34% 34% at 82% 18%, rgba(255,140,210,.45), transparent 70%),
+    radial-gradient(40% 40% at 70% 85%, rgba(120,225,205,.5), transparent 70%),
+    radial-gradient(30% 30% at 25% 80%, rgba(190,150,255,.45), transparent 70%); filter: blur(10px); }
+html[data-theme="liquidglass"][data-hiasan="penuh"] .active-chat-room::before { animation: tb-cair calc(26s * var(--kec, 1)) ease-in-out infinite alternate; }
+html[data-theme="liquidglass"]:not([data-hiasan="polos"]) .header-kiri, html[data-theme="liquidglass"]:not([data-hiasan="polos"]) .active-chat-header { background: rgba(255,255,255,.55); color: #1d2440; border-bottom: 1px solid rgba(255,255,255,.8); backdrop-filter: blur(18px) saturate(1.6); box-shadow: 0 6px 24px rgba(70,90,170,.12); }
+html[data-theme="liquidglass"]:not([data-hiasan="polos"]) .header-kiri h2, html[data-theme="liquidglass"]:not([data-hiasan="polos"]) .active-chat-header h2, html[data-theme="liquidglass"]:not([data-hiasan="polos"]) .active-chat-header .chat-title { color: #1d2440; }
+html[data-theme="liquidglass"]:not([data-hiasan="polos"]) .chat-card { width: auto; box-sizing: border-box; margin: 4px 8px; border-radius: 20px; border: 1px solid rgba(255,255,255,.85); background: rgba(255,255,255,.5); backdrop-filter: blur(12px); box-shadow: 0 2px 10px rgba(70,90,170,.08); transition: transform .2s, box-shadow .2s; }
+html[data-theme="liquidglass"]:not([data-hiasan="polos"]) .chat-card:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(70,90,170,.16); }
+html[data-theme="liquidglass"]:not([data-hiasan="polos"]) .chat-card.aktif { background: rgba(255,255,255,.85); box-shadow: 0 0 0 2px rgba(110,140,255,.55), 0 10px 26px rgba(70,90,170,.18); }
+html[data-theme="liquidglass"]:not([data-hiasan="polos"]) .active-chat-header .message-search-toggle, html[data-theme="liquidglass"]:not([data-hiasan="polos"]) .active-chat-header svg, html[data-theme="liquidglass"]:not([data-hiasan="polos"]) .header-kiri svg { color: #2b3560; }
+html[data-theme="liquidglass"]:not([data-hiasan="polos"]) .circle-avatar { box-shadow: 0 0 0 2px #fff, 0 4px 10px rgba(70,90,170,.25); }
+html[data-theme="liquidglass"]:not([data-hiasan="polos"]) .chat-bubble { border-radius: 22px 22px 22px 8px; border: 1px solid rgba(255,255,255,.9); backdrop-filter: blur(14px) saturate(1.5); box-shadow: 0 4px 16px rgba(70,90,170,.12), inset 0 1px 0 rgba(255,255,255,.9); }
+html[data-theme="liquidglass"]:not([data-hiasan="polos"]) .chat-bubble.terima { background: rgba(255,255,255,.7); }
+html[data-theme="liquidglass"]:not([data-hiasan="polos"]) .chat-bubble.kirim { --teks-bubble: #fff; color: #fff; border-radius: 22px 22px 8px 22px; border-color: rgba(255,255,255,.5); background: linear-gradient(135deg, rgba(100,135,255,.95), rgba(170,125,255,.95)); box-shadow: 0 8px 22px rgba(110,100,255,.35), inset 0 1px 0 rgba(255,255,255,.5); }
+html[data-theme="liquidglass"]:not([data-hiasan="polos"]) .tab.aktif { border-image: linear-gradient(90deg, #6b8bff, #ff8fd0) 1; }
+html[data-theme="liquidglass"]:not([data-hiasan="polos"]) .active-chat-footer { background: rgba(255,255,255,.6); border-top: 1px solid rgba(255,255,255,.85); backdrop-filter: blur(18px) saturate(1.5); }
+html[data-theme="liquidglass"]:not([data-hiasan="polos"]) .chat-input-field, html[data-theme="liquidglass"]:not([data-hiasan="polos"]) .search-bar-input { border-radius: 999px; border: 1px solid rgba(255,255,255,.9); background: rgba(255,255,255,.75); box-shadow: inset 0 1px 3px rgba(70,90,170,.1); }
+html[data-theme="liquidglass"]:not([data-hiasan="polos"]) .chat-input-field:focus, html[data-theme="liquidglass"]:not([data-hiasan="polos"]) .search-bar-input:focus { box-shadow: 0 0 0 3px rgba(110,140,255,.3); outline: 0; }
+html[data-theme="liquidglass"]:not([data-hiasan="polos"]) .send-action-btn, html[data-theme="liquidglass"]:not([data-hiasan="polos"]) .btn-mic { background: linear-gradient(135deg, #6b8bff, #b07bff); color: #fff; border-radius: 50%; box-shadow: 0 6px 16px rgba(110,100,255,.45), inset 0 1px 0 rgba(255,255,255,.5); }
+
+@keyframes tb-muncul { from { transform: translateY(10px) scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes tb-melayang { to { transform: translate(14px, -10px); } }
+@keyframes tb-garis { from { background-position: -40% 0; } to { background-position: 140% 0; } }
+@keyframes tb-ayun { from { transform: rotate(-1.6deg); } to { transform: rotate(1.8deg); } }
+@keyframes tb-kunang { 0% { transform: translate(0, 0); } 25% { transform: translate(var(--dx, 40px), calc(var(--dy, -30px) * .5)); } 50% { transform: translate(calc(var(--dx, 40px) * -.4), var(--dy, -30px)); } 75% { transform: translate(calc(var(--dx, 40px) * .6), calc(var(--dy, -30px) * 1.4)); } 100% { transform: translate(0, 0); } }
+@keyframes tb-kedip { 0%, 100% { opacity: .15; } 45%, 60% { opacity: 1; } }
+@keyframes tb-kunang-naik { 0% { transform: translate(0, 0) scale(.6); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(var(--dx, 0), -260px) scale(1); opacity: 0; } }
+@keyframes tb-cair { from { transform: translate(-3%, -2%) rotate(0deg) scale(1); } to { transform: translate(4%, 3%) rotate(8deg) scale(1.08); } }
+
+/* ruang grup & layar panggilan (alias otomatis) */
+html[data-theme="proximaterra"]:not([data-hiasan="polos"]) .ruang-channel{ background: radial-gradient(120% 80% at 85% 0%, #0f3a44 0%, transparent 55%), radial-gradient(90% 70% at 0% 100%, #2a1a34 0%, transparent 60%), #06121a; }
+html[data-theme="proximaterra"]:not([data-hiasan="polos"]) .ruang-header{ background: linear-gradient(110deg, #0b3a4a, #137f80 60%, #c98a3a); border-bottom: 0; box-shadow: 0 1px 0 rgba(255,180,84,.45), 0 8px 24px rgba(0,0,0,.35); }
+html[data-theme="proximaterra"]:not([data-hiasan="polos"]) .ruang-composer{ background: rgba(7,24,32,.85); border-top: 1px solid rgba(46,230,200,.16); backdrop-filter: blur(10px); }
+html[data-theme="proximaterra"]:not([data-hiasan="polos"]) .ruang-composer textarea{ border-radius: 999px; border: 1px solid rgba(46,230,200,.2); }
+html[data-theme="proximaterra"]:not([data-hiasan="polos"]) .ruang-composer textarea:focus{ border-color: #2ee6c8; box-shadow: 0 0 0 3px rgba(46,230,200,.18); outline: 0; }
+html[data-theme="proximaterra"]:not([data-hiasan="polos"]) .ruang-composer .ruang-send,
+html[data-theme="proximaterra"]:not([data-hiasan="polos"]) .ruang-composer .ruang-send{ background: linear-gradient(135deg, #2ee6c8, #ffb454); color: #04211c; border-radius: 50%; box-shadow: 0 0 16px rgba(46,230,200,.4); }
+html[data-theme="proximaterra"][data-hiasan="penuh"] .grup-pesan-baris.pesan-baru .chat-bubble{ animation: tb-muncul .45s cubic-bezier(.2,.9,.3,1.2); }
+html[data-theme="eventhorizon"]:not([data-hiasan="polos"]) .ruang-channel{ background: #000; }
+html[data-theme="eventhorizon"]:not([data-hiasan="polos"]) .ruang-header{ background: #000; border-bottom: 1px solid rgba(255,45,31,.55); box-shadow: 0 1px 18px rgba(255,45,31,.28); }
+html[data-theme="eventhorizon"]:not([data-hiasan="polos"]) .ruang-header h2,
+html[data-theme="eventhorizon"]:not([data-hiasan="polos"]) .ruang-header .chat-title{ letter-spacing: .14em; text-transform: uppercase; }
+html[data-theme="eventhorizon"]:not([data-hiasan="polos"]) .ruang-composer{ background: #000; border-top: 1px solid rgba(255,45,31,.5); }
+html[data-theme="eventhorizon"]:not([data-hiasan="polos"]) .ruang-composer textarea{ border-radius: 2px; border: 1px solid #3a0d0b; background: #0a0404; }
+html[data-theme="eventhorizon"]:not([data-hiasan="polos"]) .ruang-composer textarea:focus{ border-color: #ff2d1f; box-shadow: 0 0 0 1px #ff2d1f, 0 0 16px rgba(255,45,31,.35); outline: 0; }
+html[data-theme="eventhorizon"]:not([data-hiasan="polos"]) .ruang-composer .ruang-send,
+html[data-theme="eventhorizon"]:not([data-hiasan="polos"]) .ruang-composer .ruang-send{ background: #ff2d1f; color: #1a0000; border-radius: 2px; box-shadow: 0 0 18px rgba(255,45,31,.6); }
+html[data-theme="eventhorizon"][data-hiasan="penuh"] .ruang-header::after{ content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: linear-gradient(90deg, transparent, #ff6a55, transparent); background-size: 40% 100%; background-repeat: no-repeat; animation: tb-garis calc(5s * var(--kec, 1)) linear infinite; }
+html[data-theme="wisteriadusk"]:not([data-hiasan="polos"]) .ruang-channel{ background: linear-gradient(180deg, #1b1240 0%, #120d24 55%, #0d0a1c 100%); }
+html[data-theme="wisteriadusk"]:not([data-hiasan="polos"]) .ruang-header{ background: linear-gradient(110deg, #3a2a7a, #6a4cc0 60%, #9d83e8); border-bottom: 0; box-shadow: 0 8px 26px rgba(10,6,30,.5); }
+html[data-theme="wisteriadusk"]:not([data-hiasan="polos"]) .ruang-composer{ background: rgba(18,13,36,.9); border-top: 1px solid rgba(182,156,255,.2); }
+html[data-theme="wisteriadusk"]:not([data-hiasan="polos"]) .ruang-composer textarea{ border-radius: 999px; border: 1px solid rgba(182,156,255,.25); }
+html[data-theme="wisteriadusk"]:not([data-hiasan="polos"]) .ruang-composer textarea:focus{ border-color: #b69cff; box-shadow: 0 0 0 3px rgba(182,156,255,.2); outline: 0; }
+html[data-theme="wisteriadusk"]:not([data-hiasan="polos"]) .ruang-composer .ruang-send,
+html[data-theme="wisteriadusk"]:not([data-hiasan="polos"]) .ruang-composer .ruang-send{ background: linear-gradient(135deg, #b69cff, #8a6af0); color: #140c2b; border-radius: 50%; box-shadow: 0 0 16px rgba(182,156,255,.45); }
+html[data-theme="liquidglass"]:not([data-hiasan="polos"]) .ruang-channel{ background: #e9eefc; }
+html[data-theme="liquidglass"]:not([data-hiasan="polos"]) .ruang-channel::before{ content: ""; inset: -20%; background:
+    radial-gradient(38% 38% at 18% 22%, rgba(120,150,255,.55), transparent 70%),
+    radial-gradient(34% 34% at 82% 18%, rgba(255,140,210,.45), transparent 70%),
+    radial-gradient(40% 40% at 70% 85%, rgba(120,225,205,.5), transparent 70%),
+    radial-gradient(30% 30% at 25% 80%, rgba(190,150,255,.45), transparent 70%); filter: blur(10px); }
+html[data-theme="liquidglass"][data-hiasan="penuh"] .ruang-channel::before{ animation: tb-cair calc(26s * var(--kec, 1)) ease-in-out infinite alternate; }
+html[data-theme="liquidglass"]:not([data-hiasan="polos"]) .ruang-header{ background: rgba(255,255,255,.55); color: #1d2440; border-bottom: 1px solid rgba(255,255,255,.8); backdrop-filter: blur(18px) saturate(1.6); box-shadow: 0 6px 24px rgba(70,90,170,.12); }
+html[data-theme="liquidglass"]:not([data-hiasan="polos"]) .ruang-header h2,
+html[data-theme="liquidglass"]:not([data-hiasan="polos"]) .ruang-header .chat-title{ color: #1d2440; }
+html[data-theme="liquidglass"]:not([data-hiasan="polos"]) .ruang-header .message-search-toggle,
+html[data-theme="liquidglass"]:not([data-hiasan="polos"]) .ruang-header svg{ color: #2b3560; }
+html[data-theme="liquidglass"]:not([data-hiasan="polos"]) .ruang-composer{ background: rgba(255,255,255,.6); border-top: 1px solid rgba(255,255,255,.85); backdrop-filter: blur(18px) saturate(1.5); }
+html[data-theme="liquidglass"]:not([data-hiasan="polos"]) .ruang-composer textarea{ border-radius: 999px; border: 1px solid rgba(255,255,255,.9); background: rgba(255,255,255,.75); box-shadow: inset 0 1px 3px rgba(70,90,170,.1); }
+html[data-theme="liquidglass"]:not([data-hiasan="polos"]) .ruang-composer textarea:focus{ box-shadow: 0 0 0 3px rgba(110,140,255,.3); outline: 0; }
+html[data-theme="liquidglass"]:not([data-hiasan="polos"]) .ruang-composer .ruang-send,
+html[data-theme="liquidglass"]:not([data-hiasan="polos"]) .ruang-composer .ruang-send{ background: linear-gradient(135deg, #6b8bff, #b07bff); color: #fff; border-radius: 50%; box-shadow: 0 6px 16px rgba(110,100,255,.45), inset 0 1px 0 rgba(255,255,255,.5); }
+
+html[data-theme="proximaterra"]:not([data-hiasan="polos"]) .ruang-call{ background: radial-gradient(120% 80% at 85% 0%, #0f3a44 0%, transparent 55%), radial-gradient(90% 70% at 0% 100%, #2a1a34 0%, transparent 60%), #06121a; }
+html[data-theme="eventhorizon"]:not([data-hiasan="polos"]) .ruang-call{ background: #000; }
+html[data-theme="wisteriadusk"]:not([data-hiasan="polos"]) .ruang-call{ background: linear-gradient(180deg, #1b1240 0%, #120d24 55%, #0d0a1c 100%); }
+html[data-theme="liquidglass"]:not([data-hiasan="polos"]) .ruang-call{ background: #e9eefc; }
+html[data-theme="liquidglass"]:not([data-hiasan="polos"]) .ruang-call::before{ content: ""; inset: -20%; background:
+    radial-gradient(38% 38% at 18% 22%, rgba(120,150,255,.55), transparent 70%),
+    radial-gradient(34% 34% at 82% 18%, rgba(255,140,210,.45), transparent 70%),
+    radial-gradient(40% 40% at 70% 85%, rgba(120,225,205,.5), transparent 70%),
+    radial-gradient(30% 30% at 25% 80%, rgba(190,150,255,.45), transparent 70%); filter: blur(10px); }
+html[data-theme="liquidglass"][data-hiasan="penuh"] .ruang-call::before{ animation: tb-cair calc(26s * var(--kec, 1)) ease-in-out infinite alternate; }

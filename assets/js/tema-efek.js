@@ -509,7 +509,99 @@
         return null;
     }
 
-    var PEMBANGUN = { nebula: nebula, stardust: stardust, lavender: lavender, sunflower: bunMatahari, lotus: lotus, hujan: hujan, laut: laut, api: api };
+    // ---- Proxima Terra: planet bercincin + bulan + bintang berlapis (paralaks) ----
+    function exoplanet(host, W, H) {
+        var l = el("div", "lapis"); l.style.setProperty("--f", 7);
+        l.innerHTML = '<i class="planet"></i><i class="matahari"></i>' +
+            '<i class="bulan" style="--s:' + Math.round(Math.min(W, H) * 0.05) + 'px;--x:' + Math.round(W * 0.58) + 'px;--y:' + Math.round(H * 0.2) + 'px;--t:9s"></i>' +
+            '<i class="bulan" style="--s:' + Math.round(Math.min(W, H) * 0.028) + 'px;--x:' + Math.round(W * 0.43) + 'px;--y:' + Math.round(H * 0.34) + 'px;--t:12s"></i>';
+        host.appendChild(l);
+        return bintangBerlapis(host, W, H, {
+            warna: ["#ffffff", "#bff7ec", "#ffe2b0", "#d8f0ff"],
+            lapis: [{ f: 9, n: 60, r: 1 }, { f: 20, n: 28, r: 2 }, { f: 34, n: 10, r: 3 }]
+        });
+    }
+
+    // ---- Event Horizon: lubang hitam. Cakram akresi merah (garis tipis), cincin foton, pelensaan gravitasi ----
+    function lubangHitam(host, W, H) {
+        var C = kanvas(host, W, H), x = C.x;
+        var cx = W * 0.7, cy = H * 0.36, r = Math.max(34, Math.min(W, H) * 0.1), miring = -0.2;
+        var bintang = [], butir = [], i;
+        for (i = 0; i < Math.round(90 * rapat()); i++) bintang.push({ x: acak(0, W), y: acak(0, H), a: acak(0.15, 0.55), s: acak(0.4, 1.1), p: acak(0, 6.28) });
+        for (i = 0; i < Math.round(170 * rapat()); i++) { var rr = acak(1.35, 3.3); butir.push({ a: rr, th: acak(0, 6.28), om: 1.5 / Math.pow(rr, 1.5), s: acak(0.6, 1.8), l: acak(0.3, 1) }); }
+        function titik(a, th) { var px = a * Math.cos(th), py = a * 0.26 * Math.sin(th); return [cx + px * Math.cos(miring) - py * Math.sin(miring), cy + px * Math.sin(miring) + py * Math.cos(miring)]; }
+        function cincin(a, depan, alfa, lw) {
+            x.beginPath();
+            for (var k = 0; k <= 60; k++) {
+                var th = (depan ? 0 : Math.PI) + k / 60 * Math.PI, p = titik(a * r, th);
+                if (k === 0) x.moveTo(p[0], p[1]); else x.lineTo(p[0], p[1]);
+            }
+            x.strokeStyle = "rgba(255," + Math.round(50 + (3.3 - a) * 40) + ",30," + alfa + ")"; x.lineWidth = lw; x.stroke();
+        }
+        function gambar(t) {
+            x.clearRect(0, 0, W, H);
+            x.fillStyle = "#000"; x.fillRect(0, 0, W, H);
+            bintang.forEach(function (b) { x.globalAlpha = b.a * (0.7 + 0.3 * Math.sin(t / 900 + b.p)); x.fillStyle = "#ffe9e4"; x.fillRect(b.x, b.y, b.s, b.s); });
+            x.globalAlpha = 1;
+            var g = x.createRadialGradient(cx, cy, r, cx, cy, r * 4.2);
+            g.addColorStop(0, "rgba(255,45,31,.28)"); g.addColorStop(0.35, "rgba(255,45,31,.08)"); g.addColorStop(1, "rgba(255,45,31,0)");
+            x.fillStyle = g; x.fillRect(0, 0, W, H);
+            x.lineCap = "round"; x.shadowColor = "#ff2d1f"; x.shadowBlur = 8;
+            for (var a = 1.4; a <= 3.3; a += 0.19) cincin(a, false, 0.5 - (a - 1.4) * 0.12, 0.8);           // sisi belakang cakram
+            // pelensaan: cakram sisi belakang melengkung di atas lubang
+            x.beginPath(); x.arc(cx, cy, r * 1.34, Math.PI * 1.06, Math.PI * 1.94); x.strokeStyle = "rgba(255,120,80,.85)"; x.lineWidth = 1.6; x.shadowBlur = 14; x.stroke();
+            x.beginPath(); x.arc(cx, cy, r * 1.52, Math.PI * 1.12, Math.PI * 1.88); x.strokeStyle = "rgba(255,45,31,.5)"; x.lineWidth = 1; x.stroke();
+            x.beginPath(); x.arc(cx, cy, r * 1.26, Math.PI * 0.2, Math.PI * 0.8); x.strokeStyle = "rgba(255,70,40,.45)"; x.lineWidth = 1; x.stroke();
+            // lubang hitam
+            x.shadowBlur = 22; x.beginPath(); x.arc(cx, cy, r, 0, 6.2832); x.fillStyle = "#000"; x.fill();
+            x.shadowBlur = 10; x.strokeStyle = "rgba(255,150,110,.95)"; x.lineWidth = 1.5; x.stroke();
+            for (var b2 = 1.4; b2 <= 3.3; b2 += 0.19) cincin(b2, true, 0.75 - (b2 - 1.4) * 0.2, 1);        // sisi depan cakram
+            // butir plasma yang berputar (cepat di dalam, lambat di luar), lebih terang di sisi yang mendekat
+            x.shadowBlur = 6;
+            butir.forEach(function (p) {
+                var th = p.th + t / 1000 * p.om * 3, q = titik(p.a * r, th), depan = Math.sin(th) > 0;
+                if (!depan && Math.hypot(q[0] - cx, q[1] - cy) < r * 1.05) return;
+                var terang = 0.35 + 0.65 * (0.5 + 0.5 * Math.cos(th - 3.14)) * p.l;
+                x.globalAlpha = terang; x.fillStyle = p.a < 2 ? "#ffd2a8" : "#ff4a30";
+                x.beginPath(); x.arc(q[0], q[1], p.s, 0, 6.2832); x.fill();
+            });
+            x.globalAlpha = 1; x.shadowBlur = 0;
+        }
+        gambar(0);
+        return { update: function (t) { gambar(t); }, diam: true };
+    }
+
+    // ---- Wisteria Dusk: untaian wisteria menjuntai + kunang-kunang ----
+    function kunangKunang(host, W, H) {
+        var m = rapat(), tinggi = Math.min(260, H * 0.4);
+        var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + tinggi, width: W, height: tinggi, preserveAspectRatio: "none" });
+        var ungu = ["#b69cff", "#9b7fe8", "#c9b4ff", "#8a6af0", "#d9c9ff"];
+        var n = Math.max(5, Math.round(W / 120 * m)), i, j;
+        for (i = 0; i < n; i++) {
+            var cxp = (i + acak(0.1, 0.9)) / n * W, pj = acak(70, tinggi - 20);
+            var g = svgEl("g", { "class": "ayun" });
+            g.style.setProperty("--ox", cxp.toFixed(0) + "px"); g.style.setProperty("--t", acak(4, 7).toFixed(1) + "s"); g.style.setProperty("--d", (-acak(0, 5)).toFixed(1) + "s");
+            g.appendChild(svgEl("path", { d: "M" + cxp + " 0 Q" + (cxp + acak(-8, 8)) + " " + pj * 0.5 + " " + (cxp + acak(-5, 5)) + " " + pj, stroke: "#4a6a3a", "stroke-width": 1.4, fill: "none", opacity: 0.8 }));
+            for (j = 0; j < Math.round(pj / 7); j++) {
+                var yy = 8 + j * 7, lebar = Math.max(1.5, (pj - yy) / pj * 12 + 2);
+                g.appendChild(svgEl("ellipse", { cx: (cxp + acak(-lebar, lebar)).toFixed(1), cy: yy.toFixed(1), rx: (acak(2.2, 4.2)).toFixed(1), ry: (acak(2.6, 4.6)).toFixed(1), fill: pilih(ungu), opacity: acak(0.55, 0.95).toFixed(2) }));
+            }
+            svg.appendChild(g);
+        }
+        host.appendChild(svg);
+        var jml = Math.round(26 * m);
+        for (i = 0; i < jml; i++) {
+            var k = el("i", "kunang");
+            k.style.setProperty("--x", acak(3, 97).toFixed(1) + "%"); k.style.setProperty("--y", acak(25, 92).toFixed(1) + "%");
+            k.style.setProperty("--s", acak(3, 6).toFixed(1) + "px"); k.style.setProperty("--t", acak(10, 22).toFixed(1) + "s");
+            k.style.setProperty("--k", acak(2, 4.5).toFixed(1) + "s"); k.style.setProperty("--d", (-acak(0, 14)).toFixed(1) + "s");
+            k.style.setProperty("--dx", acak(-80, 80).toFixed(0) + "px"); k.style.setProperty("--dy", acak(-70, 40).toFixed(0) + "px");
+            host.appendChild(k);
+        }
+        return null;
+    }
+
+    var PEMBANGUN = { nebula: nebula, stardust: stardust, lavender: lavender, sunflower: bunMatahari, lotus: lotus, hujan: hujan, laut: laut, api: api, exoplanet: exoplanet, lubanghitam: lubangHitam, kunang: kunangKunang };
 
     function hentikan() {
         if (latar) {
@@ -556,7 +648,7 @@
 
     // paralaks: kursor + gulir
     document.addEventListener("mousemove", function (e) {
-        if (!latar || latar.host.getAttribute("data-jenis").search(/nebula|stardust/) < 0) return;
+        if (!latar || latar.host.getAttribute("data-jenis").search(/nebula|stardust|exoplanet/) < 0) return;
         mouse.tx = (e.clientX / window.innerWidth) * 2 - 1;
         mouse.ty = (e.clientY / window.innerHeight) * 2 - 1;
     }, { passive: true });
@@ -594,6 +686,13 @@
                 e.style.setProperty("--x", acak(5, 95).toFixed(0) + "%");
                 e.style.setProperty("--dx", acak(-60, 60).toFixed(0) + "px");
                 e.style.setProperty("--r", acak(180, 540).toFixed(0) + "deg");
+                e.style.setProperty("--d", acak(0, 0.7).toFixed(2) + "s"); w.appendChild(e);
+            }
+        } else if (jenis === "kunang") {
+            for (i = 0; i < 9; i++) {
+                e = el("i", "kunang-efek");
+                e.style.setProperty("--ox", (-acak(0, 90)).toFixed(0) + "px");
+                e.style.setProperty("--dx", acak(-70, 40).toFixed(0) + "px");
                 e.style.setProperty("--d", acak(0, 0.7).toFixed(2) + "s"); w.appendChild(e);
             }
         } else if (jenis === "kilat") {

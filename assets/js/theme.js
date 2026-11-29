@@ -70,6 +70,10 @@
         lotus: { nama: "Lotus Pond", pack: "bunga", premium: true, tone: "light", gaya: true, latar: "lotus", efek: "air", genre: ["bunga", "pastel", "elemen", "bergerak", "efek"] },
         rainy: { nama: "Rainy Window", pack: "elemen", premium: true, tone: "dark", gaya: true, latar: "hujan", genre: ["elemen", "gelap", "interaktif", "bergerak"] },
         ocean: { nama: "Deep Ocean", pack: "elemen", premium: true, tone: "dark", gaya: true, latar: "laut", efek: "gelembung", genre: ["elemen", "gelap", "bergerak", "efek"] },
+        proximaterra: { nama: "Proxima Terra", pack: "cosmos", premium: true, tone: "dark", gaya: true, baru: true, latar: "exoplanet", efek: "bintang", genre: ["kosmos", "gelap", "modern", "bergerak", "interaktif"] },
+        eventhorizon: { nama: "Event Horizon", pack: "cosmos", premium: true, tone: "dark", gaya: true, baru: true, latar: "lubanghitam", efek: "riak", genre: ["kosmos", "gelap", "modern", "bergerak", "efek"] },
+        wisteriadusk: { nama: "Wisteria Dusk", pack: "bunga", premium: true, tone: "dark", gaya: true, baru: true, latar: "kunang", efek: "kunang", genre: ["bunga", "gelap", "modern", "bergerak", "efek"] },
+        liquidglass: { nama: "Liquid Glass", pack: "single", premium: true, tone: "light", gaya: true, baru: true, genre: ["terang", "modern", "gradasi", "bergerak"] },
         campfire: { nama: "Campfire", pack: "elemen", premium: true, tone: "dark", gaya: true, latar: "api", efek: "percikan", genre: ["elemen", "hangat", "gelap", "bergerak", "efek"] }
     };
 
@@ -79,7 +83,7 @@
         siklus: "Siang & malam", alam: "Alam", segar: "Segar", dingin: "Dingin", manis: "Manis",
         hangat: "Hangat", mewah: "Mewah", ceria: "Ceria", musim: "Musim", gradasi: "Gradasi",
         bergerak: "Bergerak", interaktif: "Interaktif",
-        retro: "Retro", kosmos: "Kosmos", bunga: "Bunga", waktu: "Bereaksi waktu", efek: "Efek kirim", tata: "Tata letak", elemen: "Elemen"
+        retro: "Retro", kosmos: "Kosmos", bunga: "Bunga", waktu: "Bereaksi waktu", efek: "Efek kirim", tata: "Tata letak", elemen: "Elemen", modern: "Modern"
     };
 
     var MODE_SKY = ["auto", "day", "night", "reverse"];
@@ -297,6 +301,7 @@
         var gh = def.fase5 ? hitungGH(ghMode) : null;
         if (gh) { tone = gh.tone; phase = gh.fase; }
         if (def.gaya) muatGaya();
+        if (def.baru) muatCss("tema-baru");
         if (def.premium) muatCss("tema-grup"); // gaya yang sama untuk ruang grup/server
 
         el.setAttribute("data-theme", id);
