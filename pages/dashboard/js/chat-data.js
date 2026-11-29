@@ -675,6 +675,7 @@ function tandaiPesanDiterima(idLawan) {
 }
 
 function tandaiPesanDibaca(idLawan) {
+    if (window.NgumpulSet && window.NgumpulSet.get('bacaTanda') === false) return false;
     return perbaruiStatusPesan(idLawan, item => item.sender !== userAktif.id, 'dibaca');
 }
 

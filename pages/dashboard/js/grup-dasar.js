@@ -1913,7 +1913,7 @@
         pengamatInput.observe($('form-pesan-grup'));
     } else window.addEventListener('resize', aturTinggiInput);
     input.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+        if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && ((window.NgumpulSet ? window.NgumpulSet.get('enterKirim') !== false : true) || e.ctrlKey || e.metaKey)) {
             e.preventDefault();
             $('form-pesan-grup').requestSubmit();
         }

@@ -2773,6 +2773,7 @@
   });
   P.events.addEventListener("incoming", (e) => {
     const message = e.detail;
+    if (window.NgumpulSet && window.NgumpulSet.get("dnd")) return;
     pendingInvite = message;
     clearTimeout(incomingTimer);
     incoming.replaceChildren(
@@ -3186,8 +3187,12 @@
   if (
     location.hash.includes("undangan-grup=") ||
     sessionStorage.getItem("ngumpul_undangan_tertunda")
-  )
-    invite().catch(error);
+  ) {
+    if (window.NgumpulSet && window.NgumpulSet.get("undanganTautan") === false) {
+      sessionStorage.removeItem("ngumpul_undangan_tertunda");
+      history.replaceState(null, "", location.pathname + location.search);
+    } else invite().catch(error);
+  }
   setInterval(() => {
     if (getUserAktif()?.id === akun) {
       refresh().then(renderList).catch(error);

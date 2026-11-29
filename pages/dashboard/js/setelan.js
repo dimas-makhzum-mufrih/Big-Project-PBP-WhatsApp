@@ -9,13 +9,15 @@ const PACK_BARU = [
         ]
     },
     {
-        id: 'cosmos', judul: 'Andromeda', ket: 'Galaksi, planet asing, dan lubang hitam \u00b7 5 tema',
+        id: 'cosmos', judul: 'Andromeda', ket: 'Galaksi, planet asing, dan lubang hitam \u00b7 7 tema',
         tema: [
             ['proximaterra', 'Proxima Terra', 'Planet bercincin, dua matahari, UI kaca'],
+            ['keplerazure', 'Kepler Azure', 'HUD biru-putih, siku tajam, cincin orbit'],
+            ['boomerang', 'Boomerang Nebula', 'Nebula terdingin di semesta, kaca beku'],
             ['eventhorizon', 'Event Horizon', 'Lubang hitam, cakram dan garis merah'],
-            ['nebula', 'Nebula', 'Awan ungu, latar mengikuti kursor'],
-            ['supernova', 'Supernova', 'Magenta menyala, bubble berpendar'],
-            ['stardust', 'Stardust', 'Debu bintang emas yang berkelip']
+            ['nebula', 'Nebula', 'Bentuk awan organik, latar mengikuti kursor'],
+            ['supernova', 'Supernova', 'Sudut diagonal, magenta menyala'],
+            ['stardust', 'Stardust', 'Bingkai emas tipis, serif elegan']
         ]
     },
     {

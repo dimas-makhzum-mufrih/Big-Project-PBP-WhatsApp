@@ -571,37 +571,120 @@
         return { update: function (t) { gambar(t); }, diam: true };
     }
 
-    // ---- Wisteria Dusk: untaian wisteria menjuntai + kunang-kunang ----
+    // ---- Wisteria Dusk: dahan + untaian bunga menjuntai (kerucut kuntum) + daun + kunang-kunang ----
     function kunangKunang(host, W, H) {
-        var m = rapat(), tinggi = Math.min(260, H * 0.4);
-        var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + tinggi, width: W, height: tinggi, preserveAspectRatio: "none" });
-        var ungu = ["#b69cff", "#9b7fe8", "#c9b4ff", "#8a6af0", "#d9c9ff"];
-        var n = Math.max(5, Math.round(W / 120 * m)), i, j;
+        var m = rapat(), tinggi = Math.min(300, H * 0.46);
+        var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + tinggi, width: W, height: tinggi, preserveAspectRatio: "xMidYMin slice" });
+        var defs = svgEl("defs", {});
+        var grad = svgEl("linearGradient", { id: "wis-g", x1: 0, y1: 0, x2: 0, y2: 1 });
+        [["0", "#d9c9ff"], ["0.55", "#a98cf0"], ["1", "#7a55d8"]].forEach(function (s) { grad.appendChild(svgEl("stop", { offset: s[0], "stop-color": s[1] })); });
+        defs.appendChild(grad); svg.appendChild(defs);
+        // dahan melengkung di sisi atas
+        var dahan = svgEl("path", { d: "M-10 6 C " + W * 0.25 + " 20, " + W * 0.5 + " -2, " + W * 0.75 + " 16 S " + (W + 10) + " 4, " + (W + 10) + " 8", stroke: "#3b2a2a", "stroke-width": 7, fill: "none", "stroke-linecap": "round", opacity: 0.9 });
+        svg.appendChild(dahan);
+        svg.appendChild(svgEl("path", { d: "M-10 4 C " + W * 0.25 + " 18, " + W * 0.5 + " -4, " + W * 0.75 + " 14 S " + (W + 10) + " 2, " + (W + 10) + " 6", stroke: "#5a4040", "stroke-width": 2, fill: "none", opacity: 0.7 }));
+        function yDahan(px) { var t = px / W; return 8 + Math.sin(t * Math.PI * 2.2) * 5; }
+        var i, j, k;
+        var n = Math.max(6, Math.round(W / 85 * m));
         for (i = 0; i < n; i++) {
-            var cxp = (i + acak(0.1, 0.9)) / n * W, pj = acak(70, tinggi - 20);
+            var cxp = (i + acak(0.15, 0.85)) / n * W, top = yDahan(cxp) + 3, pj = acak(0.42, 1) * (tinggi - top - 14);
             var g = svgEl("g", { "class": "ayun" });
-            g.style.setProperty("--ox", cxp.toFixed(0) + "px"); g.style.setProperty("--t", acak(4, 7).toFixed(1) + "s"); g.style.setProperty("--d", (-acak(0, 5)).toFixed(1) + "s");
-            g.appendChild(svgEl("path", { d: "M" + cxp + " 0 Q" + (cxp + acak(-8, 8)) + " " + pj * 0.5 + " " + (cxp + acak(-5, 5)) + " " + pj, stroke: "#4a6a3a", "stroke-width": 1.4, fill: "none", opacity: 0.8 }));
-            for (j = 0; j < Math.round(pj / 7); j++) {
-                var yy = 8 + j * 7, lebar = Math.max(1.5, (pj - yy) / pj * 12 + 2);
-                g.appendChild(svgEl("ellipse", { cx: (cxp + acak(-lebar, lebar)).toFixed(1), cy: yy.toFixed(1), rx: (acak(2.2, 4.2)).toFixed(1), ry: (acak(2.6, 4.6)).toFixed(1), fill: pilih(ungu), opacity: acak(0.55, 0.95).toFixed(2) }));
+            g.style.setProperty("--ox", cxp.toFixed(0) + "px"); g.style.setProperty("--oy", top.toFixed(0) + "px");
+            g.style.setProperty("--t", acak(4.5, 8).toFixed(1) + "s"); g.style.setProperty("--d", (-acak(0, 6)).toFixed(1) + "s");
+            var lebarMaks = acak(13, 21), baris = Math.round(pj / 6.2);
+            // tangkai
+            g.appendChild(svgEl("path", { d: "M" + cxp + " " + top + " q" + acak(-3, 3).toFixed(1) + " 12 0 22", stroke: "#4f7a3a", "stroke-width": 1.6, fill: "none" }));
+            for (j = 0; j < baris; j++) {
+                var u = j / baris, y = top + 18 + j * 6.2;
+                var lebar = lebarMaks * Math.pow(1 - u, 0.72) + 1.6;             // kerucut: lebar di atas, runcing di bawah
+                var jum = Math.max(1, Math.round(lebar / 3.6));
+                for (k = 0; k < jum; k++) {
+                    var px = cxp + (jum === 1 ? acak(-1, 1) : (k / (jum - 1) - 0.5) * 2 * lebar) + acak(-1.2, 1.2), py = y + acak(-2, 2);
+                    var ukur = 3.1 - u * 1.0;
+                    var kk = svgEl("g", { transform: "translate(" + px.toFixed(1) + " " + py.toFixed(1) + ") rotate(" + acak(-25, 25).toFixed(0) + ")", opacity: (0.78 + (1 - u) * 0.2).toFixed(2) });
+                    kk.appendChild(svgEl("ellipse", { cx: 0, cy: 0, rx: (ukur * 0.85).toFixed(1), ry: (ukur * 1.25).toFixed(1), fill: "url(#wis-g)" }));
+                    kk.appendChild(svgEl("ellipse", { cx: 0, cy: (-ukur * 0.35).toFixed(1), rx: (ukur * 0.5).toFixed(1), ry: (ukur * 0.55).toFixed(1), fill: u < 0.5 ? "#f4ecff" : "#e6d9ff", opacity: 0.85 }));
+                    g.appendChild(kk);
+                }
             }
             svg.appendChild(g);
+            // daun di pangkal
+            if (Math.random() < 0.8) {
+                var d = svgEl("ellipse", { cx: (cxp + acak(8, 18)).toFixed(1), cy: (top + acak(0, 6)).toFixed(1), rx: 9, ry: 3, fill: "#5f9a4c", opacity: 0.8, transform: "rotate(" + acak(-30, 20).toFixed(0) + " " + cxp.toFixed(0) + " " + top.toFixed(0) + ")" });
+                svg.appendChild(d);
+            }
         }
         host.appendChild(svg);
-        var jml = Math.round(26 * m);
+        var jml = Math.round(28 * m);
         for (i = 0; i < jml; i++) {
-            var k = el("i", "kunang");
-            k.style.setProperty("--x", acak(3, 97).toFixed(1) + "%"); k.style.setProperty("--y", acak(25, 92).toFixed(1) + "%");
-            k.style.setProperty("--s", acak(3, 6).toFixed(1) + "px"); k.style.setProperty("--t", acak(10, 22).toFixed(1) + "s");
-            k.style.setProperty("--k", acak(2, 4.5).toFixed(1) + "s"); k.style.setProperty("--d", (-acak(0, 14)).toFixed(1) + "s");
-            k.style.setProperty("--dx", acak(-80, 80).toFixed(0) + "px"); k.style.setProperty("--dy", acak(-70, 40).toFixed(0) + "px");
-            host.appendChild(k);
+            var kn = el("i", "kunang");
+            kn.style.setProperty("--x", acak(3, 97).toFixed(1) + "%"); kn.style.setProperty("--y", acak(22, 94).toFixed(1) + "%");
+            kn.style.setProperty("--s", acak(3, 6).toFixed(1) + "px"); kn.style.setProperty("--t", acak(10, 22).toFixed(1) + "s");
+            kn.style.setProperty("--k", acak(2, 4.5).toFixed(1) + "s"); kn.style.setProperty("--d", (-acak(0, 14)).toFixed(1) + "s");
+            kn.style.setProperty("--dx", acak(-80, 80).toFixed(0) + "px"); kn.style.setProperty("--dy", acak(-70, 40).toFixed(0) + "px");
+            host.appendChild(kn);
         }
         return null;
     }
 
-    var PEMBANGUN = { nebula: nebula, stardust: stardust, lavender: lavender, sunflower: bunMatahari, lotus: lotus, hujan: hujan, laut: laut, api: api, exoplanet: exoplanet, lubanghitam: lubangHitam, kunang: kunangKunang };
+    // ---- Kepler Azure: cincin orbit + inti bercahaya + bintang putih-biru (paralaks) ----
+    function orbit(host, W, H) {
+        var cx = W * 0.76, cy = H * 0.3, svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, width: W, height: H });
+        var l = el("div", "lapis"); l.style.setProperty("--f", 6);
+        var i, rs = [54, 92, 140, 196, 262, 340];
+        rs.forEach(function (r, idx) {
+            var g = svgEl("g", { "class": "orb", style: "transform-origin:" + cx + "px " + cy + "px;--t:" + (40 + idx * 22) + "s;--arah:" + (idx % 2 ? -1 : 1) });
+            g.appendChild(svgEl("circle", { cx: cx, cy: cy, r: r, fill: "none", stroke: idx % 2 ? "#6fb0ff" : "#ffffff", "stroke-opacity": 0.28 - idx * 0.025, "stroke-width": 1, "stroke-dasharray": idx % 3 === 0 ? "2 7" : idx % 3 === 1 ? "30 12 4 12" : "none" }));
+            var ang = acak(0, 6.28);
+            g.appendChild(svgEl("circle", { cx: (cx + r * Math.cos(ang)).toFixed(1), cy: (cy + r * Math.sin(ang)).toFixed(1), r: 3 + (idx % 2), fill: "#bfe0ff" }));
+            svg.appendChild(g);
+        });
+        svg.appendChild(svgEl("circle", { cx: cx, cy: cy, r: 22, fill: "url(#orb-inti)" }));
+        var defs = svgEl("defs", {}), rg = svgEl("radialGradient", { id: "orb-inti" });
+        [["0", "#ffffff"], ["0.4", "#8fc4ff"], ["1", "rgba(61,139,255,0)"]].forEach(function (s) { rg.appendChild(svgEl("stop", { offset: s[0], "stop-color": s[1] })); });
+        defs.appendChild(rg); svg.insertBefore(defs, svg.firstChild);
+        l.appendChild(svg); host.appendChild(l);
+        host.appendChild(el("div", "pindai"));
+        return bintangBerlapis(host, W, H, {
+            warna: ["#ffffff", "#bcd9ff", "#8fc4ff", "#e8f2ff"],
+            lapis: [{ f: 9, n: 50, r: 1 }, { f: 22, n: 22, r: 2 }, { f: 36, n: 8, r: 3 }]
+        });
+    }
+
+    // ---- Boomerang Nebula: dua cuping dingin (bentuk dasi kupu-kupu), filamen es, serpih beku ----
+    function boomerang(host, W, H) {
+        var cx = W * 0.58, cy = H * 0.42, u = Math.min(W, H) * 0.34;
+        var l = el("div", "lapis"); l.style.setProperty("--f", 5);
+        var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, width: W, height: H });
+        var defs = svgEl("defs", {}), g1 = svgEl("linearGradient", { id: "bm-a", x1: 0, y1: 0, x2: 1, y2: 0 });
+        [["0", "rgba(160,225,255,0)"], ["0.55", "rgba(150,220,255,.5)"], ["1", "rgba(240,252,255,.92)"]].forEach(function (s) { g1.appendChild(svgEl("stop", { offset: s[0], "stop-color": s[1] })); });
+        defs.appendChild(g1); svg.appendChild(defs);
+        function cuping(arah, pjg, lbr, alfa) {   // kerucut dari pinggang (cx,cy) melebar ke ujung
+            var x1 = cx + arah * pjg, d = "M" + cx + " " + (cy - 5) + " C " + (cx + arah * pjg * 0.4) + " " + (cy - lbr * 0.4) + ", " + (cx + arah * pjg * 0.8) + " " + (cy - lbr) + ", " + x1 + " " + (cy - lbr * 0.9) +
+                " Q " + (x1 + arah * pjg * 0.1) + " " + cy + " " + x1 + " " + (cy + lbr * 0.9) + " C " + (cx + arah * pjg * 0.8) + " " + (cy + lbr) + ", " + (cx + arah * pjg * 0.4) + " " + (cy + lbr * 0.4) + ", " + cx + " " + (cy + 5) + " Z";
+            var p = svgEl("path", { d: d, fill: "url(#bm-" + (arah > 0 ? "a" : "b") + ")", opacity: alfa });
+            return p;
+        }
+        var g2 = svgEl("linearGradient", { id: "bm-b", x1: 1, y1: 0, x2: 0, y2: 0 });
+        [["0", "rgba(160,225,255,0)"], ["0.55", "rgba(150,220,255,.5)"], ["1", "rgba(240,252,255,.92)"]].forEach(function (s) { g2.appendChild(svgEl("stop", { offset: s[0], "stop-color": s[1] })); });
+        defs.appendChild(g2);
+        var kel = svgEl("g", { "class": "bm-lobus", style: "transform-origin:" + cx + "px " + cy + "px;transform:rotate(-18deg)" });
+        kel.appendChild(cuping(1, u * 1.5, u * 0.62, 0.55)); kel.appendChild(cuping(-1, u * 1.5, u * 0.62, 0.55));
+        kel.appendChild(cuping(1, u * 1.15, u * 0.4, 0.5)); kel.appendChild(cuping(-1, u * 1.15, u * 0.4, 0.5));
+        // filamen es
+        for (var i = 0; i < 14; i++) {
+            var a = i % 2 ? 1 : -1, yy = acak(-0.5, 0.5) * u * 0.8, p = svgEl("path", { d: "M" + cx + " " + cy + " Q " + (cx + a * u * 0.8) + " " + (cy + yy * 0.6) + " " + (cx + a * u * acak(1.1, 1.5)) + " " + (cy + yy), stroke: "#e8f8ff", "stroke-width": 0.6, "stroke-opacity": acak(0.15, 0.4).toFixed(2), fill: "none" });
+            kel.appendChild(p);
+        }
+        kel.appendChild(svgEl("circle", { cx: cx, cy: cy, r: 5, fill: "#ffffff", opacity: 0.95 }));
+        svg.appendChild(kel); l.appendChild(svg); host.appendChild(l);
+        return bintangBerlapis(host, W, H, {
+            warna: ["#ffffff", "#d6f4ff", "#a8e4ff", "#ffffff"],
+            lapis: [{ f: 8, n: 60, r: 1 }, { f: 18, n: 26, r: 2 }]
+        });
+    }
+
+    var PEMBANGUN = { nebula: nebula, stardust: stardust, lavender: lavender, sunflower: bunMatahari, lotus: lotus, hujan: hujan, laut: laut, api: api, exoplanet: exoplanet, lubanghitam: lubangHitam, kunang: kunangKunang, orbit: orbit, boomerang: boomerang };
 
     function hentikan() {
         if (latar) {
@@ -648,7 +731,7 @@
 
     // paralaks: kursor + gulir
     document.addEventListener("mousemove", function (e) {
-        if (!latar || latar.host.getAttribute("data-jenis").search(/nebula|stardust|exoplanet/) < 0) return;
+        if (!latar || latar.host.getAttribute("data-jenis").search(/nebula|stardust|exoplanet|orbit|boomerang/) < 0) return;
         mouse.tx = (e.clientX / window.innerWidth) * 2 - 1;
         mouse.ty = (e.clientY / window.innerHeight) * 2 - 1;
     }, { passive: true });
@@ -687,6 +770,14 @@
                 e.style.setProperty("--dx", acak(-60, 60).toFixed(0) + "px");
                 e.style.setProperty("--r", acak(180, 540).toFixed(0) + "deg");
                 e.style.setProperty("--d", acak(0, 0.7).toFixed(2) + "s"); w.appendChild(e);
+            }
+        } else if (jenis === "salju") {
+            for (i = 0; i < 16; i++) {
+                e = el("i", "salju");
+                e.style.setProperty("--x", acak(10, 95).toFixed(0) + "%");
+                e.style.setProperty("--s", acak(3, 8).toFixed(0) + "px");
+                e.style.setProperty("--dx", acak(-50, 50).toFixed(0) + "px");
+                e.style.setProperty("--d", acak(0, 0.8).toFixed(2) + "s"); w.appendChild(e);
             }
         } else if (jenis === "kunang") {
             for (i = 0; i < 9; i++) {
