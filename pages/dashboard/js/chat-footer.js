@@ -143,7 +143,7 @@ if (cariEmoji) {
     cariEmoji.addEventListener('input', () => renderPilihanEmoji(cariEmoji.value));
 }
 
-// Membuat badge reaksi (gaya WhatsApp: pil kecil di sudut bawah gelembung).
+// Membuat badge reaksi dan jumlah pengguna untuk satu pesan.
 function buatBarReaksiPesan(reaksi, idLawan, pesanId) {
     const emojiTerpakai = Object.entries(reaksi)
         .filter(([, pengguna]) => Array.isArray(pengguna) && pengguna.length > 0);
@@ -152,140 +152,28 @@ function buatBarReaksiPesan(reaksi, idLawan, pesanId) {
     const bar = document.createElement('div');
     bar.className = 'reaction-bar';
     const idPengguna = String(userAktif.id);
-    const total = emojiTerpakai.reduce((n, [, pengguna]) => n + pengguna.length, 0);
 
     emojiTerpakai.forEach(([emoji, pengguna]) => {
         const tombol = document.createElement('button');
         const sudahDipilih = pengguna.map(String).includes(idPengguna);
         tombol.type = 'button';
         tombol.className = 'reaction-badge' + (sudahDipilih ? ' mine' : '');
-        const lambang = document.createElement('span');
-        lambang.className = 'reaction-emoji';
-        lambang.textContent = emoji;
-        tombol.appendChild(lambang);
-        if (pengguna.length > 1 || emojiTerpakai.length > 1) {
-            const jumlah = document.createElement('span');
-            jumlah.className = 'reaction-count';
-            jumlah.textContent = String(pengguna.length);
-            tombol.appendChild(jumlah);
-        }
-        tombol.title = 'Lihat siapa yang bereaksi';
-        tombol.setAttribute('aria-label', `${emoji}, ${pengguna.length} reaksi. Lihat detail`);
-        tombol.setAttribute('aria-haspopup', 'dialog');
+        tombol.textContent = emoji + ' ' + pengguna.length;
+        tombol.title = sudahDipilih ? 'Klik untuk menghapus reaksi' : 'Klik untuk memberi reaksi';
+        tombol.setAttribute('aria-label', `${emoji}, ${pengguna.length} reaksi`);
         tombol.addEventListener('click', event => {
             event.stopPropagation();
-            tampilkanDetailReaksi(bar, reaksi, idLawan, pesanId);
+            toggleReaksiPesan(idLawan, pesanId, emoji);
         });
         bar.appendChild(tombol);
     });
-    if (total > 1 && emojiTerpakai.length > 1) bar.dataset.total = String(total);
+
     return bar;
 }
 
-// Rincian siapa yang bereaksi apa. Baris milik sendiri bisa diketuk untuk menghapus reaksi.
-let detailReaksiEl = null;
-function tutupDetailReaksi() {
-    if (detailReaksiEl) { detailReaksiEl.remove(); detailReaksiEl = null; }
-}
-function tampilkanDetailReaksi(jangkar, reaksi, idLawan, pesanId) {
-    tutupDetailReaksi();
-    const idSaya = String(userAktif.id);
-    const kotak = document.createElement('div');
-    kotak.className = 'rx-detail';
-    kotak.setAttribute('role', 'dialog');
-    kotak.setAttribute('aria-label', 'Reaksi pada pesan');
-    const judul = document.createElement('div');
-    judul.className = 'rx-detail-judul';
-    const daftar = [];
-    Object.entries(reaksi).forEach(([emoji, pengguna]) => {
-        if (Array.isArray(pengguna)) pengguna.forEach(id => daftar.push({ emoji, id: String(id) }));
-    });
-    daftar.sort((a, b) => (a.id === idSaya ? -1 : 0) - (b.id === idSaya ? -1 : 0));
-    judul.textContent = daftar.length + ' reaksi';
-    kotak.appendChild(judul);
-    const isi = document.createElement('div');
-    isi.className = 'rx-detail-daftar';
-    daftar.forEach(({ emoji, id }) => {
-        const milikku = id === idSaya;
-        const baris = document.createElement(milikku ? 'button' : 'div');
-        baris.className = 'rx-detail-baris' + (milikku ? ' milikku' : '');
-        if (milikku) baris.type = 'button';
-        const avatar = document.createElement('span');
-        avatar.className = 'rx-detail-avatar circle-avatar';
-        const nama = milikku ? 'Anda' : (getProfilChat(id).nama || 'Pengguna');
-        tampilkanAvatarChat(avatar, id, nama);
-        const teks = document.createElement('span');
-        teks.className = 'rx-detail-teks';
-        const n = document.createElement('strong');
-        n.textContent = nama;
-        teks.appendChild(n);
-        if (milikku) {
-            const ket = document.createElement('small');
-            ket.textContent = 'Ketuk untuk menghapus';
-            teks.appendChild(ket);
-        }
-        const e = document.createElement('span');
-        e.className = 'rx-detail-emoji';
-        e.textContent = emoji;
-        baris.append(avatar, teks, e);
-        if (milikku) baris.addEventListener('click', ev => {
-            ev.stopPropagation();
-            tutupDetailReaksi();
-            toggleReaksiPesan(idLawan, pesanId, emoji);
-        });
-        isi.appendChild(baris);
-    });
-    kotak.appendChild(isi);
-    document.body.appendChild(kotak);
-    detailReaksiEl = kotak;
-    const r = jangkar.getBoundingClientRect();
-    const m = 8, w = kotak.offsetWidth, h = kotak.offsetHeight;
-    let top = r.bottom + 6;
-    if (top + h > window.innerHeight - m) top = Math.max(m, r.top - h - 6);
-    const kiri = Math.max(m, Math.min(r.left, window.innerWidth - w - m));
-    kotak.style.left = kiri + 'px';
-    kotak.style.top = top + 'px';
-    const pertama = kotak.querySelector('button');
-    if (pertama) pertama.focus({ preventScroll: true });
-}
-document.addEventListener('pointerdown', event => {
-    if (detailReaksiEl && !detailReaksiEl.contains(event.target) && !event.target.closest('.reaction-badge')) tutupDetailReaksi();
-}, true);
-document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && detailReaksiEl) { event.stopPropagation(); tutupDetailReaksi(); }
-}, true);
-
-// Mengganti reaksi pengguna pada pesan, atau menghapusnya jika emoji sama dipilih lagi.
-function toggleReaksiPesan(idLawan, pesanId, emoji) {
-    if (!userAktif || !idLawan || !pesanId || !emoji) return;
-
-    const percakapanId = kunciKonversasi(userAktif.id, idLawan);
-    const semuaReaksi = bacaSemuaReaksiPesan();
-    const reaksiPercakapan = semuaReaksi[percakapanId] || (semuaReaksi[percakapanId] = {});
-    const reaksiPesan = reaksiPercakapan[pesanId] || (reaksiPercakapan[pesanId] = {});
-    const idPengguna = String(userAktif.id);
-    const reaksiSebelumnya = Object.keys(reaksiPesan).find(namaEmoji =>
-        Array.isArray(reaksiPesan[namaEmoji]) &&
-        reaksiPesan[namaEmoji].map(String).includes(idPengguna)
-    );
-
-    if (reaksiSebelumnya) {
-        reaksiPesan[reaksiSebelumnya] = reaksiPesan[reaksiSebelumnya]
-            .filter(id => String(id) !== idPengguna);
-        if (!reaksiPesan[reaksiSebelumnya].length) delete reaksiPesan[reaksiSebelumnya];
-    }
-    if (reaksiSebelumnya !== emoji) {
-        if (!Array.isArray(reaksiPesan[emoji])) reaksiPesan[emoji] = [];
-        if (!reaksiPesan[emoji].map(String).includes(idPengguna)) {
-            reaksiPesan[emoji].push(idPengguna);
-        }
-    }
-
-    if (!Object.keys(reaksiPesan).length) delete reaksiPercakapan[pesanId];
-    if (!Object.keys(reaksiPercakapan).length) delete semuaReaksi[percakapanId];
-    if (simpanSemuaReaksiPesan(semuaReaksi) && chatAktifId === idLawan) {
-        renderPesanAktif();
-    }
+async function toggleReaksiPesan(peer, id, emoji) {
+    try { await NgumpulDM.react(peer, id, emoji); }
+    catch (error) { setStatusDM(peer, NgumpulDM.label(error)); }
 }
 
 // Menempatkan popup pilihan reaksi di dekat pesan yang dipilih.
@@ -299,19 +187,6 @@ function tampilkanReaksiPesanPicker(pesanId, pembungkusPesan) {
     const rect = gelembung.getBoundingClientRect();
     const margin = 8;
     reaksiPesanEmojiPopup.style.display = 'flex';
-    // tandai reaksi milik sendiri (seperti WhatsApp) dan putar ulang animasi muncul
-    const reaksiSaya = (() => {
-        const semua = ambilReaksiPesan(chatAktifId, pesanId);
-        return Object.keys(semua).find(e => Array.isArray(semua[e]) && semua[e].map(String).includes(String(userAktif.id))) || '';
-    })();
-    reaksiPesanEmojiPopup.querySelectorAll('.reaksi-cepat[data-emoji]').forEach(b => {
-        const aktif = !!reaksiSaya && b.dataset.emoji === reaksiSaya;
-        b.classList.toggle('dipilih', aktif);
-        b.setAttribute('aria-pressed', String(aktif));
-    });
-    reaksiPesanEmojiPopup.classList.remove('rx-buka');
-    void reaksiPesanEmojiPopup.offsetWidth;
-    reaksiPesanEmojiPopup.classList.add('rx-buka');
     const popupW = reaksiPesanEmojiPopup.offsetWidth;
     const popupH = reaksiPesanEmojiPopup.offsetHeight;
     const left = Math.max(margin, Math.min(
@@ -380,11 +255,6 @@ document.addEventListener('keydown', event => {
     }
 });
 
-// Memperbarui tampilan jika reaksi berubah di tab browser lain.
-window.addEventListener('storage', event => {
-    if (event.key === KEY_REAKSI_PESAN && chatAktifId) renderPesanAktif();
-});
-
 function tutupPanelLampiran() {
     if (!panelLampiran || panelLampiran.hidden) return;
     panelLampiran.hidden = true;
@@ -397,8 +267,9 @@ function tutupPanelLampiran() {
 // mic tampil kalau kolom kosong, tombol Kirim tampil kalau ada teks (seperti WhatsApp)
 function perbaruiTombolKirim() {
     const adaTeks = !!(inputTeksKirim && inputTeksKirim.value.trim());
-    if (btnKirimPesan) btnKirimPesan.hidden = !adaTeks;
-    if (btnMic) btnMic.hidden = adaTeks;
+    const rekam = sedangMerekamDM();
+    if (btnKirimPesan) btnKirimPesan.hidden = !adaTeks || rekam;
+    if (btnMic) btnMic.hidden = adaTeks && !rekam;
 }
 
 if (btnLampir && panelLampiran) {
@@ -423,44 +294,43 @@ if (inputTeksKirim) inputTeksKirim.addEventListener('input', () => {
     perbaruiTombolKirim();
     if (!chatAktifId) return;
     simpanDrafChat(chatAktifId, inputTeksKirim.value);
+    NgumpulDM.typing();
     window.clearTimeout(timerDrafDaftarChat);
     timerDrafDaftarChat = window.setTimeout(renderChatList, 250);
 });
 perbaruiTombolKirim();
 
-function kirimPesanAktif() {
-    if (!chatAktifId || !userAktif) return;
-    if (penggunaDiblokir(userAktif.id, chatAktifId) || penggunaDiblokir(chatAktifId, userAktif.id)) return;
+let mengirimTeksDM = false;
 
-    if (antreanGambar.length > 0) {
-        kirimSemuaGambarAntrean();
+async function kirimPesanAktif() {
+    const peer = chatAktifId;
+    if (!peer || chatTerblokir(peer) || mengirimTeksDM || sedangMerekamDM()) return;
+    if (antreanGambar.length) {
+        await kirimSemuaGambarAntrean();
         return;
     }
-
-    const teks = (inputTeksKirim ? inputTeksKirim.value : '').trim();
-    if (!teks) return;
-
-    const daftarPesan = ambilPesanChat(chatAktifId);
-    daftarPesan.push({
-        id: buatIdPesan(),
-        sender: userAktif.id,
-        text: teks,
-        ...(idBalasanAktif ? { replyTo: idBalasanAktif } : {}),
-        time: new Date().toISOString(),
-        status: 'terkirim'
-    });
-
-    if (!simpanPesanChat(chatAktifId, daftarPesan)) return;
-    window.clearTimeout(timerDrafDaftarChat);
-    simpanDrafChat(chatAktifId, '');
-    batalkanBalasanPesan();
-
-    if (inputTeksKirim) {
-        inputTeksKirim.value = '';
+    const teksAwal = inputTeksKirim.value;
+    const text = teksAwal.trim();
+    const replyToMessageId = idBalasanAktif;
+    if (!text) return;
+    mengirimTeksDM = true;
+    btnKirimPesan.disabled = true;
+    setStatusDM(peer, 'Mengirim pesan…');
+    try {
+        await NgumpulDM.send(peer, { text, ...(replyToMessageId ? { replyToMessageId } : {}) });
+        if (chatAktifId === peer && inputTeksKirim.value === teksAwal && idBalasanAktif === replyToMessageId) {
+            inputTeksKirim.value = '';
+            batalkanBalasanPesan(false);
+            simpanDrafChat(peer, '', null);
+        } else if (chatAktifId !== peer && bacaDrafChat(peer)?.teks === teksAwal &&
+            bacaDrafChat(peer)?.reply === replyToMessageId) simpanDrafChat(peer, '', null);
+        setStatusDM(peer, '');
+        perbaruiTombolKirim();
+        renderChatList();
+    } catch (error) {
+        setStatusDM(peer, NgumpulDM.label(error, 'Pesan gagal dikirim. Tekan Kirim untuk mencoba lagi.'));
+    } finally {
+        mengirimTeksDM = false;
+        perbaruiKontrolBlokir();
     }
-    perbaruiTombolKirim();
-
-    renderPesanAktif();
-    renderChatList();
-    if (pencarianPesanTerbuka()) renderHasilPencarianPesan();
 }

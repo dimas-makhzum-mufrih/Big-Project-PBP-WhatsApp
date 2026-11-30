@@ -35,7 +35,6 @@
 .settings-list-flow .settings-row-item[role="button"] { cursor: pointer; }
 
 /* efek preferensi */
-html[data-ukuran-set] .chat-bubble, html[data-ukuran-set] .grup-pesan-isi { font-size: var(--ukuran-pesan) !important; }
 html[data-sembunyi-preview] .card-preview, html[data-sembunyi-preview] .grup-baris .card-preview { display: none !important; }
 html[data-gerak-kurang] *, html[data-gerak-kurang] *::before, html[data-gerak-kurang] *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
 html[data-gerak-kurang] .latar-efek, html[data-gerak-kurang] [class*="efek-kirim"] { display: none !important; }
