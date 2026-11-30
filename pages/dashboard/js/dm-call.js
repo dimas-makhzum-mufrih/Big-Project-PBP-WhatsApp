@@ -270,7 +270,7 @@ const NgumpulPanggilanDM = (() => {
                     if (row && !(operation && row.status === 'ringing')) update(row);
                 } else if (!operation) {
                     const incoming = calls.find(item => item.recipientId === idMe && item.status === 'ringing' && !dismissed.has(item.id));
-                    if (incoming) show(incoming, false);
+                    if (incoming && !(window.NgumpulSet && window.NgumpulSet.get('dnd'))) show(incoming, false);
                 }
                 renderHistory();
                 statusRiwayat.textContent = calls.length ? '' : 'Belum ada panggilan pribadi.';

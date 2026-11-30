@@ -300,6 +300,10 @@
     var barG = null;
     async function sematG(id, pasang) {
         try {
+            if (pasang && window.NgumpulPremium && boxGrup.querySelectorAll("[data-pinned=true]").length >= window.NgumpulPremium.batasPin()) {
+                var b = window.NgumpulPremium.batasPin();
+                return kabar(b > 3 ? "Maksimal " + b + " pesan disematkan. Lepas salah satu dulu." : "Maksimal 3 pesan disematkan. Premium bisa 5: buka Pengaturan > Premium.");
+            }
             await window.NgumpulRuang.pin(id, pasang);
             kabar(pasang ? "Pesan disematkan" : "Sematan dilepas");
         } catch (error) { kabar(error.message); }

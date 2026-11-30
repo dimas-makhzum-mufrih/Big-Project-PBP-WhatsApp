@@ -959,3 +959,9 @@ html[data-objek="sembunyi"] .latar-hidup .bara { display: none; }
 .pv-rainy { --pv-bg: linear-gradient(150deg,#0d1620,#34526d); --pv-border: #223140; --pv-line: #4a6a85; --pv-acc: #7fb6d9; }
 .pv-ocean { --pv-bg: linear-gradient(180deg,#0a6f86,#021c28); --pv-border: #0f4558; --pv-line: #1aa0a8; --pv-acc: #3dd6d0; }
 .pv-campfire { --pv-bg: linear-gradient(180deg,#0d0603,#6a2f10); --pv-border: #3a2012; --pv-line: #6a2f10; --pv-acc: #ff8a2a; }
+.pv-proximaterra { --pv-bg: radial-gradient(circle at 80% 20%,#ffb454 0 14%,transparent 15%), linear-gradient(150deg,#06121a,#0f4a52 70%,#2a1a34); --pv-border: #17394a; --pv-line: #14594f; --pv-acc: #2ee6c8; }
+.pv-eventhorizon { --pv-bg: radial-gradient(circle at 70% 40%,#000 0 14%,#ff2d1f 15% 17%,transparent 22%), #000; --pv-border: #3a0d0b; --pv-line: #240606; --pv-acc: #ff2d1f; }
+.pv-wisteriadusk { --pv-bg: radial-gradient(circle at 30% 70%,#fff7b0 0 3%,transparent 4%), linear-gradient(180deg,#3a2a7a,#120d24); --pv-border: #2f2459; --pv-line: #4a3790; --pv-acc: #b69cff; }
+.pv-liquidglass { --pv-bg: radial-gradient(circle at 20% 25%,#8aa4ff,transparent 55%), radial-gradient(circle at 80% 30%,#ff9ad5,transparent 55%), radial-gradient(circle at 60% 90%,#86e6d2,transparent 55%), #eef2ff; --pv-border: #d5ddf5; --pv-line: rgba(255,255,255,.8); --pv-acc: #6b8bff; }
+.pv-keplerazure { --pv-bg: radial-gradient(circle at 75% 35%,#fff 0 6%,#3d8bff 7% 14%,transparent 15%), linear-gradient(150deg,#040b1a,#0f2f6a); --pv-border: #14305a; --pv-line: #1747a8; --pv-acc: #8fc0ff; }
+.pv-boomerang { --pv-bg: radial-gradient(ellipse 30% 55% at 28% 50%,rgba(214,244,255,.85),transparent 70%), radial-gradient(ellipse 30% 55% at 72% 50%,rgba(214,244,255,.85),transparent 70%), #061424; --pv-border: #174263; --pv-line: #1a6a96; --pv-acc: #d6f4ff; }

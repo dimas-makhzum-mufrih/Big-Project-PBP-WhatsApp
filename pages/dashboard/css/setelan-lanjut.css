@@ -1,0 +1,40 @@
+/* Sub-halaman Pengaturan (setelan-lanjut.js) + efek preferensi global */
+.sl-halaman { padding: 14px 16px 28px; display: grid; gap: 14px; align-content: start; flex: 1; min-height: 0; overflow-y: auto; }
+.settings-premium-page { flex: 1; min-height: 0; overflow-y: auto; }
+.sl-halaman[hidden] { display: none; }
+.sl-intro { margin: 0; font-size: .84rem; color: var(--teks-redup); }
+.sl-kartu { background: var(--bg-putih); border: 1px solid var(--border-warna); border-radius: 16px; padding: 6px 14px 8px; display: grid; }
+.sl-judul { margin: 10px 0 2px; font-size: .74rem; text-transform: uppercase; letter-spacing: .05em; color: var(--warna-utama); }
+.sl-baris { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--border-warna); }
+.sl-kartu > .sl-baris:last-child, .sl-daftar > .sl-baris:last-child { border-bottom: 0; }
+.sl-kolom { flex-direction: column; align-items: stretch; }
+.sl-rapat { padding: 7px 0; }
+.sl-teks { display: grid; gap: 2px; min-width: 0; }
+.sl-teks b { font-weight: 600; font-size: .94rem; color: var(--teks-gelap); }
+.sl-teks small, .sl-baris > small { font-size: .78rem; color: var(--teks-redup); line-height: 1.35; }
+.sl-tombol { flex: none; padding: 8px 14px; border-radius: 12px; border: 1px solid var(--border-warna); background: var(--bg-abu-input); color: var(--teks-gelap); font: inherit; font-size: .84rem; font-weight: 600; cursor: pointer; }
+.sl-tombol:hover { border-color: var(--warna-utama); }
+.sl-tombol.bahaya { color: #d93a3a; border-color: color-mix(in srgb, #d93a3a 40%, var(--border-warna)); }
+.sl-tombol.utama { background: var(--warna-utama); color: var(--teks-kontras, #fff); border-color: transparent; margin: 8px 0 4px; }
+.sl-seg { display: flex; gap: 4px; padding: 3px; border-radius: 12px; background: var(--bg-abu-input); }
+.sl-seg-opsi { flex: 1; padding: 7px 4px; border: 0; border-radius: 9px; background: transparent; color: var(--teks-redup); font: inherit; font-size: .8rem; font-weight: 600; cursor: pointer; }
+.sl-seg-opsi[aria-checked="true"] { background: var(--warna-utama); color: var(--teks-kontras, #fff); }
+.sl-kosong { margin: 8px 0; font-size: .82rem; color: var(--teks-redup); }
+.sl-meter { display: flex; height: 10px; border-radius: 99px; overflow: hidden; background: var(--bg-abu-input); gap: 2px; margin: 8px 0 4px; }
+.sl-titik { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; }
+.sl-teks:has(.sl-titik) { display: flex; align-items: center; }
+.sl-detail { border-bottom: 1px solid var(--border-warna); padding: 10px 0; }
+.sl-detail:last-child { border-bottom: 0; }
+.sl-detail summary { cursor: pointer; font-weight: 600; font-size: .9rem; color: var(--teks-gelap); }
+.sl-detail p { margin: 8px 0 2px; font-size: .84rem; color: var(--teks-redup); line-height: 1.45; }
+.sl-kbd { font: 600 .76rem ui-monospace, monospace; padding: 3px 8px; border-radius: 7px; background: var(--bg-abu-input); border: 1px solid var(--border-warna); color: var(--teks-gelap); }
+.sl-area { width: 100%; box-sizing: border-box; margin-top: 8px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border-warna); background: var(--bg-abu-input); color: var(--teks-gelap); font: inherit; font-size: .9rem; resize: vertical; }
+.sl-toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; z-index: 9999; background: #222; color: #fff; padding: 10px 16px; border-radius: 12px; font-size: .86rem; transition: .2s; }
+.sl-toast.tampil { opacity: 1; transform: translate(-50%, 0); }
+.sl-kartu-tema { width: 100%; max-width: 640px; box-sizing: border-box; margin: 0 auto 14px; }
+.settings-list-flow .settings-row-item[role="button"] { cursor: pointer; }
+
+/* efek preferensi */
+html[data-sembunyi-preview] .card-preview, html[data-sembunyi-preview] .grup-baris .card-preview { display: none !important; }
+html[data-gerak-kurang] *, html[data-gerak-kurang] *::before, html[data-gerak-kurang] *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+html[data-gerak-kurang] .latar-efek, html[data-gerak-kurang] [class*="efek-kirim"] { display: none !important; }

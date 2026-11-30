@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="css/chat.css">
     <link rel="stylesheet" href="css/dm.css">
     <link rel="stylesheet" href="css/setelan.css">
+    <link rel="stylesheet" href="css/setelan-lanjut.css">
     <link rel="stylesheet" href="css/grup.css">
     <link rel="stylesheet" href="css/media.css">
     <link rel="stylesheet" href="../../assets/css/variables.css">
@@ -646,7 +647,7 @@
                     <button class="reaksi-cepat" type="button" data-emoji="🙏" aria-label="Reaksi terima kasih"
                         title="Terima kasih">🙏</button>
                     <button class="reaksi-cepat reaksi-lainnya" id="btn-reaksi-lainnya" type="button"
-                        aria-label="Pilih emoji lainnya" title="Emoji lainnya">➕</button>
+                        aria-label="Pilih emoji lainnya" title="Emoji lainnya"><svg class="rx-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></button>
                 </div>
 
             </section>
@@ -727,6 +728,19 @@
                         </div>
                     </div>
                     <div class="settings-card">
+                        <!-- PREMIUM -->
+                        <div class="settings-row-item premium-row" id="baris-premium" data-fitur="premium" role="button" tabindex="0">
+                            <span class="settings-item-icon premium-ikon">
+                                <svg class="ikon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>
+                            </span>
+                            <div class="settings-item-text">
+                                <b>Premium</b>
+                                <small id="premium-ringkas">Tema eksklusif dan lebih banyak sematan</small>
+                            </div>
+                            <svg class="ikon settings-arrow" aria-hidden="true">
+                                <use href="#i-next" />
+                            </svg>
+                        </div>
                         <div class="settings-row-item" data-fitur="akun" role="button" tabindex="0"><span
                                 class="settings-item-icon"><svg class="ikon" aria-hidden="true">
                                     <use href="#i-user" />
@@ -751,7 +765,7 @@
                                 <use href="#i-next" />
                             </svg>
                         </div>
-                        <div class="settings-row-item" data-fitur="chat" title="Segera hadir"><span
+                        <div class="settings-row-item" data-fitur="chat"><span
                                 class="settings-item-icon"><svg class="ikon" aria-hidden="true">
                                     <use href="#i-chat" />
                                 </svg></span>
@@ -770,7 +784,7 @@
                                 <use href="#i-next" />
                             </svg>
                         </button>
-                        <div class="settings-row-item" data-fitur="privasi" title="Segera hadir"><span
+                        <div class="settings-row-item" data-fitur="privasi"><span
                                 class="settings-item-icon"><svg class="ikon" aria-hidden="true">
                                     <use href="#i-lock" />
                                 </svg></span>
@@ -779,7 +793,7 @@
                                 <use href="#i-next" />
                             </svg>
                         </div>
-                        <div class="settings-row-item" data-fitur="panggilan" title="Segera hadir"><span
+                        <div class="settings-row-item" data-fitur="panggilan"><span
                                 class="settings-item-icon"><svg class="ikon" aria-hidden="true">
                                     <use href="#i-phone" />
                                 </svg></span>
@@ -788,7 +802,7 @@
                                 <use href="#i-next" />
                             </svg>
                         </div>
-                        <div class="settings-row-item" data-fitur="penyimpanan" title="Segera hadir"><span
+                        <div class="settings-row-item" data-fitur="penyimpanan"><span
                                 class="settings-item-icon"><svg class="ikon" aria-hidden="true">
                                     <use href="#i-disk" />
                                 </svg></span>
@@ -797,7 +811,7 @@
                                 <use href="#i-next" />
                             </svg>
                         </div>
-                        <div class="settings-row-item" data-fitur="grup-server" title="Segera hadir"><span
+                        <div class="settings-row-item" data-fitur="grup-server"><span
                                 class="settings-item-icon"><svg class="ikon" aria-hidden="true">
                                     <use href="#i-grup" />
                                 </svg></span>
@@ -806,7 +820,7 @@
                                 <use href="#i-next" />
                             </svg>
                         </div>
-                        <div class="settings-row-item" data-fitur="bantuan" title="Segera hadir"><span
+                        <div class="settings-row-item" data-fitur="bantuan"><span
                                 class="settings-item-icon"><svg class="ikon" aria-hidden="true">
                                     <use href="#i-help" />
                                 </svg></span>
@@ -848,6 +862,25 @@
                                 Nonaktif</p>
                         </div>
                     </div>
+                </section>
+                <!-- Halaman Premium -->
+                <section class="settings-premium-page" id="panel-setelan-premium" aria-labelledby="premium-judul" hidden>
+                    <div class="premium-hero">
+                        <span class="premium-mahkota" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg></span>
+                        <h3 id="premium-judul">Ngumpul Premium</h3>
+                        <p id="premium-status-teks">Buka semua tema dan fitur ekstra.</p>
+                        <span class="premium-lencana" id="premium-lencana" hidden>Aktif</span>
+                    </div>
+                    <table class="premium-tabel">
+                        <thead><tr><th scope="col">Fitur</th><th scope="col">Gratis</th><th scope="col" class="premium-kolom">Premium</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">Tema dasar (Terang, Gelap)</th><td>✓</td><td class="premium-kolom">✓</td></tr>
+                            <tr><th scope="row">Semua tema premium dan efeknya</th><td>–</td><td class="premium-kolom">✓</td></tr>
+                            <tr><th scope="row">Sematan pesan per chat</th><td>3</td><td class="premium-kolom">5</td></tr>
+                        </tbody>
+                    </table>
+                    <p class="premium-catatan">Ini versi demo: belum ada pembayaran sungguhan. Premium aktif hanya untuk akun ini di perangkat ini.</p>
+                    <button type="button" class="premium-tombol" id="btn-premium-aksi">Aktifkan Premium</button>
                 </section>
                 <!-- Halaman Pengaturan Tema -->
                 <div class="settings-theme-page" id="panel-setelan-tema" hidden>
@@ -1651,6 +1684,8 @@
     <script type="text/plain" data-setelah-login="js/grup.js?v=4"></script>
     <script type="text/plain" data-setelah-login="../../assets/js/notifikasi.js"></script>
     <script type="text/plain" data-setelah-login="js/setelan-api.js?v=3"></script>
+    <script type="text/plain" data-setelah-login="js/premium.js"></script>
+    <script type="text/plain" data-setelah-login="js/setelan-lanjut.js"></script>
     <script type="text/plain" data-setelah-login="../../assets/js/tema-efek.js"></script>
     <script type="text/plain" data-setelah-login="../../assets/js/format-teks.js"></script>
     <script type="text/plain" data-setelah-login="../../assets/js/aksi-pesan.js"></script>

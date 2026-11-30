@@ -296,6 +296,7 @@ const NgumpulDM = (() => {
     }
 
     function acknowledge(peer, mode = 'read', force = false) {
+        if (mode === 'read' && !force && window.NgumpulSet && window.NgumpulSet.get('bacaTanda') === false) mode = 'delivered';
         return once(peer, 'receipt:' + mode + (force ? ':manual' : ''), async () => {
             if (force) await refresh(peer);
             const state = room(peer);

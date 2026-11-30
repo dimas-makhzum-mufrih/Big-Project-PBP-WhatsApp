@@ -361,6 +361,11 @@ function renderPesanAktif(jagaGulir = false) {
             btnPin.disabled = true;
             try {
                 const sudah = NgumpulDM.readPins(peer).some(p => p.id === item.id);
+                if (!sudah && window.NgumpulPremium && NgumpulDM.readPins(peer).length >= NgumpulPremium.batasPin()) {
+                    const b = NgumpulPremium.batasPin();
+                    tampilkanToastPin(b);
+                    return;
+                }
                 await NgumpulDM.pin(peer, item.id, !sudah);
             } catch (error) {
                 setStatusDM(peer, NgumpulDM.label(error));
@@ -604,4 +609,12 @@ function bukaChat(idLawan) {
     if (inputTeksKirim && !pencarianPesanTerbuka()) {
         inputTeksKirim.focus();
     }
+}
+
+// Pesan batas sematan (gratis 3, Premium 5)
+function tampilkanToastPin(batas) {
+    if (typeof tampilToastTema !== 'function') return;
+    tampilToastTema(batas > 3
+        ? 'Maksimal ' + batas + ' pesan disematkan. Lepas salah satu dulu.'
+        : 'Maksimal 3 pesan disematkan. Premium bisa 5: buka Pengaturan > Premium.');
 }

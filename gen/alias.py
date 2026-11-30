@@ -35,5 +35,6 @@ def proses(c,M=M):
         v=varian(pre,M)
         if v:out.append(',\n'.join(v)+'{'+body+'}\n')
     return ''.join(out)
-src=''.join(strip(open(f,encoding='utf-8').read()) for f in sys.argv[2:])
-open(sys.argv[1],'w',encoding='utf-8').write('/* Hasil otomatis: gaya tema untuk ruang grup/server dan layar panggilan (alias dari chat pribadi). Jangan diedit, ubah tema-gaya.css/themes.css lalu buat ulang. */\n'+proses(src)+'\n/* layar panggilan: latar & hiasan sama dengan ruang */\n'+proses(src,M2))
+if __name__=='__main__':
+    src=''.join(strip(open(f,encoding='utf-8').read()) for f in sys.argv[2:])
+    open(sys.argv[1],'w',encoding='utf-8').write('/* Hasil otomatis: gaya tema untuk ruang grup/server dan layar panggilan (alias dari chat pribadi). Jangan diedit, ubah tema-gaya.css/themes.css lalu buat ulang. */\n'+proses(src)+'\n/* layar panggilan: latar & hiasan sama dengan ruang */\n'+proses(src,M2))

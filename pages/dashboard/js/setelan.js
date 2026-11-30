@@ -9,19 +9,24 @@ const PACK_BARU = [
         ]
     },
     {
-        id: 'cosmos', judul: 'Cosmos', ket: 'Gelap berbintang, ada bintang jatuh \u00b7 3 tema',
+        id: 'cosmos', judul: 'Andromeda', ket: 'Galaksi, planet asing, dan lubang hitam \u00b7 7 tema',
         tema: [
-            ['nebula', 'Nebula', 'Awan ungu, latar mengikuti kursor'],
-            ['supernova', 'Supernova', 'Magenta menyala, bubble berpendar'],
-            ['stardust', 'Stardust', 'Debu bintang emas yang berkelip']
+            ['proximaterra', 'Proxima Terra', 'Planet bercincin, dua matahari, UI kaca'],
+            ['keplerazure', 'Kepler Azure', 'HUD biru-putih, siku tajam, cincin orbit'],
+            ['boomerang', 'Boomerang Nebula', 'Nebula terdingin di semesta, kaca beku'],
+            ['eventhorizon', 'Event Horizon', 'Lubang hitam, cakram dan garis merah'],
+            ['nebula', 'Nebula', 'Bentuk awan organik, latar mengikuti kursor'],
+            ['supernova', 'Supernova', 'Sudut diagonal, magenta menyala'],
+            ['stardust', 'Stardust', 'Bingkai emas tipis, serif elegan']
         ]
     },
     {
-        id: 'bunga', judul: 'Bunga', ket: 'Terang, ada hiasan tanaman \u00b7 3 tema',
+        id: 'bunga', judul: 'Bunga', ket: 'Hiasan tanaman, ada kunang-kunang \u00b7 4 tema',
         tema: [
             ['lavender', 'Lavender Field', 'Hamparan lavender, kelopak jatuh'],
             ['sunflower', 'Sunflower', 'Bunga menghadap matahari sesuai jam'],
-            ['lotus', 'Lotus Pond', 'Kolam teratai, riak saat kirim']
+            ['lotus', 'Lotus Pond', 'Kolam teratai, riak saat kirim'],
+            ['wisteriadusk', 'Wisteria Dusk', 'Wisteria senja, kunang-kunang beterbangan']
         ]
     },
     {
@@ -63,6 +68,7 @@ function bangunTemaBaru() {
     const daftarSatu = single.querySelector('.tema-daftar-satu');
     if (daftarSatu) {
         daftarSatu.insertAdjacentHTML('beforeend',
+            htmlKartuTema('liquidglass', 'Liquid Glass', 'Kaca cair bening, gradasi bergerak, UI modern', false) +
             htmlKartuTema('goldenhour', 'Golden Hour', 'Langit berganti lima fase, halus mengikuti jam', false) +
             '<div class="sky-cycle" id="panel-golden" hidden>' +
             '<div class="sky-cycle-kepala"><b>Golden Hour</b><small id="golden-status"></small></div>' +
@@ -546,44 +552,9 @@ tombolPilihanTema.forEach(button => {
     });
 });
 
-// ===== Buka kunci Ngumpul Plus (rahasia) =====
-// Syarat: foto profil + banner sudah dipasang.
-// Lalu di dashboard klik tab Chat, tab Teman, kembali ke tab Chat.
+// ===== Ngumpul Plus (Premium) =====
+// Tidak lagi memakai kode rahasia. Aktivasi lewat Pengaturan > Premium (premium.js).
 const KUNCI_PREMIUM = 'ngumpul_premium_';
-let urutanTab = [];
-
-function syaratPlusTerpenuhi() {
-    if (!userAktif) return false;
-
-    const media = bacaMedia(userAktif.id);
-    const adaGambar = v => typeof v === 'string' && v.startsWith('data:image/');
-
-    return adaGambar(media.avatar) && adaGambar(media.banner);
-}
-
-function catatLangkahTab(langkah) {
-    if (!userAktif || !window.NgumpulTheme || NgumpulTheme.isPremium()) return;
-
-    urutanTab.push(langkah);
-    urutanTab = urutanTab.slice(-3);
-
-    if (urutanTab.join(',') === 'chat,teman,chat' && syaratPlusTerpenuhi()) {
-        urutanTab = [];
-        bukaNgumpulPlus();
-    }
-}
-
-// ===== Pemantau urutan tab untuk buka kunci Ngumpul Plus =====
-// Listener tambahan: tidak mengganggu handler tab di file lain, dan memakai
-// getElementById langsung agar tidak bentrok nama variabel (tabChat, tabTeman).
-[
-    ['tab-chat', 'chat'],
-    ['tab-teman', 'teman'],
-    ['btn-kembali-dari-teman', 'chat']
-].forEach(([idElemen, langkah]) => {
-    const el = document.getElementById(idElemen);
-    if (el) el.addEventListener('click', () => catatLangkahTab(langkah));
-});
 
 function bukaNgumpulPlus() {
     try {

@@ -132,7 +132,7 @@ input {
 .dropdown-option .ikon {
     width: 18px;
     height: 18px;
-    color: var(--aksen-teks)
+    color: var(--warna-utama)
 }
 
 .dropdown-sekat {
@@ -181,7 +181,7 @@ input {
 }
 
 .tab.aktif {
-    color: var(--aksen-teks);
+    color: var(--warna-utama);
     border-color: var(--warna-utama);
     font-weight: 600
 }
@@ -398,5 +398,7 @@ input {
     margin: 24px 16px;
     text-align: center;
     line-height: 1.5
-
 }
+
+/* Menu titik tiga harus selalu di atas tab (tema dengan backdrop-filter membuat stacking context di header) */
+.header-kiri { position: relative; z-index: 30 }

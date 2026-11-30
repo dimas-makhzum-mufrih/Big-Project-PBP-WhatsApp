@@ -60,7 +60,7 @@ document.addEventListener('keydown', event => {
 if (btnKirimPesan && inputTeksKirim) {
     btnKirimPesan.addEventListener('click', kirimPesanAktif);
     inputTeksKirim.addEventListener('keydown', event => {
-        if (event.key === 'Enter' && !event.shiftKey && !event.isComposing && !event.repeat) {
+        if (event.key === 'Enter' && !event.shiftKey && !event.isComposing && !event.repeat && ((window.NgumpulSet ? window.NgumpulSet.get('enterKirim') !== false : true) || event.ctrlKey || event.metaKey)) {
             event.preventDefault();
             kirimPesanAktif();
         }
