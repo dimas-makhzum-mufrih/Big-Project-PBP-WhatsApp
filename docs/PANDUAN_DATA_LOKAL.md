@@ -1,5 +1,7 @@
 # Panduan Data Lokal Ngumpul
 
+> **Catatan:** panduan ini untuk mode data lokal lama. Sejak integrasi server, akun, pesan, dan teman disimpan di server (lihat `ENDPOINT.md`). Yang masih lokal hanya pengaturan perangkat dan tema.
+
 Aplikasi ini **tidak punya server dan database**. Semua data (akun, profil, sesi login, kode OTP, dan kontak) disimpan **di dalam browser** kamu sendiri. Panduan ini menjelaskan cara melihat, mengubah, dan menghapus data itu.
 
 ---

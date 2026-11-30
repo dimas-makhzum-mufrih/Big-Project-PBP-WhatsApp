@@ -1,4 +1,4 @@
-"""Membuat assets/css/tema-baru.css dari gen/baru.in (+ palet) lalu menambah varian ruang grup (alias.py).
+"""Membuat assets/css/tema/tema-baru.css dari gen/baru.in (+ palet) lalu menambah varian ruang grup (alias.py).
 Jalankan dari folder gen/:  python build_baru.py"""
 import re, sys
 sys.argv = ['x']
@@ -31,5 +31,5 @@ out_blok = '\n'.join(out)
 for a, b in ID.items():
     out_blok = out_blok.replace('data-theme="%s"' % a, 'data-theme="%s"' % b)
 grup = alias.proses(re.sub(r'/\*.*?\*/', '', out_css, flags=re.S)) + '\n' + alias.proses(re.sub(r'/\*.*?\*/', '', out_css, flags=re.S), alias.M2)
-open('../assets/css/tema-baru.css', 'w', encoding='utf-8').write(out_blok + '\n' + out_css + '\n/* ruang grup & layar panggilan (alias otomatis) */\n' + grup)
+open('../assets/css/tema/tema-baru.css', 'w', encoding='utf-8').write(out_blok + '\n' + out_css + '\n/* ruang grup & layar panggilan (alias otomatis) */\n' + grup)
 print('ok', len(out_blok + out_css + grup))
