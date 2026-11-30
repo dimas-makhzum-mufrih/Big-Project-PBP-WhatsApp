@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arsip Pesan - WhatsApp</title>
+  <link rel="stylesheet" href="../../assets/css/arsip-pesan.css">
+</head>
+<body style="background-color: #111b21; color: #e9edef; font-family: sans-serif; margin: 0;">
+
+  <div style="width: 360px; max-width: 100%; border-right: 1px solid #2a3942; height: 100vh;">
+    <div style="padding: 16px; background: #202c33; font-weight: bold; font-size: 18px;">
+      Chat
+    </div>
+
+    <!-- Banner Diarsipkan -->
+    <div class="wa-archive-banner" onclick="openArchivePanel()">
+      <div class="wa-archive-left">
+        <span class="wa-archive-icon">📥</span>
+        <span>Diarsipkan</span>
+      </div>
+      <span class="wa-archive-count" id="archive-count-badge">1</span>
+    </div>
+
+    <!-- Simulasi Tombol Arsipkan Chat -->
+    <div style="padding: 16px;">
+      <p style="font-size: 13px; color: #8696a0;">Uji Coba Arsip:</p>
+      <button class="wa-btn-unarchive" onclick="toggleArchiveChat('chat-1')">Arsipkan "Kelompok PBP"</button>
+    </div>
+  </div>
+
+  <!-- Panel Geser Arsip -->
+  <div class="wa-archive-panel" id="panel-arsip">
+    <div class="wa-archive-header">
+      <button class="wa-archive-back" onclick="closeArchivePanel()">&larr;</button>
+      <span>Diarsipkan</span>
+    </div>
+    <div class="wa-archive-body" id="list-chat-arsip"></div>
+  </div>
+
+  <script src="../../assets/js/arsip-pesan.js"></script>
+</body>
+</html>
