@@ -1,0 +1,104 @@
+/* Panel Geser Pesan Berbintang */
+.wa-starred-panel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 360px;
+  max-width: 100%;
+  height: 100vh;
+  background-color: #111b21;
+  color: #e9edef;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(-100%);
+  transition: transform 0.25s ease-in-out;
+  box-shadow: 2px 0 12px rgba(0, 0, 0, 0.4);
+}
+
+.wa-starred-panel.active {
+  transform: translateX(0);
+}
+
+.wa-starred-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 20px;
+  background-color: #202c33;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.wa-starred-back {
+  background: none;
+  border: none;
+  color: #e9edef;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.wa-starred-body {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.wa-starred-item {
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(134, 150, 160, 0.12);
+}
+
+.wa-starred-item:hover {
+  background-color: #202c33;
+}
+
+.wa-starred-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #8696a0;
+  margin-bottom: 6px;
+}
+
+.wa-starred-bubble {
+  background-color: #005c4b;
+  color: #e9edef;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  display: inline-block;
+  max-width: 90%;
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.wa-starred-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #8696a0;
+}
+
+.wa-btn-star {
+  background-color: transparent;
+  border: 1px solid #00a884;
+  color: #00a884;
+  padding: 5px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.wa-btn-star:hover {
+  background-color: #00a884;
+  color: #111b21;
+}
+
+.wa-starred-empty {
+  text-align: center;
+  color: #8696a0;
+  padding: 48px 24px;
+  font-size: 14px;
+  line-height: 1.5;
+}
