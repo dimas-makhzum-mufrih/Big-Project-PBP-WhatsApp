@@ -1,6 +1,6 @@
 /* =====================================================================
    PASTEL PARTY (zona: tema)
-   Tema bawaan (gratis). Gaya pop yang dilembutkan: garis lavender tipis, grid pastel,
+   Tema premium (pack Single). Gaya pop yang dilembutkan: garis lavender tipis, grid pastel,
    bayangan bergeser, gelombang di tepi header dan footer, stiker bintang/hati/tanda *,
    ombak dan gelembung naik saat tema dipakai.
    Palet warna ada di themes.css (html[data-theme="pastelparty"]).
@@ -158,3 +158,21 @@ html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .info-banner { border:
 html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .info-stat-item { border: 2px solid var(--tinta); }
 html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .info-tambahan { border-color: var(--tinta); }
 html[data-theme="pastelparty"] .premium-hero, html[data-theme="pastelparty"] .premium-tabel, html[data-theme="pastelparty"] .premium-tombol { border: 2.5px solid var(--tinta, #3b2d4f); box-shadow: 3px 3px 0 var(--tinta); }
+
+
+/* ---------- Bentuk chat: ekor bubble, stiker, kartu lincah ---------- */
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .chat-bubble { position: relative; padding: 10px 16px 8px; }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .chat-card { transition: transform .25s cubic-bezier(.3, 1.6, .5, 1), box-shadow .2s; }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .chat-card:hover { transform: translate(-1px, -2px) rotate(-.6deg); }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .chat-card:active { transform: scale(.98); }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .circle-avatar { border: 2.5px solid var(--tinta); box-shadow: 2px 2px 0 var(--tinta); }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .chat-input-field { border: 2px solid var(--tinta); border-radius: 22px; box-shadow: 2px 2px 0 var(--tinta); background: #fff; }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .chat-input-field:focus { box-shadow: 3px 3px 0 var(--tinta), 0 0 0 4px rgba(184, 161, 238, .3); outline: 0; }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .btn-lampir,
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .message-search-toggle { background: #fff; border: 2px solid var(--tinta); box-shadow: 2px 2px 0 var(--tinta); color: var(--tinta-teks); transition: transform .2s cubic-bezier(.3, 1.7, .5, 1); }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .btn-lampir:hover,
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .message-search-toggle:hover { transform: translateY(-2px) rotate(-4deg); }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .btn-lampir:active,
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .message-search-toggle:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--tinta); }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .send-action-btn,
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .btn-mic { background: linear-gradient(135deg, #ffb3d1, #c9b6ff); color: #fff; border: 2px solid var(--tinta); box-shadow: 2px 2px 0 var(--tinta); }

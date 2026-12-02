@@ -38,9 +38,9 @@
       segarkanTema(); segarkan();
       if (typeof tampilPopupPlus === 'function') tampilPopupPlus();
     } else {
-      if (!confirm('Nonaktifkan Premium? Tema premium akan diganti ke Pastel Party dan batas sematan kembali ke ' + BATAS.gratis + '.')) return;
+      if (!confirm('Nonaktifkan Premium? Tema premium akan diganti ke Terang dan batas sematan kembali ke ' + BATAS.gratis + '.')) return;
       try { localStorage.removeItem(KUNCI); } catch (e) { return; }
-      try { if (window.NgumpulTheme) NgumpulTheme.setTheme('pastelparty'); } catch (e) { }
+      try { if (window.NgumpulTheme) NgumpulTheme.setTheme('light'); } catch (e) { }
       segarkanTema(); segarkan();
     }
     document.dispatchEvent(new CustomEvent('ngumpul:premium-berubah', { detail: { aktif: aktif() } }));

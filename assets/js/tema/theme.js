@@ -57,7 +57,7 @@
         autumnmist: { nama: "Autumn Mist", pack: "musim", premium: true, tone: "light", genre: ["musim", "hangat"] },
         winterfrost: { nama: "Winter Frost", pack: "musim", premium: true, tone: "light", genre: ["musim", "dingin", "terang"] },
         mapleamber: { nama: "Maple Amber", pack: "single", premium: true, tone: "dark", genre: ["gelap", "hangat", "interaktif"] },
-        pastelparty: { nama: "Pastel Party", pack: "dasar", tone: "light", gaya: true, css: "pastel-party", efek: "konfeti", genre: ["pastel", "ceria", "lembut", "efek"] },
+        pastelparty: { nama: "Pastel Party", pack: "single", premium: true, tone: "light", gaya: true, css: "pastel-party", efek: "konfeti", genre: ["pastel", "ceria", "lembut", "efek"] },
         goldenhour: { nama: "Golden Hour", pack: "single", premium: true, tone: "light", gaya: true, fase5: true, genre: ["waktu", "gradasi", "bergerak"] },
         gameboy: { nama: "Gameboy", pack: "retro", premium: true, tone: "light", gaya: true, genre: ["retro", "interaktif", "tata"] },
         terminal: { nama: "Terminal", pack: "retro", premium: true, tone: "dark", gaya: true, efek: "kilat", genre: ["retro", "gelap", "tata", "efek"] },
@@ -112,7 +112,7 @@
         if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
             return "dark";
         }
-        return "pastelparty";
+        return "light";
     }
 
     // Tema aktif:
@@ -341,6 +341,24 @@
         }
     }
 
+    // Pembuka tema: animasi singkat khusus tema (lihat css/tema/pembuka.css)
+    function pembuka(id) {
+        try {
+            if (!document.body || document.documentElement.getAttribute("data-hiasan") === "polos") return;
+            muatCss("pembuka");
+            var lama = document.querySelector(".tema-pembuka"); if (lama) lama.remove();
+            var d = document.createElement("div");
+            d.className = "tema-pembuka"; d.setAttribute("aria-hidden", "true");
+            d.innerHTML = "<i></i><i></i><i></i><i></i>";
+            setTimeout(function () { document.body.appendChild(d); }, 70); // beri waktu css termuat
+            setTimeout(function () { d.remove(); }, 1600);
+        } catch (e) { }
+    }
+    function transisiGanti() {
+        var h = document.documentElement; h.classList.add("tema-ganti");
+        setTimeout(function () { h.classList.remove("tema-ganti"); }, 600);
+    }
+
     // Mengembalikan true kalau berhasil, false kalau tema tidak ada / terkunci
     function setTheme(id) {
         var def = TEMA[id];
@@ -350,7 +368,9 @@
         var akun = sesiId();
         if (akun) tulis(KEY_TEMA + "_" + akun, id); // pilihan milik akun ini
         tulis(KEY_TEMA, id);                        // pilihan terakhir (untuk halaman sebelum login)
+        transisiGanti();
         apply();
+        pembuka(id);
         return true;
     }
 
@@ -413,6 +433,17 @@
     });
 
     // API untuk halaman lain
+    document.addEventListener("DOMContentLoaded", function () {
+        try {
+            if (!document.querySelector(".dashboard-container")) return;
+            var id = document.documentElement.getAttribute("data-theme");
+            var k = "ngumpul_pembuka_" + id;
+            if (sessionStorage.getItem(k)) return;
+            sessionStorage.setItem(k, "1");
+            pembuka(id);
+        } catch (e) { }
+    });
+
     window.NgumpulTheme = {
         apply: apply,
         daftar: TEMA,

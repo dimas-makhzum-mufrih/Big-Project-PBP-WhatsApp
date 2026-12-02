@@ -299,7 +299,7 @@
     }
     document.addEventListener("click", function (e) {
         var t = e.target.closest && e.target.closest("#ruang-btn-emoji");
-        if (t) { pasangGrup(); setTimeout(posisiGrup, 0); return; }
+        if (t) { pasangGrup(); posisiGrup(); requestAnimationFrame(posisiGrup); return; }
         var p = document.getElementById("ruang-emoji");
         if (p && !p.hidden && !e.target.closest("#ruang-emoji")) p.hidden = true;
     }, true);

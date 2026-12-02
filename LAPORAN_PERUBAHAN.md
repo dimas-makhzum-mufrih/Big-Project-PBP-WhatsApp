@@ -53,3 +53,11 @@ Dipindah dari `belum-aktif` dan dipasang ke tombol **+ > Papan gambar** di chat 
 - Logo N di kiri atas rail dihapus.
 - Ikon sematkan dan Keamanan akun memakai Font Awesome Free (lihat bagian Lisensi ikon di README).
 - Dialog (polling, jadwal, dll.) dirapikan.
+
+## Tambahan: ikon, tombol bulat, premium, dan pembuka tema
+- Ikon utama (telepon, video, cari, titik tiga, mic, sematan, pengaturan, dan lain-lain) memakai Font Awesome Free. Ikon sematan tidak lagi berbentuk pin peta.
+- Semua tombol aksi di header dan composer berbentuk bulat 40px yang sama di semua tema. Warna tetap ikut tema.
+- Pastel Party dipindah ke pack Single sebagai tema premium. Tema bawaan gratis tinggal Terang dan Gelap. Bentuk chat dipoles: bubble, input, tombol, dan kartu chat.
+- Bug panel emoji yang loncat saat dibuka sudah diperbaiki.
+- Panel + di Kepler Azure: animasi masuk dan keluar dibuat mulus. Penutupan panel memakai animasi keluar di semua tema.
+- Pembuka tema: tiap pack punya animasi singkat saat tema dipasang atau dashboard dibuka (Kepler Azure: garis pindai, Cosmos: warp bintang, Retro: kedip layar, Aurora dan Liquid Glass: tirai cahaya, Pastel Party: ombak dan gelembung). Berkas: `assets/css/tema/pembuka.css`.

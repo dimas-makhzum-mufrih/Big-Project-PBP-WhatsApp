@@ -800,6 +800,12 @@ html[data-theme="dark"] .message-status.dibaca {
     width: min(340px, calc(100vw - 24px));
     max-height: calc(100vh - 24px);
     transform: translate(-50%, -50%);
+    /* animasi sendiri: animasi bawaan menimpa transform dan bikin panel loncat */
+    animation: emojiPopTengah .18s ease-out;
+}
+@keyframes emojiPopTengah {
+    from { opacity: 0; transform: translate(-50%, calc(-50% + 8px)) scale(.98); }
+    to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 }
 
 /* Tombol pemicu dan badge reaksi yang melekat pada setiap pesan. */

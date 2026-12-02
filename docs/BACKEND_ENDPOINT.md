@@ -14,7 +14,7 @@ Peta visual: `docs/diagram/peta-sambungan-backend.drawio` (4 halaman) dan gambar
 - Status premium hanya tanda di browser: `localStorage ngumpul_premium_<idAkun> = "1"` (ditulis `premium.js`, dibaca `theme.js` fungsi `isPremium()`).
 - Pilihan tema: `ngumpul_tema_<idAkun>` = id tema; opsi hiasan: `ngumpul_hiasan`, `ngumpul_sky_mode`, `ngumpul_golden_mode`, `ngumpul_aurora_gerak`, `ngumpul_pref_*`.
 - Server hanya menyimpan `preferences.theme` bernilai light, dark, atau system. Id tema lain tidak tersinkron.
-- Daftar id tema dan bendera premium: objek `TEMA` di `assets/js/tema/theme.js`. Gratis: light, dark, pastelparty.
+- Daftar id tema dan bendera premium: objek `TEMA` di `assets/js/tema/theme.js`. Gratis: light, dark. Pastel Party termasuk premium (pack Single).
 
 ## Yang diminta dari server
 - `GET /api/premium` -> `{ premium: { active, plan, expiresAt } }`; `POST /api/premium/activate`; `POST /api/premium/cancel`.

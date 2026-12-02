@@ -1,0 +1,44 @@
+/* Pembuka tema: animasi singkat saat tema dipasang atau dashboard dibuka.
+   Tiap pack/tema punya gayanya. Lapisan ini tidak menangkap klik dan hilang sendiri. */
+.tema-pembuka { position: fixed; inset: 0; z-index: 9990; pointer-events: none; overflow: hidden; --pb-d: .95s }
+.tema-pembuka > i { position: absolute; inset: 0; display: block }
+@media (prefers-reduced-motion: reduce) { .tema-pembuka { display: none } }
+html[data-hiasan="polos"] .tema-pembuka { display: none }
+
+/* transisi warna saat tema berganti */
+html.tema-ganti, html.tema-ganti *, html.tema-ganti *::before, html.tema-ganti *::after {
+    transition: background-color .45s ease, color .45s ease, border-color .45s ease, box-shadow .45s ease, fill .45s ease !important
+}
+
+/* ---- dasar: lingkaran warna tema mekar lalu pudar ---- */
+.tema-pembuka > i:nth-child(1) { background: radial-gradient(circle at 50% 60%, color-mix(in srgb, var(--warna-utama, #7c5cff) 55%, transparent), transparent 62%); animation: pb-mekar var(--pb-d) ease-out both }
+@keyframes pb-mekar { 0% { opacity: 0; transform: scale(.2) } 35% { opacity: 1 } 100% { opacity: 0; transform: scale(2.4) } }
+
+/* ---- Pastel Party: ombak dan gelembung naik dipasang di pastel-party.css (html::before/::after) ---- */
+html[data-theme="pastelparty"] .tema-pembuka { display: none }
+
+/* ---- Kepler Azure: garis pindai hologram menyapu layar ---- */
+html[data-theme="keplerazure"] .tema-pembuka > i:nth-child(1) { background: repeating-linear-gradient(0deg, rgba(110, 231, 255, .10) 0 1px, transparent 1px 4px); animation: pb-holo 1s ease-out both }
+html[data-theme="keplerazure"] .tema-pembuka > i:nth-child(2) { inset: 0 0 auto 0; height: 22vh; background: linear-gradient(180deg, transparent, rgba(110, 231, 255, .35), transparent); box-shadow: 0 0 40px rgba(110, 231, 255, .5); transform: translateY(-30vh); animation: pb-pindai 1s cubic-bezier(.4, 0, .2, 1) both }
+@keyframes pb-holo { 0% { opacity: 0 } 25% { opacity: 1 } 100% { opacity: 0 } }
+@keyframes pb-pindai { to { transform: translateY(110vh) } }
+
+/* ---- pack Cosmos (Andromeda, Nebula, dst): lompatan warp bintang ---- */
+html[data-pack="cosmos"]:not([data-theme="keplerazure"]) .tema-pembuka > i:nth-child(1) {
+    background: radial-gradient(circle, transparent 0 8%, rgba(255, 255, 255, .0) 9%),
+        repeating-conic-gradient(from 0deg at 50% 50%, rgba(255, 255, 255, .8) 0 .4deg, transparent .4deg 6deg);
+    -webkit-mask: radial-gradient(circle, transparent 5%, #000 40%, transparent 75%); mask: radial-gradient(circle, transparent 5%, #000 40%, transparent 75%);
+    animation: pb-warp var(--pb-d) ease-in both
+}
+@keyframes pb-warp { 0% { opacity: 0; transform: scale(.3) rotate(0) } 40% { opacity: .9 } 100% { opacity: 0; transform: scale(2.6) rotate(25deg) } }
+
+/* ---- pack Retro (Terminal, Gameboy, Synthwave): kedip layar menyala ---- */
+html[data-pack="retro"] .tema-pembuka > i:nth-child(1) { background: repeating-linear-gradient(0deg, color-mix(in srgb, var(--warna-utama, #3f3) 40%, transparent) 0 2px, transparent 2px 5px); animation: pb-kedip .8s steps(8, end) both }
+@keyframes pb-kedip { 0% { opacity: 0 } 20% { opacity: 1 } 35% { opacity: .2 } 50% { opacity: .9 } 100% { opacity: 0 } }
+
+/* ---- pack Aurora / Liquid Glass: tirai cahaya lewat ---- */
+html:is([data-pack="aurora"], [data-theme="liquidglass"]) .tema-pembuka > i:nth-child(1) {
+    background: linear-gradient(100deg, transparent 20%, color-mix(in srgb, var(--warna-utama, #6ef) 45%, transparent) 50%, transparent 80%); backdrop-filter: blur(8px);
+    transform: translateX(-100%); animation: pb-tirai 1s ease-in-out both
+}
+@keyframes pb-tirai { 0% { transform: translateX(-100%); opacity: 1 } 100% { transform: translateX(100%); opacity: 0 } }

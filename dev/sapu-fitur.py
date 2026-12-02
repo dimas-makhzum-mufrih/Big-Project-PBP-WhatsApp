@@ -22,7 +22,7 @@ with sync_playwright() as p:
     def kirim():
         pg.fill('#panel-chat-aktif .chat-input-field', 'tes pesan dari sapu')
         pg.keyboard.press('Enter'); pg.wait_for_timeout(2600)
-        assert 'tes pesan dari sapu' in pg.inner_text('.messages-container'), 'pesan tidak muncul'
+        assert 'tes pesan dari sapu' in pg.inner_text('#box-list-pesan'), 'pesan tidak muncul'
         assert pg.locator('.chat-bubble.terima').count()>=3, 'balasan otomatis tidak masuk'
     langkah('kirim pesan + balasan otomatis WS', kirim)
     langkah('menu titik tiga chat', lambda: (pg.click('#trigger-menu-utama'), pg.click('[data-fitur="cari-semua"]'), pg.wait_for_timeout(300), pg.keyboard.press('Escape')))

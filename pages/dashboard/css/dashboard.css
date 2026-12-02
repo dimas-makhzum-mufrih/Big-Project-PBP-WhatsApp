@@ -447,3 +447,39 @@ button.dropdown-option:focus-visible {
     fill: currentColor;
     stroke: none
 }
+
+/* ---------- Tombol bulat seragam (bentuk sama di semua tema; warna tetap ikut tema) ---------- */
+:root { --bulat: 40px; --bulat-ikon: 18px; }
+.message-search-toggle,
+.active-chat-header .grup-tombol-sekunder,
+.grup-chat-header .grup-tombol-sekunder,
+.ruang-actions .ruang-icon,
+.ruang-header .ruang-icon,
+.ruang-group-header .ruang-icon,
+.ruang-composer > .ruang-icon,
+.btn-lampir, .btn-mic,
+.active-chat-footer .btn-plus,
+.active-chat-footer .btn-emoji,
+.active-chat-footer .btn-format {
+    box-sizing: border-box;
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: var(--bulat);
+    height: var(--bulat);
+    min-width: var(--bulat);
+    min-height: var(--bulat);
+    aspect-ratio: 1 / 1;
+    padding: 0;
+    border-radius: 50%;
+}
+.ruang-group-header .ruang-icon { --bulat: 34px; }
+.message-search-toggle .ikon, .message-search-toggle .search-field-icon,
+.ruang-actions .ruang-icon .ikon, .ruang-composer > .ruang-icon .ikon,
+.active-chat-header .grup-tombol-sekunder .ikon {
+    width: var(--bulat-ikon);
+    height: var(--bulat-ikon);
+}
+.active-chat-header, .ruang-actions { gap: 6px; }
+/* ikon Font Awesome rata tengah & tidak tertarik garis */
+svg.ikon > use[href^="#i-"] { transform-box: fill-box; }
