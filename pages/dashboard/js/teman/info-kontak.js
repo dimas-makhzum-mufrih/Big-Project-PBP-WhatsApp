@@ -10,7 +10,7 @@ function elInfo(tag, kelas, teks) {
 
 function ikonInfo(nama) {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('class', 'ikon');
+    svg.setAttribute('class', nama.startsWith('fa-') ? 'ikon fa' : 'ikon');
     svg.setAttribute('aria-hidden', 'true');
     const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
     use.setAttribute('href', '#' + nama);
@@ -215,7 +215,7 @@ function bangunInfoWa(isi, id, opsi) {
         const pesanPin = pin && dataPercakapan(id).pesan.find(p => p.id === pin);
         if (pesanPin) {
             const ket = pesanPin.imageId ? 'Foto' : String(pesanPin.text || '').slice(0, 60);
-            isi.appendChild(bagianInfo('Pesan disematkan', barisKartu('i-sematkan', 'Lihat pesan sematan', ket, () => {
+            isi.appendChild(bagianInfo('Pesan disematkan', barisKartu('fa-thumbtack', 'Lihat pesan sematan', ket, () => {
                 opsi.tutup(); bukaChat(id); setTimeout(() => window.lompatKePesanSemat && lompatKePesanSemat(), 120);
             }), 'info-tanpa-judul'));
         }

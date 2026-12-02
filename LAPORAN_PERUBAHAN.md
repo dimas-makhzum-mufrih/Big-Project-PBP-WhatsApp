@@ -43,3 +43,13 @@ Dipindah dari `belum-aktif` dan dipasang ke tombol **+ > Papan gambar** di chat 
 - `dashboard.html` masih satu file besar; saran dipecah per zona.
 - Folder `gen/` sudah tidak sinkron dengan CSS tema; anggap file CSS sebagai sumber.
 - Halaman Akun, Profil, dan login belum diperiksa visual di tema baru.
+
+
+## Tambahan: penyelarasan tampilan
+- Tombol + di grup memakai menu lingkaran ikon (sama seperti di chat pribadi), termasuk Papan gambar.
+- Menu titik tiga: item tidak lagi berupa tombol abu-abu.
+- Tema Pastel Party diganti ke versi bergaya pop: kotak-kotak, gelombang, stiker, warna ungu lembut.
+- Tombol tutup panel Kelola channel memakai silang (X), konsisten dengan panel lain.
+- Logo N di kiri atas rail dihapus.
+- Ikon sematkan dan Keamanan akun memakai Font Awesome Free (lihat bagian Lisensi ikon di README).
+- Dialog (polling, jadwal, dll.) dirapikan.

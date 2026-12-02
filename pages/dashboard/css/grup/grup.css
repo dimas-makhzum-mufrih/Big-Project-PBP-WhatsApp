@@ -3312,3 +3312,6 @@ html[data-theme="dark"] .grup-info-panel .grup-admin-badge {
     animation: none;
   }
 }
+
+/* Panel samping grup: satu tombol silang di kiri, silang kanan disembunyikan agar tidak ganda */
+#ruang-drawer-close { display: none }

@@ -1086,12 +1086,17 @@
         });
     }
     function pantauChat() {
-        var wadah = document.querySelector('#panel-chat-aktif .messages-container');
-        if (!wadah) { setTimeout(pantauChat, 800); return; }
-        new MutationObserver(function () { ubahJadiKartu(wadah); }).observe(wadah, { childList: true, subtree: true, characterData: true });
-        ubahJadiKartu(wadah);
+        ['#panel-chat-aktif .messages-container', '#ruang-messages'].forEach(function (sel) {
+            var wadah = document.querySelector(sel);
+            if (!wadah) return;
+            if (wadah.dataset.papanPantau) return;
+            wadah.dataset.papanPantau = '1';
+            new MutationObserver(function () { ubahJadiKartu(wadah); }).observe(wadah, { childList: true, subtree: true, characterData: true });
+            ubahJadiKartu(wadah);
+        });
     }
     pantauChat();
+    setInterval(pantauChat, 1000); // ruang grup dibuat ulang saat pindah channel
 
     // ---------- sambungan chat pribadi ----------
     function kirimPribadi() {
@@ -1132,14 +1137,15 @@
         });
         var pertama = p.querySelector('button'); if (pertama) pertama.focus();
     }
-    function buatGrup() {
-        var k = window.NgumpulGrupPapan && NgumpulGrupPapan.konteks();
-        if (!k) return;
-        mulaiBuat({ jenis: 'grup', peserta: k.anggotaIds.map(String) }).then(function (m) {
+    // Dipanggil dari menu + di ruang grup: k = { anggotaIds, kirimTeks(teks) }
+    function buatDiGrup(k) {
+        if (!k || !k.kirimTeks) return Promise.resolve();
+        return mulaiBuat({ jenis: 'grup', peserta: (k.anggotaIds || []).map(String) }).then(function (m) {
             if (!m) return;
-            NgumpulGrupPapan.kirim({ nama: 'Papan gambar: ' + m.nama, mime: MIME, papanId: m.id, papanNama: m.nama, ukuran: 0 }).then(function () { buka(m.id); }).catch(function (er) { toast((er && er.message) || 'Gagal mengirim papan.'); });
+            return Promise.resolve(k.kirimTeks(penandaPesan(m))).catch(function () { }).then(function () { buka(m.id); });
         });
     }
+    function buatGrup() { return Promise.resolve(); }
 
     // ---------- pasang item di panel lampiran ----------
     function pasangLampiran() {
@@ -1161,7 +1167,7 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
     window.NgumpulPapan = {
-        MIME: MIME, kartu: kartu, buka: buka, tutup: tutup, menuGrup: menuGrup, buatGrup: buatGrup, mulaiBuat: mulaiBuat,
+        MIME: MIME, kartu: kartu, buka: buka, tutup: tutup, menuGrup: menuGrup, buatGrup: buatGrup, buatDiGrup: buatDiGrup, mulaiBuat: mulaiBuat,
         ringkas: function (id, nama) { return 'Papan gambar: ' + (nama || (bacaMeta(id) || {}).nama || ''); },
         meta: bacaMeta,
         _jumlahTampil: function () { return P ? (P.kotor && bangunLayer(), P.tampil.length) : 0; }

@@ -39,3 +39,6 @@ Aplikasi chat berbasis web, nanti di-convert ke mobile dan desktop.
 
 [[Demo Ngobrol] https://youtu.be/2HXMDIzdVOc?si=JHfcA0j_2R3co4Zo](https://youtu.be/2HXMDIzdVOc?si=JHfcA0j_2R3co4Zo)
 Klik link untuk menonton.
+
+## Lisensi ikon
+Sebagian ikon (sematkan, dokumen, foto, lokasi, polling, perisai, mahkota, kuas) memakai Font Awesome Free (CC BY 4.0, https://fontawesome.com/license/free), disematkan sebagai simbol SVG di `pages/dashboard/dashboard.html` dan `pages/account/account.html`.

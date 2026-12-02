@@ -30,11 +30,11 @@ with sync_playwright() as p:
     def grup():
         pg.click('.grup-baris, [class*="grup-baris"]'); pg.wait_for_timeout(1200)
     langkah('buka grup Kelas PBP', grup)
-    pg.screenshot(path='/home/claude/shots/sapu-grup.png')
+    pg.screenshot(path='shots/sapu-grup.png')
     langkah('tab telepon', lambda: pg.click('#tab-telepon'))
-    pg.screenshot(path='/home/claude/shots/sapu-telepon.png')
+    pg.screenshot(path='shots/sapu-telepon.png')
     langkah('tab teman', lambda: pg.click('#tab-teman'))
-    pg.screenshot(path='/home/claude/shots/sapu-teman.png')
+    pg.screenshot(path='shots/sapu-teman.png')
     langkah('terima permintaan teman', lambda: pg.click('text=Terima'))
     for fitur in ['chat','privasi','notifikasi','penyimpanan','bantuan','tema','akun']:
         def setelan(f=fitur):
@@ -42,8 +42,8 @@ with sync_playwright() as p:
             while pg.evaluate("document.querySelector('#panel-layer-setelan').dataset.kedalaman")!='0': pg.click('#btn-kembali-ke-chat'); pg.wait_for_timeout(200)
             if f=='akun':
                 return
-            pg.screenshot(path='/home/claude/shots/sapu-pra-'+f+'.png'); pg.click(f'.settings-row-item[data-fitur="{f}"]', timeout=4000); pg.wait_for_timeout(900)
-            pg.screenshot(path=f'/home/claude/shots/sapu-set-{f}.png')
+            pg.screenshot(path='shots/sapu-pra-'+f+'.png'); pg.click(f'.settings-row-item[data-fitur="{f}"]', timeout=4000); pg.wait_for_timeout(900)
+            pg.screenshot(path=f'shots/sapu-set-{f}.png')
         langkah('setelan '+fitur, setelan)
     for t in ['dark','light','pastelparty']:
         langkah('ganti tema '+t, lambda t=t: (pg.evaluate(f"NgumpulTheme.setTheme('{t}')"), pg.wait_for_timeout(300)))

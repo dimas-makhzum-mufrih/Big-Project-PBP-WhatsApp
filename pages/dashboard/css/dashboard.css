@@ -402,3 +402,48 @@ input {
 
 /* Menu titik tiga harus selalu di atas tab (tema dengan backdrop-filter membuat stacking context di header) */
 .header-kiri { position: relative; z-index: 30 }
+
+/* ===== Polish akhir ===== */
+/* Item menu ⋮ berbentuk <button>: samakan dengan item biasa (tidak abu-abu bawaan browser) */
+button.dropdown-option {
+    width: 100%;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: .95rem;
+    text-align: left;
+    cursor: pointer
+}
+
+button.dropdown-option:hover,
+button.dropdown-option:focus-visible {
+    background: var(--warna-tipis);
+    outline: 0
+}
+
+.dropdown-option {
+    transition: background .15s
+}
+
+/* Daftar chat lebih lega dan halus */
+.chat-card {
+    transition: background .15s, transform .15s, box-shadow .15s
+}
+
+.search-bar-input {
+    transition: border-color .15s, box-shadow .15s
+}
+
+/* Ikon Font Awesome: isi penuh, bukan garis */
+.ikon.fa,
+.ikon-fa {
+    fill: currentColor;
+    stroke: none
+}
+
+/* Ikon Font Awesome: isi penuh, bukan garis */
+.ikon.fa,
+.ikon-fa {
+    fill: currentColor;
+    stroke: none
+}

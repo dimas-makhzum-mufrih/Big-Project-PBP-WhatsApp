@@ -49,5 +49,5 @@ Penjagaan: tolak `op`, `live`, `live-batal` dari yang tidak boleh menggambar. Tu
 ## Kartu di chat
 Setelah papan dibuat, frontend mengirim pesan teks biasa lewat `/api/direct-messages`: `Papan gambar: <nama> (papan:<id>)`. Di chat, pesan berpola itu otomatis tampil sebagai tombol "Buka papan". Tidak ada perubahan backend untuk ini. Kalau mau lebih rapi nanti, server bisa menyimpan `boardId` sebagai bidang pesan.
 
-## Yang belum
-Papan di grup (fungsinya sudah ditulis di `papan-gambar.js`: `menuGrup`, `buatGrup`, belum dipasang ke tombol + grup). Unduh PNG dan zoom sudah jalan di sisi klien.
+## Cakupan sekarang
+Papan sudah bisa dibuat dari tombol + di chat pribadi dan di grup (menu lingkaran ikon, item "Papan gambar"). Di grup, pilihan akses `semua` atau `pilihan` memakai daftar anggota grup. Unduh PNG dan zoom jalan di sisi klien.

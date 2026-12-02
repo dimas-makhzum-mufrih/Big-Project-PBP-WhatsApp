@@ -145,7 +145,7 @@
   drawer.id = "ruang-drawer";
   drawer.hidden = true;
   drawer.innerHTML =
-    '<header class="detail-panel-header"><button class="ruang-icon" id="ruang-drawer-back" aria-label="Kembali ke Info Grup" type="button">←</button><h2 id="ruang-drawer-title"></h2><button class="detail-close" id="ruang-drawer-close" type="button" aria-label="Tutup panel">×</button></header><div class="detail-panel-content" id="ruang-drawer-content"></div>';
+    '<header class="detail-panel-header"><button class="ruang-icon" id="ruang-drawer-back" aria-label="Tutup" type="button">✕</button><h2 id="ruang-drawer-title"></h2><button class="detail-close" id="ruang-drawer-close" type="button" aria-label="Tutup panel">×</button></header><div class="detail-panel-content" id="ruang-drawer-content"></div>';
   document.querySelector(".dashboard-container").append(drawer);
   const dialog = el("dialog", "grup-dialog ruang-dialog");
   dialog.id = "ruang-dialog";
@@ -1494,7 +1494,7 @@
         !state.focus.closest("[inert]")
       )
         state.focus.focus({ preventScroll: true });
-      else if (!drawer.hidden) $("ruang-drawer-close").focus();
+      else if (!drawer.hidden) $("ruang-drawer-back").focus();
       else if (!call.hidden) call.querySelector("header button").focus();
     });
     return true;
@@ -1667,7 +1667,7 @@
       $("panel-sisi-kiri").inert = true;
       $("panel-sisi-kanan").inert = true;
     }
-    $("ruang-drawer-close").focus();
+    $("ruang-drawer-back").focus();
   }
   function closeDrawer(returnInfo = false, animate = false) {
     rightPanelVersion++;
@@ -2918,19 +2918,22 @@
       await D.send(groupId, channelId, "", [], D.uid(), reply, payload);
       window.NgumpulBalas?.batalGrup();
     };
-    const labels = [
-      ["Pilih berkas", () => $("ruang-files").click()],
-      ["Bagikan lokasi", () => bukaLokasiDM(null, send)],
-      ["Buat polling", () => bukaPollingDM(null, send)],
-      ["Jadwalkan pesan", () => jadwalkanPesan("channel", channelId, text.value.trim(), reply?.id,
-        () => toast("Pesan dijadwalkan."))],
-      ["Pesan terjadwal", () => daftarJadwal("channel", channelId)],
-    ];
-    const actions = labels.map(([label, action]) => tombolDM(label, (b) => {
-      b.closest("dialog").close();
-      try { Promise.resolve(action()).catch(error); } catch (failure) { error(failure); }
-    }));
-    dialogDM("Tambahkan ke channel", buatFormDM(...actions));
+    const tangani = (aksi) => () => {
+      try { Promise.resolve(aksi()).catch(error); } catch (failure) { error(failure); }
+    };
+    NgumpulMenuLampiran.buka($("ruang-lampiran"), [
+      { label: "Dokumen", ikon: "fa-file-lines", warna: "#7c5cfc", aksi: tangani(() => $("ruang-files").click()) },
+      { label: "Foto & video", ikon: "fa-image", warna: "#3b82f6", aksi: tangani(() => { $("ruang-files").accept = "image/*,video/*"; $("ruang-files").click(); setTimeout(() => { $("ruang-files").accept = ""; }, 500); }) },
+      { label: "Papan gambar", ikon: "fa-paintbrush", warna: "#8b5cf6", aksi: tangani(() => window.NgumpulPapan?.buatDiGrup({
+          anggotaIds: group.anggotaIds || [],
+          kirimTeks: (teks) => D.send(groupId, channelId, teks, [], D.uid(), reply).then(() => window.NgumpulBalas?.batalGrup()),
+        })) },
+      { label: "Lokasi", ikon: "fa-location-dot", warna: "#16a34a", aksi: tangani(() => bukaLokasiDM(null, send)) },
+      { label: "Polling", ikon: "fa-square-poll-horizontal", warna: "#f59e0b", aksi: tangani(() => bukaPollingDM(null, send)) },
+      { label: "Jadwalkan", ikon: "fa-clock", warna: "#e0457b", aksi: tangani(() => jadwalkanPesan("channel", channelId, text.value.trim(), reply?.id,
+        () => toast("Pesan dijadwalkan."))) },
+      { label: "Terjadwal", ikon: "fa-calendar-check", warna: "#14b8a6", aksi: tangani(() => daftarJadwal("channel", channelId)) },
+    ]);
   };
   $("ruang-files").onchange = (e) => {
     const files = [...e.target.files];

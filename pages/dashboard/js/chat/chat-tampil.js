@@ -348,10 +348,10 @@ function renderPesanAktif(jagaGulir = false) {
 
         const nsPin = 'http://www.w3.org/2000/svg';
         const ikonPin = document.createElementNS(nsPin, 'svg');
-        ikonPin.setAttribute('class', 'ikon ikon-pin');
+        ikonPin.setAttribute('class', 'ikon fa ikon-pin');
         ikonPin.setAttribute('aria-hidden', 'true');
         const pakaiPin = document.createElementNS(nsPin, 'use');
-        pakaiPin.setAttribute('href', '#i-sematkan');
+        pakaiPin.setAttribute('href', '#fa-thumbtack');
         ikonPin.appendChild(pakaiPin);
         btnPin.appendChild(ikonPin);
 

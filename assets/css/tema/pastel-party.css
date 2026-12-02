@@ -1,127 +1,160 @@
 /* =====================================================================
    PASTEL PARTY (zona: tema)
-   Tema bawaan. Lembut: tepi tipis, bayangan halus, sudut bulat, warna pastel.
+   Tema bawaan (gratis). Gaya pop yang dilembutkan: garis lavender tipis, grid pastel,
+   bayangan bergeser, gelombang di tepi header dan footer, stiker bintang/hati/tanda *,
+   ombak dan gelembung naik saat tema dipakai.
    Palet warna ada di themes.css (html[data-theme="pastelparty"]).
    Dimuat otomatis oleh theme.js lewat def.css.
-   Hiasan "Polos" mematikan titik-titik pesta dan gerak (atribut data-hiasan).
+   Hiasan "Polos" mematikan stiker dan gerak (atribut data-hiasan).
    ===================================================================== */
-html[data-theme="pastelparty"] {
-    --pp-pink: #ffd9e8;
-    --pp-biru: #d6ebff;
-    --pp-ungu: #e4d9ff;
-    --pp-mint: #d3f3e6;
-    --pp-kuning: #fff1c7;
-    --pp-tinta: #3d3350;
-    --pp-bayangan: 0 1px 2px rgba(120, 90, 170, .10), 0 4px 14px rgba(120, 90, 170, .08);
-    --radius-kartu: 18px;
-    font-family: ui-rounded, "Nunito", "Varela Round", "Segoe UI", system-ui, -apple-system, sans-serif;
-}
+html[data-theme="pastelparty"] { font-family: ui-rounded, "Nunito", "Varela Round", "Segoe UI", system-ui, -apple-system, sans-serif; }
 html[data-theme="pastelparty"] body { font-family: inherit; }
 
 /* ---------- rel samping ---------- */
-html[data-theme="pastelparty"] .rail-nav { background: var(--rail-bg); border-right-color: #f1e4f7; }
-html[data-theme="pastelparty"] .rail-logo { background: linear-gradient(135deg, #ffc6de, #cdb8ff); color: #3d2a66; box-shadow: 0 3px 10px rgba(180, 140, 230, .35); }
+html[data-theme="pastelparty"] .rail-nav { background: var(--rail-bg); border-right: 2px solid var(--tinta, #8f7fb8); }
 html[data-theme="pastelparty"] .rail-nav .tab:hover, html[data-theme="pastelparty"] .rail-btn:hover { background: rgba(184, 161, 238, .16); }
 html[data-theme="pastelparty"] .rail-nav .tab.aktif, html[data-theme="pastelparty"] .rail-setelan[aria-pressed="true"] {
-    background: #fff; color: var(--aksen-teks); box-shadow: 0 2px 10px rgba(150, 110, 210, .18);
+    background: #fff; color: var(--aksen-teks); box-shadow: 2px 2px 0 var(--tinta, #8f7fb8); border-radius: 14px;
 }
 
-/* ---------- daftar ---------- */
-html[data-theme="pastelparty"] .header-kiri,
-html[data-theme="pastelparty"] .active-chat-header,
-html[data-theme="pastelparty"] .ruang-header {
-    background: var(--grad-header); color: var(--pp-tinta); border-bottom: 0;
-    box-shadow: 0 2px 12px rgba(150, 110, 210, .10);
-}
-html[data-theme="pastelparty"] .header-kiri h2 { font-weight: 800; letter-spacing: -.01em; }
-html[data-theme="pastelparty"] .header-kiri .btn-menu-titik3,
-html[data-theme="pastelparty"] .active-chat-header :is(button, .grup-icon-button) { color: var(--pp-tinta); }
-html[data-theme="pastelparty"] .sisi-kiri { background: #fffdff; border-right-color: #f1e4f7; }
-html[data-theme="pastelparty"] .search-bar-input {
-    background: #f7f0fb; border: 1px solid transparent; border-radius: 999px;
-}
-html[data-theme="pastelparty"] .search-bar-input:focus-within, html[data-theme="pastelparty"] input.search-bar-input:focus {
-    background: #fff; border-color: #cdbcf3; box-shadow: 0 0 0 3px rgba(184, 161, 238, .22);
-}
-
-html[data-theme="pastelparty"] .chat-card {
-    --pp: var(--pp-pink);
-    width: calc(100% - 16px); margin: 4px 8px; padding: 10px 12px;
-    border: 0; border-radius: var(--radius-kartu); background: transparent;
-    transition: background-color .16s ease, transform .16s ease, box-shadow .16s ease;
-}
-html[data-theme="pastelparty"] .chat-card:nth-child(4n+2) { --pp: var(--pp-biru); }
-html[data-theme="pastelparty"] .chat-card:nth-child(4n+3) { --pp: var(--pp-ungu); }
-html[data-theme="pastelparty"] .chat-card:nth-child(4n+4) { --pp: var(--pp-mint); }
-html[data-theme="pastelparty"] .chat-card:hover { background: #faf4ff; transform: translateY(-1px); }
-html[data-theme="pastelparty"] .chat-card.aktif {
-    background: color-mix(in srgb, var(--pp) 55%, #fff); box-shadow: var(--pp-bayangan); transform: none;
-}
-html[data-theme="pastelparty"] .circle-avatar { border: 2px solid #fff; box-shadow: 0 0 0 2px var(--pp, var(--pp-ungu)); }
-html[data-theme="pastelparty"] .card-title { font-weight: 700; }
-html[data-theme="pastelparty"] :is(.circle-avatar, .active-header-avatar) { color: #fff; text-shadow: 0 1px 2px rgba(60, 40, 100, .35); }
-
-/* ---------- ruang chat ---------- */
-html[data-theme="pastelparty"] .active-chat-room, html[data-theme="pastelparty"] .welcome-screen {
-    background-color: var(--bg-chat); background-image: var(--bg-chat-gambar);
-}
-html[data-theme="pastelparty"] .welcome-screen h2 { color: var(--aksen-teks); }
-html[data-theme="pastelparty"] .chat-bubble {
-    border: 0; border-radius: 18px; padding: 9px 14px 6px;
-    background: #fff; color: var(--teks-bubble);
-    box-shadow: 0 1px 2px rgba(120, 90, 170, .12), 0 3px 10px rgba(120, 90, 170, .06);
-}
-html[data-theme="pastelparty"] .chat-bubble.kirim { border-bottom-right-radius: 6px; background: var(--bub-kirim); }
-html[data-theme="pastelparty"] .chat-bubble.terima { border-bottom-left-radius: 6px; background: #fff; }
-html[data-theme="pastelparty"] .chat-bubble.kirim[data-tingkat="1"] { background: var(--pp-pink); }
-html[data-theme="pastelparty"] .chat-bubble.kirim[data-tingkat="2"] { background: var(--pp-biru); }
-html[data-theme="pastelparty"] .chat-bubble.kirim[data-tingkat="3"] { background: var(--pp-ungu); }
-html[data-theme="pastelparty"] .chat-bubble.kirim[data-tingkat="4"] { background: var(--pp-mint); }
-html[data-theme="pastelparty"] .active-chat-footer { background: #fdf6ff; border-top: 1px solid #f1e4f7; }
-html[data-theme="pastelparty"] .chat-input-field {
-    background: #fff; border: 1px solid #eadff5; border-radius: 999px; padding-inline: 18px;
-}
-html[data-theme="pastelparty"] .chat-input-field:focus { border-color: #cdbcf3; box-shadow: 0 0 0 3px rgba(184, 161, 238, .22); outline: 0; }
-html[data-theme="pastelparty"] .send-action-btn, html[data-theme="pastelparty"] .btn-mic {
-    border: 0; border-radius: 999px; color: #3d2a66;
-    background: linear-gradient(135deg, #ffc6de, #cdb8ff); box-shadow: 0 3px 10px rgba(180, 140, 230, .35);
-    transition: transform .16s ease, box-shadow .16s ease;
-}
-html[data-theme="pastelparty"] .send-action-btn:hover, html[data-theme="pastelparty"] .btn-mic:hover { transform: translateY(-1px) scale(1.04); }
-
-/* ---------- titik-titik pesta (hanya hiasan Penuh dan Ringan) ---------- */
+/* ---------- aturan pop lembut (dari konsep lama) ---------- */
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) { --tinta: #8f7fb8; --tinta-teks: #4a3a63; }
+html[data-theme="pastelparty"] { font-family: ui-rounded, "Nunito", "Varela Round", "Segoe UI", system-ui, sans-serif; }
 html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .active-chat-room::after {
     content: ""; inset: 0; z-index: -1;
     background:
-        radial-gradient(circle 4px at 8% 14%, #ffc4da 98%, transparent), radial-gradient(circle 3px at 22% 86%, #bfe1ff 98%, transparent),
-        radial-gradient(circle 5px at 92% 22%, #dccbff 98%, transparent), radial-gradient(circle 3px at 80% 90%, #c2efdc 98%, transparent),
-        radial-gradient(circle 3px at 50% 6%, #ffe48a 98%, transparent), radial-gradient(circle 4px at 4% 56%, #ffe48a 98%, transparent);
-    opacity: .65;
+        radial-gradient(circle 5px at 8% 14%, #ffc4da 98%, transparent), radial-gradient(circle 4px at 22% 86%, #bfe1ff 98%, transparent),
+        radial-gradient(circle 6px at 92% 22%, #dccbff 98%, transparent), radial-gradient(circle 4px at 80% 90%, #c2efdc 98%, transparent),
+        radial-gradient(circle 3px at 50% 6%, #ffe48a 98%, transparent), radial-gradient(circle 5px at 4% 56%, #ffe48a 98%, transparent);
+    opacity: .9;
 }
-html[data-theme="pastelparty"][data-hiasan="penuh"] .message-row.pesan-baru .chat-bubble { animation: pp-muncul .34s cubic-bezier(.3, 1.4, .5, 1); }
-@keyframes pp-muncul { from { transform: scale(.88) translateY(6px); opacity: 0; } }
-
-/* ---------- pengaturan, menu, dialog ---------- */
-html[data-theme="pastelparty"] .settings-panel-header { background: var(--grad-header); color: var(--pp-tinta); }
-html[data-theme="pastelparty"] .settings-back-btn { color: var(--pp-tinta); }
-html[data-theme="pastelparty"] .settings-card, html[data-theme="pastelparty"] .subhalaman-form {
-    border-color: #f1e4f7; border-radius: 20px; box-shadow: var(--pp-bayangan);
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .chat-bubble {
+    border: 2.5px solid var(--tinta) !important; border-radius: 20px; padding: 9px 14px 6px;
+    box-shadow: 3px 3px 0 var(--tinta) !important;
 }
-html[data-theme="pastelparty"] .settings-row-item { border-radius: 14px; }
-html[data-theme="pastelparty"] .settings-row-item:hover { background: #faf4ff; }
-html[data-theme="pastelparty"] .dropdown-box { border-color: #f1e4f7; border-radius: 18px; }
-html[data-theme="pastelparty"] .dropdown-option { border-radius: 12px; }
-html[data-theme="pastelparty"] .dropdown-option:hover { background: #f7f0fb; }
-html[data-theme="pastelparty"] .dm-dialog { border: 0; border-radius: 22px; box-shadow: 0 20px 60px rgba(90, 60, 140, .28); }
-html[data-theme="pastelparty"] .dm-dialog::backdrop { background: rgba(61, 51, 80, .45); }
-html[data-theme="pastelparty"] .dm-button { border-radius: 999px; }
-html[data-theme="pastelparty"] .dm-button.dm-primary {
-    background: linear-gradient(135deg, #ffc6de, #cdb8ff); color: #3d2a66; border-color: transparent; font-weight: 700;
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .chat-bubble.kirim { border-bottom-right-radius: 4px; }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .chat-bubble.terima { border-bottom-left-radius: 4px; background: #fff; }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .chat-bubble.kirim[data-tingkat="1"] { background: #ffc4da; }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .chat-bubble.kirim[data-tingkat="2"] { background: #bfe1ff; }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .chat-bubble.kirim[data-tingkat="3"] { background: #dccbff; }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .chat-bubble.kirim[data-tingkat="4"] { background: #c2efdc; }
+html[data-theme="pastelparty"][data-hiasan="penuh"] .message-row.pesan-baru .chat-bubble { animation: pop-masuk .42s cubic-bezier(.3, 1.7, .5, 1); }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .chat-card {
+    --pp: #ffc4da; width: calc(100% - 20px); margin: 10px 10px 4px; padding: 10px 14px;
+    border: 2.5px solid var(--tinta); border-radius: 18px; background: var(--pp) !important;
+    box-shadow: 3px 3px 0 var(--tinta); transition: transform .18s cubic-bezier(.3, 1.6, .5, 1), box-shadow .18s;
 }
-html[data-theme="pastelparty"] .theme-option { border-radius: 16px; }
-html[data-theme="pastelparty"] .pgm-chip.pgm-utama { color: #3d2a66; font-weight: 700; }
-
-@media (prefers-reduced-motion: reduce) {
-    html[data-theme="pastelparty"] .chat-card, html[data-theme="pastelparty"] .send-action-btn, html[data-theme="pastelparty"] .btn-mic { transition: none; }
-    html[data-theme="pastelparty"][data-hiasan="penuh"] .message-row.pesan-baru .chat-bubble { animation: none; }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .chat-card:nth-child(4n+2) { --pp: #bfe1ff; }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .chat-card:nth-child(4n+3) { --pp: #dccbff; }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .chat-card:nth-child(4n+4) { --pp: #c2efdc; }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .chat-card:hover { transform: translate(-1px, -2px) rotate(-.5deg); box-shadow: 3px 3px 0 var(--tinta); }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .chat-card.aktif { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--tinta); }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .chat-card .card-title, html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .chat-card .card-preview, html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .chat-card small { color: var(--tinta-teks, #4a3a63) !important; }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .circle-avatar { border: 2.5px solid var(--tinta); }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .header-kiri, html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .active-chat-header {
+    background: #ffe3ef; border-bottom: 2.5px solid var(--tinta);
 }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .active-chat-footer { background: #e6f2ff; border-top: 2.5px solid var(--tinta); }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .tab.aktif { border-image: none; border-color: var(--tinta); }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .chat-input-field, html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .search-bar-input {
+    border: 2.5px solid var(--tinta); border-radius: 999px; background: #fff; box-shadow: 3px 3px 0 var(--tinta);
+}
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .send-action-btn, html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .btn-mic { border: 2.5px solid var(--tinta); border-radius: 999px; box-shadow: 3px 3px 0 var(--tinta); color: var(--tinta-teks, #4a3a63); }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .active-chat-header, html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .ruang-header { position: relative; border-bottom: 0 !important; }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .active-chat-header::after, html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .ruang-header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -14px; height: 16px; z-index: 2; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 16'%3E%3Cpath d='M0 0V8C10 15 22 15 32 8S54 1 64 8V0Z' fill='%23ffe3ef'/%3E%3Cpath d='M0 8C10 15 22 15 32 8S54 1 64 8' fill='none' stroke='%238f7fb8' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/64px 16px repeat-x; }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .active-chat-footer, html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .ruang-composer { position: relative; border-top: 0 !important; }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .active-chat-footer::before, html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .ruang-composer::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 16px; z-index: 2; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 16'%3E%3Cpath d='M0 16V8C10 15 22 15 32 8S54 1 64 8V16Z' fill='%23e6f2ff'/%3E%3Cpath d='M0 8C10 15 22 15 32 8S54 1 64 8' fill='none' stroke='%238f7fb8' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/64px 16px repeat-x; }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .active-chat-room::before, html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .ruang-channel::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 3l4.6 11.2L36 15.4l-8.8 7.7L30 35 20 28.6 10 35l2.8-11.9L4 15.4l11.4-1.2z' fill='%23ffe48a' stroke='%238f7fb8' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E") 3% 14%/30px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 35S5 26 5 14.5C5 9 9 6 13 6c3 0 5.5 1.6 7 4.2C21.5 7.6 24 6 27 6c4 0 8 3 8 8.5C35 26 20 35 20 35z' fill='%23ffc4da' stroke='%238f7fb8' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E") 95% 12%/32px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg stroke='%238f7fb8' stroke-width='9' stroke-linecap='round'%3E%3Cpath d='M20 6v28M8 13l24 14M32 13L8 27'/%3E%3C/g%3E%3Cg stroke='%23bfe1ff' stroke-width='4.5' stroke-linecap='round'%3E%3Cpath d='M20 6v28M8 13l24 14M32 13L8 27'/%3E%3C/g%3E%3C/svg%3E") 94% 62%/30px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 3l4.6 11.2L36 15.4l-8.8 7.7L30 35 20 28.6 10 35l2.8-11.9L4 15.4l11.4-1.2z' fill='%23c2efdc' stroke='%238f7fb8' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E") 5% 70%/26px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 35S5 26 5 14.5C5 9 9 6 13 6c3 0 5.5 1.6 7 4.2C21.5 7.6 24 6 27 6c4 0 8 3 8 8.5C35 26 20 35 20 35z' fill='%23dccbff' stroke='%238f7fb8' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E") 90% 90%/28px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg stroke='%238f7fb8' stroke-width='9' stroke-linecap='round'%3E%3Cpath d='M20 6v28M8 13l24 14M32 13L8 27'/%3E%3C/g%3E%3Cg stroke='%23ffc4da' stroke-width='4.5' stroke-linecap='round'%3E%3Cpath d='M20 6v28M8 13l24 14M32 13L8 27'/%3E%3C/g%3E%3C/svg%3E") 8% 94%/24px no-repeat; }
+html[data-theme="pastelparty"][data-hiasan="penuh"] .active-chat-room::before, html[data-theme="pastelparty"][data-hiasan="penuh"] .ruang-channel::before { animation: melayang-pp 5s ease-in-out infinite alternate; }
+@keyframes melayang-pp { from { transform: translateY(0) rotate(0); } to { transform: translateY(-8px) rotate(3deg); } }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .chat-card { border-radius: 22px; }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .chat-card:nth-child(odd):not(.aktif):not(:hover) { transform: rotate(-.4deg); }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .chat-card:nth-child(even):not(.aktif):not(:hover) { transform: rotate(.4deg); }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .chat-card.aktif .card-title::after { content: " *"; color: #d6457f; }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .welcome-screen h2::after { content: "*"; color: #d6457f; margin-left: 4px; }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .tab.aktif { color: #d6457f; }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .chat-bubble { border-radius: 22px; }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"])::after {
+    content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 120vh; z-index: 2147483000; pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 30' preserveAspectRatio='none'%3E%3Cpath d='M0 15C20 0 40 0 60 15S100 30 120 15V30H0Z' fill='%23ffd9ea'/%3E%3Cpath d='M0 15C20 0 40 0 60 15S100 30 120 15' fill='none' stroke='%238f7fb8' stroke-width='2.6'/%3E%3C/svg%3E") 0 0/240px 40px repeat-x, linear-gradient(180deg, #ffd9ea 0%, #e6d8ff 55%, #cfe6ff 100%) 0 39px/100% 100% no-repeat;
+    transform: translateY(100%); opacity: .8; animation: pp-ombak-naik 1.9s cubic-bezier(.45, .05, .35, 1) both;
+}
+html[data-theme="pastelparty"]:not([data-hiasan="polos"])::before {
+    content: ""; position: fixed; inset: 0; z-index: 2147483001; pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='16' fill='%23ffc4da' fill-opacity='.75' stroke='%238f7fb8' stroke-width='2.4'/%3E%3Cpath d='M12 15a9 9 0 0 1 7-5' stroke='%23fff' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") 12% 110%/46px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='16' fill='%23bfe1ff' fill-opacity='.75' stroke='%238f7fb8' stroke-width='2.4'/%3E%3Cpath d='M12 15a9 9 0 0 1 7-5' stroke='%23fff' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") 30% 110%/34px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='16' fill='%23dccbff' fill-opacity='.75' stroke='%238f7fb8' stroke-width='2.4'/%3E%3Cpath d='M12 15a9 9 0 0 1 7-5' stroke='%23fff' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") 52% 110%/52px no-repeat,
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='16' fill='%23c2efdc' fill-opacity='.75' stroke='%238f7fb8' stroke-width='2.4'/%3E%3Cpath d='M12 15a9 9 0 0 1 7-5' stroke='%23fff' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") 70% 110%/38px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='16' fill='%23ffe48a' fill-opacity='.75' stroke='%238f7fb8' stroke-width='2.4'/%3E%3Cpath d='M12 15a9 9 0 0 1 7-5' stroke='%23fff' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") 88% 110%/44px no-repeat;
+    animation: pp-gelembung-naik 2.4s ease-out both;
+}
+@keyframes pp-ombak-naik { 0% { transform: translateY(100%); } 55% { transform: translateY(-5%); opacity: .8; } 100% { transform: translateY(-110%); opacity: 0; } }
+@keyframes pp-gelembung-naik { 0% { transform: translateY(0); opacity: 1; } 80% { opacity: 1; } 100% { transform: translateY(-125vh); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { html[data-theme="pastelparty"]::before, html[data-theme="pastelparty"]::after { display: none; } }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .ruang-channel::after{
+    content: ""; inset: 0; z-index: -1;
+    background:
+        radial-gradient(circle 5px at 8% 14%, #ffc4da 98%, transparent), radial-gradient(circle 4px at 22% 86%, #bfe1ff 98%, transparent),
+        radial-gradient(circle 6px at 92% 22%, #dccbff 98%, transparent), radial-gradient(circle 4px at 80% 90%, #c2efdc 98%, transparent),
+        radial-gradient(circle 3px at 50% 6%, #ffe48a 98%, transparent), radial-gradient(circle 5px at 4% 56%, #ffe48a 98%, transparent);
+    opacity: .9;
+}
+html[data-theme="pastelparty"][data-hiasan="penuh"] .grup-pesan-baris.pesan-baru .chat-bubble{ animation: pop-masuk .42s cubic-bezier(.3, 1.7, .5, 1); }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .ruang-header{
+    background: #ffe3ef; border-bottom: 3px solid var(--tinta);
+}
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .ruang-composer{ background: #e6f2ff; border-top: 3px solid var(--tinta); }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .ruang-composer textarea{
+    border: 2.5px solid var(--tinta); border-radius: 999px; background: #fff; box-shadow: 2px 2px 0 var(--tinta);
+}
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .ruang-composer .ruang-send,
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .ruang-composer .ruang-send{ border: 2.5px solid var(--tinta); border-radius: 999px; box-shadow: 2px 2px 0 var(--tinta); color: var(--tinta-teks, #4a3a63); }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .ruang-call::after{
+    content: ""; inset: 0; z-index: -1;
+    background:
+        radial-gradient(circle 5px at 8% 14%, #ffc4da 98%, transparent), radial-gradient(circle 4px at 22% 86%, #bfe1ff 98%, transparent),
+        radial-gradient(circle 6px at 92% 22%, #dccbff 98%, transparent), radial-gradient(circle 4px at 80% 90%, #c2efdc 98%, transparent),
+        radial-gradient(circle 3px at 50% 6%, #ffe48a 98%, transparent), radial-gradient(circle 5px at 4% 56%, #ffe48a 98%, transparent);
+    opacity: .9;
+}
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .ruang-channel-row.aktif { border: 2.5px solid var(--tinta); border-radius: 999px; box-shadow: 2px 2px 0 var(--tinta); }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .grup-intro { border: 2.5px solid var(--tinta); border-radius: 26px; box-shadow: 5px 5px 0 var(--tinta); }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .ruang-icon { border: 2px solid var(--tinta); box-shadow: 2px 2px 0 var(--tinta); }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .grup-date-divider time { border: 2px solid var(--tinta); border-radius: 999px; box-shadow: 2px 2px 0 var(--tinta); }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .grup-intro-actions button { border: 2px solid var(--tinta); border-radius: 999px; box-shadow: 2px 2px 0 var(--tinta); }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .eu-picker,
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .eu-grup,
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .ap-menu {
+    border: 2.5px solid var(--tinta, #4a3a63);
+    box-shadow: 4px 4px 0 var(--tinta, #4a3a63);
+    border-radius: 20px;
+}
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .eu-picker .emoji-cari-input,
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .eu-grup .eu-cari { border: 2px solid var(--tinta, #4a3a63); background: #fff; }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .eu-tabs .emoji-tab.aktif { background: #ffc4da; color: var(--tinta, #4a3a63); }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .eu-tabs .emoji-tab.aktif::after { background: var(--tinta, #4a3a63); }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .dialog-hapus-pesan {
+    border: 2.5px solid var(--tinta, #4a3a63); box-shadow: 5px 5px 0 var(--tinta, #4a3a63); border-radius: 22px;
+}
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .toast-hapus-pesan {
+    border: 2.5px solid var(--tinta, #4a3a63); box-shadow: 3px 3px 0 var(--tinta, #4a3a63);
+    background: #fff; color: var(--tinta, #4a3a63);
+}
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .toast-hapus-pesan button { background: #ffc4da; color: var(--tinta, #4a3a63); }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .dialog-hapus-pesan .grup-form-aksi button:not(.hapus-pesan-batal) { border: 2px solid var(--tinta, #4a3a63); }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .hapus-pesan-cuplikan { border-left-color: var(--tinta, #4a3a63); background: #fff4fa; }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .card-draf { color: #d6457f; }
+html[data-theme="pastelparty"] .reaksi-popup-picker, html[data-theme="pastelparty"] .rx-detail { border: 2px solid var(--tinta, #3b2d4f); box-shadow: 3px 3px 0 var(--tinta, #3b2d4f); }
+html[data-theme="pastelparty"] .reaction-bar { border: 2px solid var(--tinta, #3b2d4f); box-shadow: 2px 2px 0 var(--tinta, #3b2d4f); }
+html[data-theme="pastelparty"] .reaksi-popup-picker .reaksi-cepat.dipilih { background: #ffd1e6; box-shadow: inset 0 0 0 2px #d6457f; }
+html[data-theme="pastelparty"] .reaction-badge.mine { background: #ffd1e6; color: #b3326a; }
+html[data-theme="pastelparty"] .ap-menu, html[data-theme="pastelparty"] .message-context-menu { border-width: 2px; }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .message-quoted-message { border-left-width: 5px; border-radius: 10px; }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .reply-composer-quote {
+    border: 2px solid var(--tinta, #4a3a63); border-left-width: 6px; border-radius: 12px;
+}
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .ba-pita { border: 2px solid var(--tinta, #4a3a63); box-shadow: 2px 2px 0 var(--tinta, #4a3a63); }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .contact-card,
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .info-aksi,
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .info-grup-item { border: 2.5px solid var(--tinta); box-shadow: 3px 3px 0 var(--tinta); }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .info-banner { border: 2.5px solid var(--tinta); }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .info-stat-item { border: 2px solid var(--tinta); }
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .info-tambahan { border-color: var(--tinta); }
+html[data-theme="pastelparty"] .premium-hero, html[data-theme="pastelparty"] .premium-tabel, html[data-theme="pastelparty"] .premium-tombol { border: 2.5px solid var(--tinta, #3b2d4f); box-shadow: 3px 3px 0 var(--tinta); }
