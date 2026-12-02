@@ -130,6 +130,7 @@ function bukaSetelan() {
         ?.classList.add('room-open');
 
     perbaruiEfekKartuProfil();
+    document.dispatchEvent(new CustomEvent('ngumpul:setelan-halaman', { detail: { id: 'daftar', kedalaman: 0 } }));
 }
 
 // Pintasan seperti WhatsApp: saat panel pengaturan terbuka, memilih chat/grup/kontak langsung membuka percakapan
@@ -145,6 +146,7 @@ function tutupSetelan() {
     if (panelLayerSetelan) {
         panelLayerSetelan.style.display = 'none';
     }
+    NgumpulSetelanNav.setel();
 
     document.getElementById('panel-sisi-kiri')
         ?.classList.remove('room-open');
@@ -153,11 +155,10 @@ function tutupSetelan() {
         ?.classList.remove('room-open');
 
     // Bersihkan hash supaya refresh tidak membuka panel lagi
-    history.replaceState(
-        null,
-        '',
-        location.pathname + location.search
-    );
+    if (location.hash === '#settings') {
+        history.replaceState(history.state, '', location.pathname + location.search);
+    }
+    document.dispatchEvent(new CustomEvent('ngumpul:setelan-tutup'));
 }
 
 if (optBukaSetelan) {
@@ -170,31 +171,10 @@ if (optBukaSetelan) {
     });
 }
 
-// ===== Tombol kembali: navigasi subpanel tema =====
+// ===== Tombol kembali di header Pengaturan: mundur satu halaman, atau tutup Pengaturan =====
 if (btnKembaliKeChat) {
     btnKembaliKeChat.addEventListener('click', () => {
-        if (panelPengaturanNotifikasi && !panelPengaturanNotifikasi.hidden) {
-            panelPengaturanNotifikasi.hidden = true;
-            daftarPengaturan.style.display = 'block';
-            judulPanelSetelan.textContent = 'Pengaturan';
-            const menuNotifikasi = document.getElementById('btn-setelan-notifikasi');
-            menuNotifikasi.setAttribute('aria-expanded', 'false');
-            menuNotifikasi.focus();
-            return;
-        }
-        if (panelPengaturanTema && !panelPengaturanTema.hidden) {
-            panelPengaturanTema.hidden = true;
-
-            if (daftarPengaturan) {
-                daftarPengaturan.style.display = 'block';
-            }
-
-            if (judulPanelSetelan) {
-                judulPanelSetelan.textContent = 'Pengaturan';
-            }
-        } else {
-            tutupSetelan();
-        }
+        if (!NgumpulSetelanNav.kembali()) tutupSetelan();
     });
 }
 
@@ -223,15 +203,8 @@ document.getElementById('btn-keluar-akun')?.addEventListener('click', keluarAkun
 
 // ===== Membuka halaman Tema & Tampilan =====
 function bukaPengaturanTema() {
-    if (!daftarPengaturan || !panelPengaturanTema) return;
-
-    daftarPengaturan.style.display = 'none';
-    panelPengaturanTema.hidden = false;
-
-    if (judulPanelSetelan) {
-        judulPanelSetelan.textContent = 'Tema & Tampilan';
-    }
-
+    if (!panelPengaturanTema) return;
+    NgumpulSetelanNav.buka('tema');
     bukaPackAktif();
 }
 

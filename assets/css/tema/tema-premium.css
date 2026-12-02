@@ -464,10 +464,10 @@ html[data-tone="dark"] {
 }
 
 .pv-pastelparty {
-    --pv-bg: linear-gradient(rgba(255, 150, 190, .45) 1px, transparent 1px) 0 0/10px 10px, linear-gradient(90deg, rgba(130, 190, 250, .5) 1px, transparent 1px) 0 0/10px 10px, #fffdfb;
+    --pv-bg: linear-gradient(135deg, #fff0f7 0%, #f1e8ff 55%, #e4f2ff 100%);
     --pv-border: #eadff5;
     --pv-line: #e6d4f7;
-    --pv-acc: #d7a8f5;
+    --pv-acc: #b8a1ee;
 }
 
 
@@ -767,11 +767,17 @@ html[data-tone="dark"] {
    ===================================================================== */
 .genre-bar {
     display: flex;
-    flex-wrap: wrap;   /* membungkus, tanpa scroll */
+    flex-wrap: nowrap;   /* satu baris, digeser ke samping (lebih ringkas daripada 5 baris chip) */
+    overflow-x: auto;
+    scrollbar-width: none;
     gap: 6px;
     max-width: 640px;
     margin: 0 auto 14px;
+    padding: 2px 2px 4px;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
 }
+.genre-bar::-webkit-scrollbar { display: none; }
 
 .genre-chip {
     flex: none;

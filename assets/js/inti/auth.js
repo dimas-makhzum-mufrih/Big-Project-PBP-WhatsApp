@@ -1,20 +1,41 @@
 const NgumpulAuth = (() => {
-  // Uji lokal tanpa server asli: buka halaman dari localhost dengan ?api=tiruan (lihat dev/README.md).
-  // Hanya berlaku di localhost dan hanya menerima alamat http lokal; ?api=hapus mengembalikannya.
+  // Pindah API untuk uji lokal. Hanya berlaku di localhost / 127.0.0.1 dan hanya menerima alamat http lokal.
+  //   ?api=tiruan  -> API tiruan   (node dev/api-tiruan.mjs, port 8787)
+  //   ?api=lokal   -> backend lokal (pnpm dev di repo server, port 3000)
+  //   ?api=http://localhost:xxxx/api/  -> alamat lain
+  //   ?api=hapus   -> kembali ke server asli
+  // Cara termudah: tombol "API" di pojok layar (assets/js/inti/dev-api.js). Detail: dev/README.md.
+  const PRESET_API = { tiruan: 'http://localhost:8787/api/', lokal: 'http://localhost:3000/api/' };
+  const KUNCI_API_LOKAL = 'ngumpul_api_lokal';
   const apiLokal = (() => {
     try {
       if (!['localhost', '127.0.0.1'].includes(location.hostname)) return null;
-      const kunci = 'ngumpul_api_lokal';
       const q = new URLSearchParams(location.search).get('api');
-      if (q === 'hapus') localStorage.removeItem(kunci);
-      else if (q === 'tiruan') localStorage.setItem(kunci, 'http://localhost:8787/api/');
-      else if (q) localStorage.setItem(kunci, q);
-      const v = localStorage.getItem(kunci);
+      if (q === 'hapus') localStorage.removeItem(KUNCI_API_LOKAL);
+      else if (PRESET_API[q]) localStorage.setItem(KUNCI_API_LOKAL, PRESET_API[q]);
+      else if (q) localStorage.setItem(KUNCI_API_LOKAL, q);
+      const v = localStorage.getItem(KUNCI_API_LOKAL);
       return v && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(v) ? v : null;
     } catch {
       return null;
     }
   })();
+  // Tombol pindah API hanya dimuat di localhost, tidak ikut ke produksi.
+  if (['localhost', '127.0.0.1'].includes(location.hostname) && document.currentScript) {
+    const dasar = document.currentScript.src.replace(/auth\.js.*$/, '');
+    window.NgumpulApiDev = { presets: PRESET_API, kunci: KUNCI_API_LOKAL, aktif: apiLokal };
+    const pasang = () => {
+      const l = document.createElement('link');
+      l.rel = 'stylesheet';
+      l.href = dasar + '../../css/inti/dev-api.css';
+      document.head.appendChild(l);
+      const sc = document.createElement('script');
+      sc.src = dasar + 'dev-api.js';
+      document.head.appendChild(sc);
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pasang);
+    else pasang();
+  }
   const baseUrl = new URL(apiLokal || 'https://api.afadhili.my.id/api/');
   const sessionKey = 'ngumpul_auth';
   const verificationKey = 'ngumpul_verifikasi_email';
@@ -137,7 +158,7 @@ const NgumpulAuth = (() => {
     if (!tokenApi) throw new AuthError(401);
     const url = new URL('/ws/' + jenis, baseUrl);
     url.protocol = baseUrl.protocol === 'https:' ? 'wss:' : 'ws:';
-    if (peerId) url.searchParams.set(jenis === 'channel' ? 'channelId' : 'peerId', peerId);
+    if (peerId) url.searchParams.set(jenis === 'channel' ? 'channelId' : jenis === 'board' ? 'boardId' : 'peerId', peerId);
     url.searchParams.set('token', tokenApi);
     return new WebSocket(url);
   }
@@ -216,6 +237,7 @@ const NgumpulAuth = (() => {
     api, bukaSocket, simpanUsername, simpanProfil, ubahSandi,
     sesiSekarang: (token) => token === tokenApi,
     mulaiVerifikasi, emailVerifikasi, akhiriVerifikasi, pesanError,
-    get pengguna() { return pengguna; }
+    get pengguna() { return pengguna; },
+    get alamatApi() { return baseUrl.href; }
   };
 })();

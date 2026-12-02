@@ -117,13 +117,7 @@
 .grup-pesan-baris .ba-pita { left: 52px; }
 .grup-pesan-baris.sendiri .ba-pita { left: 10px; }
 
-/* ---------- sentuhan per tema ---------- */
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .message-quoted-message { border-left-width: 5px; border-radius: 10px; }
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .reply-composer-quote {
-    border: 2px solid var(--tinta, #4a3a63); border-left-width: 6px; border-radius: 12px;
-}
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .ba-pita { border: 2px solid var(--tinta, #4a3a63); box-shadow: 2px 2px 0 var(--tinta, #4a3a63); }
-html[data-theme="gameboy"] .message-quoted-message, html[data-theme="terminal"] .message-quoted-message,
+/html[data-theme="gameboy"] .message-quoted-message, html[data-theme="terminal"] .message-quoted-message,
 html[data-theme="gameboy"] .reply-composer-quote, html[data-theme="terminal"] .reply-composer-quote { border-radius: 0; }
 html[data-theme="gameboy"] .ba-pita, html[data-theme="terminal"] .ba-pita { border-radius: 0; }
 html[data-theme="synthwave"] .ba-pita.siap { box-shadow: 0 0 14px color-mix(in srgb, var(--warna-utama) 70%, transparent); }

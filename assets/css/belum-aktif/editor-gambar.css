@@ -207,18 +207,7 @@ html.egm-terbuka { overflow: hidden; }
     .egm-opsi { min-height: 84px; padding: 8px 10px; }
 }
 
-/* ---- penyesuaian per tema ---- */
-html[data-theme="pastelparty"] .egm { --egm-bg: #3b2d4f; --egm-bar: #fff4fb; --egm-teks: #3b2d4f; --egm-redup: #7b6890; --egm-garis: #3b2d4f; --egm-aksen: #d6457f; --egm-r: 14px; }
-html[data-theme="pastelparty"] .egm-atas, html[data-theme="pastelparty"] .egm-opsi, html[data-theme="pastelparty"] .egm-alat { border-color: #3b2d4f; border-width: 2px; }
-html[data-theme="pastelparty"] .egm-tbl:hover:not(:disabled), html[data-theme="pastelparty"] .egm-chip:hover, html[data-theme="pastelparty"] .egm-emoji-grid button:hover, html[data-theme="pastelparty"] .egm-alat-tbl:hover { background: rgba(214, 69, 127, .14); }
-html[data-theme="pastelparty"] .egm-chip, html[data-theme="pastelparty"] .egm-input-teks { border: 2px solid #3b2d4f; }
-html[data-theme="pastelparty"] .egm-input-teks { background: #fff; }
-html[data-theme="pastelparty"] .egm-selesai, html[data-theme="pastelparty"] .egm-chip.aktif { border: 2px solid #3b2d4f; box-shadow: 0 3px 0 #3b2d4f; }
-html[data-theme="pastelparty"] .egm-alat-tbl.aktif { background: #d6457f; box-shadow: 0 3px 0 #3b2d4f; }
-html[data-theme="pastelparty"] .egm-aksi-obj { background: #fff4fb; color: #3b2d4f; border: 2px solid #3b2d4f; }
-html[data-theme="pastelparty"] .egm-aksi-obj button:hover { background: rgba(214,69,127,.15); }
-
-html[data-theme="gameboy"] .egm { --egm-bg: #0f380f; --egm-bar: #9bbc0f; --egm-teks: #0f380f; --egm-redup: #306230; --egm-garis: #0f380f; --egm-aksen: #306230; --egm-r: 0; font-family: "Courier New", monospace; }
+/html[data-theme="gameboy"] .egm { --egm-bg: #0f380f; --egm-bar: #9bbc0f; --egm-teks: #0f380f; --egm-redup: #306230; --egm-garis: #0f380f; --egm-aksen: #306230; --egm-r: 0; font-family: "Courier New", monospace; }
 html[data-theme="gameboy"] .egm * { border-radius: 0 !important; }
 html[data-theme="gameboy"] .egm-atas, html[data-theme="gameboy"] .egm-opsi, html[data-theme="gameboy"] .egm-alat { border-width: 3px; }
 html[data-theme="gameboy"] .egm-selesai, html[data-theme="gameboy"] .egm-alat-tbl.aktif, html[data-theme="gameboy"] .egm-chip.aktif { background: #0f380f; color: #9bbc0f; border-color: #0f380f; }

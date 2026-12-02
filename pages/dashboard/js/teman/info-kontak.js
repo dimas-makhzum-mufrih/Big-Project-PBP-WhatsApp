@@ -165,7 +165,7 @@ function identitasPengguna(id, remote) {
     const bio = remote ? remote.bio : sendiri ? bacaSemuaProfil()[id]?.bio : '';
     const displayName = remote ? remote.displayName : NgumpulTeman.get(id)?.displayName || member?.displayName;
     return {
-        nama: displayName || (sendiri ? userAktif.nama : username ? '@' + username : sender.nama),
+        nama: displayName || (sendiri ? userAktif.nama : username || sender.nama),
         username: username ? '@' + username : '',
         bio: bio?.trim() || 'Belum ada deskripsi',
         foto: remote ? remote.avatar : ambilFotoProfilChat(id),

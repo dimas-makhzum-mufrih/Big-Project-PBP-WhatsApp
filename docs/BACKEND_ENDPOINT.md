@@ -1,0 +1,27 @@
+# Untuk tim backend
+
+Peta visual: `docs/diagram/peta-sambungan-backend.drawio` (4 halaman) dan gambar `.png` di folder yang sama. Status di sana dihitung dari kode, belum diuji dengan server asli.
+
+## Yang perlu dikerjakan
+1. Pastikan SMTP, LiveKit, dan CORS (`http://localhost:5173`) aktif.
+2. **Tema premium** (lihat bawah).
+3. Foto grup: belum ada endpoint unggah.
+4. Putuskan hapus akun, 2FA, tautkan Google. Endpoint `auth/link-social`, `auth/update-user`, `profile/username-availability` ada tetapi belum dipanggil UI (kerja penyambung).
+5. **Papan gambar**: kontrak lengkap di `docs/PAPAN_GAMBAR_API.md`. Frontend sudah siap dan sudah diuji dengan API tiruan; otomatis memakai server kalau `/api/boards` ada, kalau tidak tetap lokal.
+6. Opsional: nama panggilan kontak, bisukan chat, arsip, berbintang.
+
+## Tema premium, cara kerja sekarang
+- Status premium hanya tanda di browser: `localStorage ngumpul_premium_<idAkun> = "1"` (ditulis `premium.js`, dibaca `theme.js` fungsi `isPremium()`).
+- Pilihan tema: `ngumpul_tema_<idAkun>` = id tema; opsi hiasan: `ngumpul_hiasan`, `ngumpul_sky_mode`, `ngumpul_golden_mode`, `ngumpul_aurora_gerak`, `ngumpul_pref_*`.
+- Server hanya menyimpan `preferences.theme` bernilai light, dark, atau system. Id tema lain tidak tersinkron.
+- Daftar id tema dan bendera premium: objek `TEMA` di `assets/js/tema/theme.js`. Gratis: light, dark, pastelparty.
+
+## Yang diminta dari server
+- `GET /api/premium` -> `{ premium: { active, plan, expiresAt } }`; `POST /api/premium/activate`; `POST /api/premium/cancel`.
+- `PUT /api/preferences { theme: "<id tema>" }` (string, bukan enum) dan `settings.tema` (JSON opsi tema).
+- Tolak tema premium untuk akun biasa: 403 `premium_required`. Batas sematan gratis 3, premium 5 (409 `pin_limit`).
+- Tabel: `premium_subscriptions(userId, plan, status, startedAt, expiresAt, source)`.
+Frontend nanti cukup menulis hasil `GET /api/premium` ke `ngumpul_premium_<id>` saat login; `theme.js` tidak perlu diubah.
+
+## Cara menguji bareng
+Jalankan situs, klik tombol **API** > Backend lokal (atau Server asli) > Cek koneksi. Ulangi alur harian: masuk, chat, grup, panggilan.

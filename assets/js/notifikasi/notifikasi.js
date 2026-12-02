@@ -258,11 +258,7 @@
           notifikasi.close();
           if (!sesiSesuai() || (!ruang && !isKontakPengguna(idLawan))) return;
           window.focus();
-          panelPengaturanNotifikasi.hidden = true;
-          panelPengaturanTema.hidden = true;
           menu.setAttribute("aria-expanded", "false");
-          daftarPengaturan.style.display = "block";
-          judulPanelSetelan.textContent = "Pengaturan";
           tutupSetelan();
           if (ruang) ruang.open().catch(() => {});
           else
@@ -391,10 +387,7 @@
       } catch (_) {}
     }
     menu.addEventListener("click", () => {
-      daftarPengaturan.style.display = "none";
-      panelPengaturanTema.hidden = true;
-      panelPengaturanNotifikasi.hidden = false;
-      judulPanelSetelan.textContent = "Notifikasi";
+      NgumpulSetelanNav.buka("notifikasi");
       menu.setAttribute("aria-expanded", "true");
       sesuaikanPemeriksaan();
       document.getElementById("judul-notifikasi").focus();

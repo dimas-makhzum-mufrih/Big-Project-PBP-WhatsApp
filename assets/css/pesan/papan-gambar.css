@@ -160,16 +160,7 @@ html.pgm-terbuka { overflow: hidden; }
     .pgm-zoom { bottom: 8px; right: 8px; }
 }
 
-/* ---- penyesuaian per tema ---- */
-html[data-theme="pastelparty"] .pgm { --p-bg: #fff4fb; --p-bar: #fff; --p-teks: #3b2d4f; --p-redup: #7b6890; --p-garis: #3b2d4f; --p-aksen: #d6457f; --p-input: #ffe3f1; --p-r: 14px; }
-html[data-theme="pastelparty"] .pgm-atas, html[data-theme="pastelparty"] .pgm-alat, html[data-theme="pastelparty"] .pgm-opsi { border-width: 2px; }
-html[data-theme="pastelparty"] .pgm-alat-tbl.aktif, html[data-theme="pastelparty"] .pgm-chip.aktif { box-shadow: 0 3px 0 #3b2d4f; border: 2px solid #3b2d4f; }
-html[data-theme="pastelparty"] .pgm-kartu { border: 2px solid #3b2d4f; box-shadow: 3px 3px 0 #3b2d4f; border-radius: 14px; }
-html[data-theme="pastelparty"] .pgm-kartu-buka { border: 2px solid #3b2d4f; background: #d6457f; box-shadow: 0 2px 0 #3b2d4f; }
-html[data-theme="pastelparty"] .pgm-dlg { border: 2px solid #3b2d4f; box-shadow: 6px 6px 0 #3b2d4f; }
-html[data-theme="pastelparty"] .pgm-av { border-color: #fff; }
-
-html[data-theme="gameboy"] .pgm { --p-bg: #8bac0f; --p-bar: #9bbc0f; --p-teks: #0f380f; --p-redup: #306230; --p-garis: #0f380f; --p-aksen: #0f380f; --p-input: #8bac0f; --p-r: 0; font-family: "Courier New", monospace; }
+/html[data-theme="gameboy"] .pgm { --p-bg: #8bac0f; --p-bar: #9bbc0f; --p-teks: #0f380f; --p-redup: #306230; --p-garis: #0f380f; --p-aksen: #0f380f; --p-input: #8bac0f; --p-r: 0; font-family: "Courier New", monospace; }
 html[data-theme="gameboy"] .pgm *, html[data-theme="gameboy"] .pgm-dlg *, html[data-theme="gameboy"] .pgm-kartu, html[data-theme="gameboy"] .pgm-kartu * { border-radius: 0 !important; }
 html[data-theme="gameboy"] .pgm-atas, html[data-theme="gameboy"] .pgm-alat, html[data-theme="gameboy"] .pgm-opsi { border-width: 3px; }
 html[data-theme="gameboy"] .pgm-alat-tbl.aktif, html[data-theme="gameboy"] .pgm-chip.aktif { color: #9bbc0f; }
@@ -190,3 +181,10 @@ html[data-theme="synthwave"] .pgm-kartu { box-shadow: 0 0 14px rgba(255,79,216,.
 .message-content:has(.pgm-kartu) { width: min(330px, 84%); }
 .message-row.kirim .message-content:has(.pgm-kartu) { margin-left: auto; }
 .message-content:has(.pgm-kartu) .reaction-bar { max-width: calc(100% - 12px); }
+
+/* kartu di dalam gelembung chat */
+.pgm-kartu-chat {
+    padding: 8px 14px; border: 1px solid var(--border-warna, #ddd); border-radius: 12px;
+    background: var(--warna-tipis, #f3ecff); color: var(--aksen-teks, #6b4fc4); font: inherit; font-weight: 600; cursor: pointer;
+}
+.pgm-kartu-chat:hover { filter: brightness(.97); }

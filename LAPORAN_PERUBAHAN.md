@@ -1,0 +1,45 @@
+# Laporan perubahan Ngumpul
+
+Satu berkas berisi semua yang diubah, cara memakainya, dan hal yang masih perlu dikerjakan.
+
+## 1. Tombol pindah API (uji lokal)
+- Tombol **API** di pojok kiri bawah, hanya muncul di localhost. Pilihan: API tiruan, Backend lokal (:3000), Server asli, alamat lain. Ada Cek koneksi dan Masuk akun uji.
+- File baru: `assets/js/inti/dev-api.js`, `assets/css/inti/dev-api.css`. `auth.js` mendukung `?api=tiruan|lokal|hapus`.
+- API tiruan ditulis ulang (`dev/api-tiruan.mjs`): ada grup "Kelas PBP" dengan channel, anggota, pesan; permintaan teman; riwayat telepon; WebSocket sungguhan (error konsol hilang); teman membalas sendiri.
+
+## 2. Kotak Arsip / Cari semua pesan / Daftar blokir
+Dihapus dari daftar chat. Semuanya sekarang di menu titik tiga. Tombol QR di tab Teman pindah ke panel Tambah teman. Judul header daftar mengikuti tab (Obrolan, Grup, Telepon, Teman).
+
+## 3. Navigasi seperti WhatsApp/Discord
+- Rel samping di desktop, bilah bawah di HP. Daftar bisa disembunyikan (tombol rel atau Ctrl+B), lebar bisa diseret (klik dua kali = reset), tersimpan.
+- Tombol Back peramban/HP menutup lapisan paling atas: ruang chat, Pengaturan, halaman di dalam Pengaturan.
+- Geser di HP: dari tepi kiri = kembali; kiri/kanan di daftar = pindah tab.
+- Pengaturan kini tumpukan halaman. Privasi, Chat, Penyimpanan, Bantuan, Jenis notifikasi, Riwayat notifikasi tampil sebagai halaman, bukan pop-up (`halamanSetelan`).
+- File: `pages/dashboard/js/navigasi/navigasi.js`, `setelan-nav.js`, `css/navigasi/navigasi.css`.
+
+## 4. Tema Pastel Party
+Ditulis ulang jadi lembut (bukan lagi tepi tebal), gratis, dan tema bawaan. Gaya di `assets/css/tema/pastel-party.css`, warna di `themes.css`. Gaya lama dibuang dari 8 berkas CSS. Teks berwarna aksen memakai `--aksen-teks` agar terbaca di tema pastel. Baris chip genre di halaman Tema jadi satu baris.
+
+## 5. Nama tampilan tanpa "@"
+Daftar chat, judul, dan daftar panggilan memakai nama tampilan. Username (@nama) hanya di panel info dan kartu teman.
+
+## 6. Papan gambar
+Dipindah dari `belum-aktif` dan dipasang ke tombol **+ > Papan gambar** di chat pribadi.
+- Siap server: kalau `/api/boards` dan `/ws/board` ada, papan disimpan dan disiarkan lewat server; kalau tidak, otomatis lokal. Kontrak lengkap untuk temanmu: `docs/PAPAN_GAMBAR_API.md`.
+- Pesan di chat tampil sebagai tombol "Buka papan" yang bisa dibuka lawan chat.
+- API tiruan meniru `/api/boards` dan `/ws/board`; Lina ikut menggambar hati supaya waktu nyata bisa dicoba tanpa dua orang.
+- Bug lama diperbaiki: goresan selesai dari orang lain selalu dibuang penerima karena `uid` tidak dibaca dari dalam pesan `op`.
+- Teruji otomatis: buat papan, gambar, goresan Lina muncul langsung, hapus cache lokal lalu buka lagi dan semua goresan kembali dari server.
+
+## 7. Diagram dan dokumen
+- `docs/diagram/arsitektur.drawio` dibuat ulang (rapi, satu kolom, panah lurus). `docs/diagram/peta-sambungan-backend.drawio`: 4 halaman (peta sambungan per kawasan dengan status warna, tema premium, papan gambar, daftar kerja). Ada `.png` dan generator di `docs/diagram/sumber/`.
+- `docs/BACKEND_ENDPOINT.md` (tema premium dan endpoint yang diminta), `docs/ZONA_KERJA.md`, `.github/CODEOWNERS` (isi nama), `dev/README.md`.
+
+## 8. Pengujian
+`dev/uji-navigasi.py`: 24 pemeriksaan (Back, geser, lipat daftar, menu) lulus. `dev/sapu-fitur.py`: sapu fitur chat, grup, telepon, teman, Pengaturan, tema tanpa error konsol. Dicoba di Chromium dengan API tiruan, belum dengan server asli.
+
+## 9. Belum dikerjakan
+- Papan gambar di grup (fungsinya sudah ada, belum dipasang ke tombol +). Server aslinya dibuat temanmu mengikuti kontrak.
+- `dashboard.html` masih satu file besar; saran dipecah per zona.
+- Folder `gen/` sudah tidak sinkron dengan CSS tema; anggap file CSS sebagai sumber.
+- Halaman Akun, Profil, dan login belum diperiksa visual di tema baru.

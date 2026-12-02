@@ -100,24 +100,6 @@ html[data-theme="goldenhour"]:not([data-hiasan="polos"])[data-benda="bulan"] .ru
     background: radial-gradient(circle at 36% 38%, #ffffff 0 30%, #dfe6ff 31% 100%);
     box-shadow: 0 0 36px 8px rgba(223,230,255,.45);
 }
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .ruang-channel::after{
-    content: ""; inset: 0; z-index: -1;
-    background:
-        radial-gradient(circle 5px at 8% 14%, #ffc4da 98%, transparent), radial-gradient(circle 4px at 22% 86%, #bfe1ff 98%, transparent),
-        radial-gradient(circle 6px at 92% 22%, #dccbff 98%, transparent), radial-gradient(circle 4px at 80% 90%, #c2efdc 98%, transparent),
-        radial-gradient(circle 3px at 50% 6%, #ffe48a 98%, transparent), radial-gradient(circle 5px at 4% 56%, #ffe48a 98%, transparent);
-    opacity: .9;
-}
-html[data-theme="pastelparty"][data-hiasan="penuh"] .grup-pesan-baris.pesan-baru .chat-bubble{ animation: pop-masuk .42s cubic-bezier(.3, 1.7, .5, 1); }
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .ruang-header{
-    background: #ffe3ef; border-bottom: 3px solid var(--tinta);
-}
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .ruang-composer{ background: #e6f2ff; border-top: 3px solid var(--tinta); }
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .ruang-composer textarea{
-    border: 2.5px solid var(--tinta); border-radius: 999px; background: #fff; box-shadow: 2px 2px 0 var(--tinta);
-}
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .ruang-composer .ruang-send,
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .ruang-composer .ruang-send{ border: 2.5px solid var(--tinta); border-radius: 999px; box-shadow: 2px 2px 0 var(--tinta); color: var(--tinta); }
 html[data-hiasan="ringan"] .ruang-channel,
 html[data-hiasan="ringan"] .ruang-channel::before,
 html[data-hiasan="ringan"] .ruang-channel::after,
@@ -268,14 +250,6 @@ html[data-theme="goldenhour"]:not([data-hiasan="polos"])[data-benda="bulan"] .ru
     background: radial-gradient(circle at 36% 38%, #ffffff 0 30%, #dfe6ff 31% 100%);
     box-shadow: 0 0 36px 8px rgba(223,230,255,.45);
 }
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .ruang-call::after{
-    content: ""; inset: 0; z-index: -1;
-    background:
-        radial-gradient(circle 5px at 8% 14%, #ffc4da 98%, transparent), radial-gradient(circle 4px at 22% 86%, #bfe1ff 98%, transparent),
-        radial-gradient(circle 6px at 92% 22%, #dccbff 98%, transparent), radial-gradient(circle 4px at 80% 90%, #c2efdc 98%, transparent),
-        radial-gradient(circle 3px at 50% 6%, #ffe48a 98%, transparent), radial-gradient(circle 5px at 4% 56%, #ffe48a 98%, transparent);
-    opacity: .9;
-}
 html[data-hiasan="ringan"] .ruang-call,
 html[data-hiasan="ringan"] .ruang-call::before,
 html[data-hiasan="ringan"] .ruang-call::after,
@@ -351,12 +325,6 @@ html[data-pack]:not([data-pack="dasar"]) .grup-intro-avatar { box-shadow: 0 0 0 
 html[data-pack]:not([data-pack="dasar"]) .ruang-call { background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--warna-utama) 30%, var(--bg-chat)), var(--bg-chat) 70%); }
 html[data-pack]:not([data-pack="dasar"]) .ruang-incoming { border: 1px solid color-mix(in srgb, var(--warna-utama) 50%, transparent); }
 
-/* Pastel Party: tebal, bulat, bayangan keras */
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .ruang-channel-row.aktif { border: 2.5px solid var(--tinta); border-radius: 999px; box-shadow: 2px 2px 0 var(--tinta); }
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .grup-intro { border: 2.5px solid var(--tinta); border-radius: 26px; box-shadow: 5px 5px 0 var(--tinta); }
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .ruang-icon { border: 2px solid var(--tinta); box-shadow: 2px 2px 0 var(--tinta); }
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .grup-date-divider time { border: 2px solid var(--tinta); border-radius: 999px; box-shadow: 2px 2px 0 var(--tinta); }
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .grup-intro-actions button { border: 2px solid var(--tinta); border-radius: 999px; box-shadow: 2px 2px 0 var(--tinta); }
 
 /* Terminal & Gameboy: kotak tegas */
 html[data-theme="terminal"]:not([data-hiasan="polos"]) .ruang-sidebar *,

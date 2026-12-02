@@ -57,7 +57,7 @@
         autumnmist: { nama: "Autumn Mist", pack: "musim", premium: true, tone: "light", genre: ["musim", "hangat"] },
         winterfrost: { nama: "Winter Frost", pack: "musim", premium: true, tone: "light", genre: ["musim", "dingin", "terang"] },
         mapleamber: { nama: "Maple Amber", pack: "single", premium: true, tone: "dark", genre: ["gelap", "hangat", "interaktif"] },
-        pastelparty: { nama: "Pastel Party", pack: "single", premium: true, tone: "light", gaya: true, efek: "konfeti", genre: ["pastel", "ceria", "interaktif", "tata", "efek"] },
+        pastelparty: { nama: "Pastel Party", pack: "dasar", tone: "light", gaya: true, css: "pastel-party", efek: "konfeti", genre: ["pastel", "ceria", "lembut", "efek"] },
         goldenhour: { nama: "Golden Hour", pack: "single", premium: true, tone: "light", gaya: true, fase5: true, genre: ["waktu", "gradasi", "bergerak"] },
         gameboy: { nama: "Gameboy", pack: "retro", premium: true, tone: "light", gaya: true, genre: ["retro", "interaktif", "tata"] },
         terminal: { nama: "Terminal", pack: "retro", premium: true, tone: "dark", gaya: true, efek: "kilat", genre: ["retro", "gelap", "tata", "efek"] },
@@ -112,7 +112,7 @@
         if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
             return "dark";
         }
-        return "light";
+        return "pastelparty";
     }
 
     // Tema aktif:
@@ -287,6 +287,7 @@
         if (gh) { tone = gh.tone; phase = gh.fase; }
         if (def.gaya) muatGaya();
         if (def.baru) muatCss("tema-baru");
+        if (def.css) muatCss(def.css); // gaya khusus satu tema (assets/css/tema/<nama>.css)
         if (def.premium) muatCss("tema-grup"); // gaya yang sama untuk ruang grup/server
 
         el.setAttribute("data-theme", id);

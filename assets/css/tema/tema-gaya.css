@@ -452,50 +452,6 @@ html[data-theme="goldenhour"]:not([data-hiasan="polos"])[data-benda="bulan"] .ac
 }
 html[data-theme="goldenhour"]:not([data-hiasan="polos"]) .chat-bubble { box-shadow: 0 2px 10px rgba(0,0,0,.18); }
 
-/* ---------- Pastel Party: pop, stiker, tepi tebal ungu tua ---------- */
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) { --tinta: #4a3a63; }
-html[data-theme="pastelparty"] { font-family: ui-rounded, "Nunito", "Varela Round", "Segoe UI", system-ui, sans-serif; }
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .active-chat-room::after {
-    content: ""; inset: 0; z-index: -1;
-    background:
-        radial-gradient(circle 5px at 8% 14%, #ffc4da 98%, transparent), radial-gradient(circle 4px at 22% 86%, #bfe1ff 98%, transparent),
-        radial-gradient(circle 6px at 92% 22%, #dccbff 98%, transparent), radial-gradient(circle 4px at 80% 90%, #c2efdc 98%, transparent),
-        radial-gradient(circle 3px at 50% 6%, #ffe48a 98%, transparent), radial-gradient(circle 5px at 4% 56%, #ffe48a 98%, transparent);
-    opacity: .9;
-}
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .chat-bubble {
-    border: 2.5px solid var(--tinta) !important; border-radius: 20px; padding: 9px 14px 6px;
-    box-shadow: 3px 3px 0 var(--tinta) !important;
-}
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .chat-bubble.kirim { border-bottom-right-radius: 4px; }
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .chat-bubble.terima { border-bottom-left-radius: 4px; background: #fff; }
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .chat-bubble.kirim[data-tingkat="1"] { background: #ffc4da; }
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .chat-bubble.kirim[data-tingkat="2"] { background: #bfe1ff; }
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .chat-bubble.kirim[data-tingkat="3"] { background: #dccbff; }
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .chat-bubble.kirim[data-tingkat="4"] { background: #c2efdc; }
-html[data-theme="pastelparty"][data-hiasan="penuh"] .message-row.pesan-baru .chat-bubble { animation: pop-masuk .42s cubic-bezier(.3, 1.7, .5, 1); }
-@keyframes pop-masuk { from { transform: scale(.5) rotate(-4deg); opacity: 0; } }
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .chat-card {
-    --pp: #ffc4da; width: calc(100% - 20px); margin: 10px 10px 4px; padding: 10px 14px;
-    border: 2.5px solid var(--tinta); border-radius: 18px; background: var(--pp) !important;
-    box-shadow: 3px 3px 0 var(--tinta); transition: transform .18s cubic-bezier(.3, 1.6, .5, 1), box-shadow .18s;
-}
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .chat-card:nth-child(4n+2) { --pp: #bfe1ff; }
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .chat-card:nth-child(4n+3) { --pp: #dccbff; }
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .chat-card:nth-child(4n+4) { --pp: #c2efdc; }
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .chat-card:hover { transform: translate(-1px, -2px) rotate(-.5deg); box-shadow: 5px 5px 0 var(--tinta); }
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .chat-card.aktif { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--tinta); }
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .chat-card .card-title, html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .chat-card .card-preview, html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .chat-card small { color: var(--tinta) !important; }
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .circle-avatar { border: 2.5px solid var(--tinta); }
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .header-kiri, html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .active-chat-header {
-    background: #ffe3ef; border-bottom: 3px solid var(--tinta);
-}
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .active-chat-footer { background: #e6f2ff; border-top: 3px solid var(--tinta); }
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .tab.aktif { border-image: none; border-color: var(--tinta); }
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .chat-input-field, html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .search-bar-input {
-    border: 2.5px solid var(--tinta); border-radius: 999px; background: #fff; box-shadow: 2px 2px 0 var(--tinta);
-}
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .send-action-btn, html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .btn-mic { border: 2.5px solid var(--tinta); border-radius: 999px; box-shadow: 2px 2px 0 var(--tinta); color: var(--tinta); }
 
 /* ---------- Efek kirim pesan (dipicu tema-efek.js) ---------- */
 .efek-kirim { position: absolute; inset: 65px 0 65px 0; z-index: 3; overflow: hidden; pointer-events: none; }

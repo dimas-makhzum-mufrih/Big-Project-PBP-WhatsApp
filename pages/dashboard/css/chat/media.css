@@ -658,7 +658,7 @@
     height: 32px;
     border-radius: 50%;
     background: var(--warna-tipis);
-    color: var(--warna-utama);
+    color: var(--aksen-teks);
 }
 
 .pinned-message-icon .ikon {
@@ -676,7 +676,7 @@
     font-size: .72rem;
     font-weight: 700;
     letter-spacing: .02em;
-    color: var(--warna-utama);
+    color: var(--aksen-teks);
 }
 
 .pinned-message-info p {
@@ -753,7 +753,7 @@
 }
 
 .btn-pin-message:hover {
-    color: var(--warna-utama);
+    color: var(--aksen-teks);
     border-color: var(--warna-utama);
 }
 

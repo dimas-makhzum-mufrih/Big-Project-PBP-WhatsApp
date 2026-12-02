@@ -1,0 +1,127 @@
+/* =====================================================================
+   PASTEL PARTY (zona: tema)
+   Tema bawaan. Lembut: tepi tipis, bayangan halus, sudut bulat, warna pastel.
+   Palet warna ada di themes.css (html[data-theme="pastelparty"]).
+   Dimuat otomatis oleh theme.js lewat def.css.
+   Hiasan "Polos" mematikan titik-titik pesta dan gerak (atribut data-hiasan).
+   ===================================================================== */
+html[data-theme="pastelparty"] {
+    --pp-pink: #ffd9e8;
+    --pp-biru: #d6ebff;
+    --pp-ungu: #e4d9ff;
+    --pp-mint: #d3f3e6;
+    --pp-kuning: #fff1c7;
+    --pp-tinta: #3d3350;
+    --pp-bayangan: 0 1px 2px rgba(120, 90, 170, .10), 0 4px 14px rgba(120, 90, 170, .08);
+    --radius-kartu: 18px;
+    font-family: ui-rounded, "Nunito", "Varela Round", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+html[data-theme="pastelparty"] body { font-family: inherit; }
+
+/* ---------- rel samping ---------- */
+html[data-theme="pastelparty"] .rail-nav { background: var(--rail-bg); border-right-color: #f1e4f7; }
+html[data-theme="pastelparty"] .rail-logo { background: linear-gradient(135deg, #ffc6de, #cdb8ff); color: #3d2a66; box-shadow: 0 3px 10px rgba(180, 140, 230, .35); }
+html[data-theme="pastelparty"] .rail-nav .tab:hover, html[data-theme="pastelparty"] .rail-btn:hover { background: rgba(184, 161, 238, .16); }
+html[data-theme="pastelparty"] .rail-nav .tab.aktif, html[data-theme="pastelparty"] .rail-setelan[aria-pressed="true"] {
+    background: #fff; color: var(--aksen-teks); box-shadow: 0 2px 10px rgba(150, 110, 210, .18);
+}
+
+/* ---------- daftar ---------- */
+html[data-theme="pastelparty"] .header-kiri,
+html[data-theme="pastelparty"] .active-chat-header,
+html[data-theme="pastelparty"] .ruang-header {
+    background: var(--grad-header); color: var(--pp-tinta); border-bottom: 0;
+    box-shadow: 0 2px 12px rgba(150, 110, 210, .10);
+}
+html[data-theme="pastelparty"] .header-kiri h2 { font-weight: 800; letter-spacing: -.01em; }
+html[data-theme="pastelparty"] .header-kiri .btn-menu-titik3,
+html[data-theme="pastelparty"] .active-chat-header :is(button, .grup-icon-button) { color: var(--pp-tinta); }
+html[data-theme="pastelparty"] .sisi-kiri { background: #fffdff; border-right-color: #f1e4f7; }
+html[data-theme="pastelparty"] .search-bar-input {
+    background: #f7f0fb; border: 1px solid transparent; border-radius: 999px;
+}
+html[data-theme="pastelparty"] .search-bar-input:focus-within, html[data-theme="pastelparty"] input.search-bar-input:focus {
+    background: #fff; border-color: #cdbcf3; box-shadow: 0 0 0 3px rgba(184, 161, 238, .22);
+}
+
+html[data-theme="pastelparty"] .chat-card {
+    --pp: var(--pp-pink);
+    width: calc(100% - 16px); margin: 4px 8px; padding: 10px 12px;
+    border: 0; border-radius: var(--radius-kartu); background: transparent;
+    transition: background-color .16s ease, transform .16s ease, box-shadow .16s ease;
+}
+html[data-theme="pastelparty"] .chat-card:nth-child(4n+2) { --pp: var(--pp-biru); }
+html[data-theme="pastelparty"] .chat-card:nth-child(4n+3) { --pp: var(--pp-ungu); }
+html[data-theme="pastelparty"] .chat-card:nth-child(4n+4) { --pp: var(--pp-mint); }
+html[data-theme="pastelparty"] .chat-card:hover { background: #faf4ff; transform: translateY(-1px); }
+html[data-theme="pastelparty"] .chat-card.aktif {
+    background: color-mix(in srgb, var(--pp) 55%, #fff); box-shadow: var(--pp-bayangan); transform: none;
+}
+html[data-theme="pastelparty"] .circle-avatar { border: 2px solid #fff; box-shadow: 0 0 0 2px var(--pp, var(--pp-ungu)); }
+html[data-theme="pastelparty"] .card-title { font-weight: 700; }
+html[data-theme="pastelparty"] :is(.circle-avatar, .active-header-avatar) { color: #fff; text-shadow: 0 1px 2px rgba(60, 40, 100, .35); }
+
+/* ---------- ruang chat ---------- */
+html[data-theme="pastelparty"] .active-chat-room, html[data-theme="pastelparty"] .welcome-screen {
+    background-color: var(--bg-chat); background-image: var(--bg-chat-gambar);
+}
+html[data-theme="pastelparty"] .welcome-screen h2 { color: var(--aksen-teks); }
+html[data-theme="pastelparty"] .chat-bubble {
+    border: 0; border-radius: 18px; padding: 9px 14px 6px;
+    background: #fff; color: var(--teks-bubble);
+    box-shadow: 0 1px 2px rgba(120, 90, 170, .12), 0 3px 10px rgba(120, 90, 170, .06);
+}
+html[data-theme="pastelparty"] .chat-bubble.kirim { border-bottom-right-radius: 6px; background: var(--bub-kirim); }
+html[data-theme="pastelparty"] .chat-bubble.terima { border-bottom-left-radius: 6px; background: #fff; }
+html[data-theme="pastelparty"] .chat-bubble.kirim[data-tingkat="1"] { background: var(--pp-pink); }
+html[data-theme="pastelparty"] .chat-bubble.kirim[data-tingkat="2"] { background: var(--pp-biru); }
+html[data-theme="pastelparty"] .chat-bubble.kirim[data-tingkat="3"] { background: var(--pp-ungu); }
+html[data-theme="pastelparty"] .chat-bubble.kirim[data-tingkat="4"] { background: var(--pp-mint); }
+html[data-theme="pastelparty"] .active-chat-footer { background: #fdf6ff; border-top: 1px solid #f1e4f7; }
+html[data-theme="pastelparty"] .chat-input-field {
+    background: #fff; border: 1px solid #eadff5; border-radius: 999px; padding-inline: 18px;
+}
+html[data-theme="pastelparty"] .chat-input-field:focus { border-color: #cdbcf3; box-shadow: 0 0 0 3px rgba(184, 161, 238, .22); outline: 0; }
+html[data-theme="pastelparty"] .send-action-btn, html[data-theme="pastelparty"] .btn-mic {
+    border: 0; border-radius: 999px; color: #3d2a66;
+    background: linear-gradient(135deg, #ffc6de, #cdb8ff); box-shadow: 0 3px 10px rgba(180, 140, 230, .35);
+    transition: transform .16s ease, box-shadow .16s ease;
+}
+html[data-theme="pastelparty"] .send-action-btn:hover, html[data-theme="pastelparty"] .btn-mic:hover { transform: translateY(-1px) scale(1.04); }
+
+/* ---------- titik-titik pesta (hanya hiasan Penuh dan Ringan) ---------- */
+html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .active-chat-room::after {
+    content: ""; inset: 0; z-index: -1;
+    background:
+        radial-gradient(circle 4px at 8% 14%, #ffc4da 98%, transparent), radial-gradient(circle 3px at 22% 86%, #bfe1ff 98%, transparent),
+        radial-gradient(circle 5px at 92% 22%, #dccbff 98%, transparent), radial-gradient(circle 3px at 80% 90%, #c2efdc 98%, transparent),
+        radial-gradient(circle 3px at 50% 6%, #ffe48a 98%, transparent), radial-gradient(circle 4px at 4% 56%, #ffe48a 98%, transparent);
+    opacity: .65;
+}
+html[data-theme="pastelparty"][data-hiasan="penuh"] .message-row.pesan-baru .chat-bubble { animation: pp-muncul .34s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes pp-muncul { from { transform: scale(.88) translateY(6px); opacity: 0; } }
+
+/* ---------- pengaturan, menu, dialog ---------- */
+html[data-theme="pastelparty"] .settings-panel-header { background: var(--grad-header); color: var(--pp-tinta); }
+html[data-theme="pastelparty"] .settings-back-btn { color: var(--pp-tinta); }
+html[data-theme="pastelparty"] .settings-card, html[data-theme="pastelparty"] .subhalaman-form {
+    border-color: #f1e4f7; border-radius: 20px; box-shadow: var(--pp-bayangan);
+}
+html[data-theme="pastelparty"] .settings-row-item { border-radius: 14px; }
+html[data-theme="pastelparty"] .settings-row-item:hover { background: #faf4ff; }
+html[data-theme="pastelparty"] .dropdown-box { border-color: #f1e4f7; border-radius: 18px; }
+html[data-theme="pastelparty"] .dropdown-option { border-radius: 12px; }
+html[data-theme="pastelparty"] .dropdown-option:hover { background: #f7f0fb; }
+html[data-theme="pastelparty"] .dm-dialog { border: 0; border-radius: 22px; box-shadow: 0 20px 60px rgba(90, 60, 140, .28); }
+html[data-theme="pastelparty"] .dm-dialog::backdrop { background: rgba(61, 51, 80, .45); }
+html[data-theme="pastelparty"] .dm-button { border-radius: 999px; }
+html[data-theme="pastelparty"] .dm-button.dm-primary {
+    background: linear-gradient(135deg, #ffc6de, #cdb8ff); color: #3d2a66; border-color: transparent; font-weight: 700;
+}
+html[data-theme="pastelparty"] .theme-option { border-radius: 16px; }
+html[data-theme="pastelparty"] .pgm-chip.pgm-utama { color: #3d2a66; font-weight: 700; }
+
+@media (prefers-reduced-motion: reduce) {
+    html[data-theme="pastelparty"] .chat-card, html[data-theme="pastelparty"] .send-action-btn, html[data-theme="pastelparty"] .btn-mic { transition: none; }
+    html[data-theme="pastelparty"][data-hiasan="penuh"] .message-row.pesan-baru .chat-bubble { animation: none; }
+}

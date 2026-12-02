@@ -19,6 +19,8 @@
     <link rel="stylesheet" href="../../assets/css/tema/themes.css">
     <link rel="stylesheet" href="../../assets/css/tema/tema-premium.css">
     <link rel="stylesheet" href="../../assets/css/inti/auth.css">
+    <link rel="stylesheet" href="css/navigasi/navigasi.css">
+    <link rel="stylesheet" id="papan-gambar-css" href="../../assets/css/pesan/papan-gambar.css">
     <script src="../../assets/js/tema/theme.js"></script>
 </head>
 
@@ -164,6 +166,7 @@
         <symbol id="i-sematkan" viewBox="0 0 24 24">
             <path d="M12 17v5M9 3h6l-1 7 3 3v2H7v-2l3-3z" />
         </symbol>
+        <symbol id="i-sidebar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M9 4v16" /></symbol>
         <symbol id="i-close" viewBox="0 0 24 24">
             <path d="M18 6L6 18M6 6l12 12" />
         </symbol>
@@ -183,6 +186,19 @@
         </symbol>
     </svg>
     <div class="dashboard-container">
+        <nav class="tab-nav rail-nav" id="rail-nav" aria-label="Menu utama">
+            <div class="rail-logo" aria-hidden="true">N</div>
+            <div class="rail-tab-grup">
+                <button class="tab aktif" id="tab-chat" type="button" data-fitur="tab-chat" aria-pressed="true" aria-controls="panel-tab-chat"><svg class="ikon" aria-hidden="true"><use href="#i-chat" /></svg><span>Chat</span></button>
+                <button class="tab" id="tab-grup" type="button" data-fitur="tab-grup" aria-pressed="false" aria-controls="panel-tab-grup"><svg class="ikon" aria-hidden="true"><use href="#i-grup" /></svg><span>Grup</span></button>
+                <button class="tab" id="tab-telepon" type="button" aria-pressed="false" aria-controls="panel-tab-telepon"><svg class="ikon" aria-hidden="true"><use href="#i-phone" /></svg><span>Telepon</span></button>
+                <button class="tab" id="tab-teman" type="button" data-fitur="tab-teman" aria-pressed="false" aria-controls="panel-tab-teman"><svg class="ikon" aria-hidden="true"><use href="#i-kontak" /></svg><span>Teman</span></button>
+            </div>
+            <div class="rail-bawah">
+                <button class="rail-btn" id="rail-lipat" type="button" aria-pressed="false" aria-label="Sembunyikan daftar" title="Sembunyikan daftar (Ctrl+B)"><svg class="ikon" aria-hidden="true"><use href="#i-sidebar" /></svg></button>
+                <button class="rail-btn rail-setelan" id="rail-setelan" type="button" aria-label="Pengaturan" title="Pengaturan"><svg class="ikon" aria-hidden="true"><use href="#i-gear" /></svg><span>Pengaturan</span></button>
+            </div>
+        </nav>
         <aside class="sisi-kiri" id="panel-sisi-kiri">
             <div class="header-kiri">
                 <h2>Obrolan</h2>
@@ -200,29 +216,14 @@
                         <button class="dropdown-option grup-menu-baru" id="menu-grup-baru" type="button"
                             data-fitur="grup-baru">Grup baru</button>
                         <button class="dropdown-option grup-menu-baru" id="menu-grup-gabung" type="button">Gabung grup</button>
-                        <button type="button" class="dropdown-option" data-fitur="berbintang">Filter chat favorit</button>
+                        <button type="button" class="dropdown-option" data-fitur="berbintang">Chat favorit saja</button>
                         <button type="button" class="dropdown-option" data-fitur="tandai-baca">Tandai semua dibaca</button>
                         <button type="button" class="dropdown-option" data-fitur="arsip">Buka arsip chat</button>
+                        <button type="button" class="dropdown-option" data-fitur="cari-semua">Cari semua pesan</button>
+                        <button type="button" class="dropdown-option" data-fitur="daftar-blokir">Daftar blokir</button>
                     </div>
                 </div>
             </div>
-            <nav class="tab-nav" aria-label="Menu utama">
-                <button class="tab aktif" id="tab-chat" type="button" data-fitur="tab-chat" aria-pressed="true"
-                    aria-controls="panel-tab-chat"><svg class="ikon" aria-hidden="true">
-                        <use href="#i-chat" />
-                    </svg>Chat</button>
-                <button class="tab" id="tab-grup" type="button" data-fitur="tab-grup"
-                    aria-pressed="false" aria-controls="panel-tab-grup"><svg class="ikon" aria-hidden="true">
-                        <use href="#i-grup" />
-                    </svg>Grup</button>
-                <button class="tab" id="tab-telepon" type="button" aria-pressed="false" aria-controls="panel-tab-telepon"><svg class="ikon" aria-hidden="true">
-                        <use href="#i-phone" />
-                    </svg>Telepon</button>
-                <button class="tab" id="tab-teman" type="button" data-fitur="tab-teman" aria-pressed="false"
-                    aria-controls="panel-tab-teman"><svg class="ikon" aria-hidden="true">
-                        <use href="#i-kontak" />
-                    </svg>Teman</button>
-            </nav>
             <div class="dashboard-tab-panel" id="panel-tab-chat" aria-label="Chat">
                 <div class="search-box-wrapper">
                     <svg class="search-field-icon" aria-hidden="true">
@@ -231,7 +232,8 @@
                     <input class="search-bar-input" id="input-cari-chat" type="search"
                         placeholder="Cari atau mulai chat baru" aria-label="Cari atau mulai chat baru">
                 </div>
-                <div class="dm-inbox-actions">
+                <!-- Arsip, Cari semua pesan, dan Daftar blokir dibuka dari menu titik tiga. Tombol ini disembunyikan karena JS (dm-ui.js) mengikatnya. -->
+                <div class="dm-inbox-actions" hidden>
                     <button type="button" class="dm-button" id="btn-arsip-dm" aria-pressed="false">Arsip</button>
                     <button type="button" class="dm-button" id="btn-cari-semua-dm">Cari semua pesan</button>
                     <button type="button" class="dm-button" id="btn-daftar-blokir">Daftar blokir</button>
@@ -286,11 +288,11 @@
                             </div>
                         </form>
                         <div id="hasil-cari-teman" aria-live="polite"></div>
+                        <div class="contact-qr-baris">
+                            <button type="button" class="contact-link-btn" id="btn-qr-saya">Bagikan QR teman</button>
+                            <button type="button" class="contact-link-btn" id="btn-qr-teman">Buka kode teman</button>
+                        </div>
                     </section>
-                    <div class="dm-inbox-actions">
-                        <button type="button" class="dm-button" id="btn-qr-saya">Bagikan QR teman</button>
-                        <button type="button" class="dm-button" id="btn-qr-teman">Buka kode teman</button>
-                    </div>
                     <p class="contact-status" id="status-teman" role="status"></p>
                     <div class="friend-load">
                         <p class="contact-status" id="status-muat-teman" role="status"></p>
@@ -379,6 +381,7 @@
             </section>
 
         </aside>
+        <div class="pemisah-panel" id="pemisah-panel" role="separator" aria-orientation="vertical" aria-label="Ubah lebar daftar" tabindex="0"></div>
         <main class="sisi-kanan" id="panel-sisi-kanan">
             <section class="grup-ruang-chat" id="panel-chat-grup" aria-labelledby="nama-chat-grup" hidden>
                 <header class="grup-chat-header">
@@ -406,9 +409,8 @@
                 </form>
             </section>
             <div class="welcome-screen" id="panel-chat-kosong">
-                <h2>Selamat Datang di Ngumpul</h2>
-                <p>Pilih salah satu teman di sebelah kiri untuk mulai melakukan obrolan.<br>Menu setelan dan keluar
-                    dapat diakses melalui tombol titik tiga.</p>
+                <h2>Pilih obrolan</h2>
+                <p>Pilih teman atau channel grup untuk mulai ngobrol.</p>
             </div>
             <section class="active-chat-room" id="panel-chat-aktif">
                 <header class="active-chat-header">
@@ -909,6 +911,14 @@
                                     </span>
                                     <span class="theme-check">✓</span>
                                 </button>
+                                <button type="button" class="theme-option kompak" data-set-theme="pastelparty" aria-pressed="false">
+                                    <span class="theme-preview pv pv-pastelparty"><span></span><span></span><span></span></span>
+                                    <span class="theme-option-info">
+                                        <b>Pastel Party</b>
+                                        <small>Lembut, ceria, tema bawaan</small>
+                                    </span>
+                                    <span class="theme-check">✓</span>
+                                </button>
                             </div>
                         </section>
                         <details class="tema-pack" data-pack="celeste">
@@ -1272,7 +1282,7 @@
                             <summary class="tema-pack-kepala">
                                 <span class="tema-pack-judul">
                                     <b>Single</b>
-                                    <small>Tema mandiri &middot; 5 tema</small>
+                                    <small>Tema mandiri &middot; 4 tema</small>
                                 </span>
                                 <span class="badge-plus">Plus</span>
                                 <span class="tema-pack-chevron" aria-hidden="true"><svg class="ikon"><use href="#i-chevron-down" /></svg></span>
@@ -1311,15 +1321,6 @@
                                     <span class="theme-option-info">
                                         <b>Maple Amber</b>
                                         <small>Kayu maple dan sirup orange; bubble berubah sesuai panjang pesan</small>
-                                    </span>
-                                    <span class="theme-lock" aria-hidden="true"><svg class="ikon"><use href="#i-lock" /></svg></span>
-                                    <span class="theme-check">✓</span>
-                                </button>
-                                <button type="button" class="theme-option premium" data-set-theme="pastelparty" aria-pressed="false">
-                                    <span class="theme-preview pv pv-pastelparty"><span></span><span></span><span></span></span>
-                                    <span class="theme-option-info">
-                                        <b>Pastel Party</b>
-                                        <small>Grid pastel; bubble berganti pink, biru, lavender, mint</small>
                                     </span>
                                     <span class="theme-lock" aria-hidden="true"><svg class="ikon"><use href="#i-lock" /></svg></span>
                                     <span class="theme-check">✓</span>
@@ -1673,6 +1674,7 @@
     <script type="text/plain" data-setelah-login="js/chat/chat-edit.js"></script>
     <script type="text/plain" data-setelah-login="js/chat/chat-aksi.js?v=3"></script>
     <script type="text/plain" data-setelah-login="js/chat/chat-teruskan.js"></script>
+    <script type="text/plain" data-setelah-login="js/navigasi/setelan-nav.js"></script>
     <script type="text/plain" data-setelah-login="js/setelan/setelan.js"></script>
     <script type="text/plain" data-setelah-login="js/teman/teman.js?v=3"></script>
     <script type="text/plain" data-setelah-login="js/teman/info-kontak.js?v=3"></script>
@@ -1691,7 +1693,9 @@
     <script type="text/plain" data-setelah-login="../../assets/js/pesan/aksi-pesan.js"></script>
     <script type="text/plain" data-setelah-login="../../assets/js/pesan/emoji-ui.js"></script>
     <script type="text/plain" data-setelah-login="../../assets/js/pesan/balas-pesan.js"></script>
+    <script type="text/plain" data-setelah-login="../../assets/js/pesan/papan-gambar.js"></script>
     <script type="text/plain" data-setelah-login="js/panggilan/dm-call.js?v=2"></script>
+    <script type="text/plain" data-setelah-login="js/navigasi/navigasi.js"></script>
     <div id="status-sesi">
         <p role="status">Memeriksa sesi…</p>
         <button type="button" hidden>Coba lagi</button>

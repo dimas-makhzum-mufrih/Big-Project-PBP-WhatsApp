@@ -96,7 +96,7 @@
 
 .grup-status {
     margin: 10px 0;
-    color: var(--warna-utama);
+    color: var(--aksen-teks);
     font-size: .85rem;
     overflow-wrap: anywhere
 }
@@ -364,7 +364,7 @@
     gap: 8px;
 }
 .detail-media-tabs [aria-pressed="true"] {
-    color: var(--warna-utama);
+    color: var(--aksen-teks);
     border-color: var(--warna-utama);
 }
 .grup-member {
@@ -411,7 +411,7 @@
     padding: 2px 6px;
     border-radius: 4px;
     background: var(--warna-tipis);
-    color: var(--warna-utama);
+    color: var(--aksen-teks);
     font-size: 0.7rem;
 }
 .grup-member-actions {
@@ -475,7 +475,7 @@
     gap: 8px;
     align-items: center;
     padding: 10px 0;
-    color: var(--warna-utama);
+    color: var(--aksen-teks);
     overflow-wrap: anywhere;
 }
 .grup-berkas img {
@@ -604,7 +604,7 @@
     display: none;
 }
 .grup-photo-trigger:hover:not(:disabled) .grup-photo-camera {
-    color: var(--warna-utama);
+    color: var(--aksen-teks);
 }
 .grup-info-name-row {
     display: flex;
@@ -650,7 +650,7 @@
     padding: 0;
     border: 0;
     background: transparent;
-    color: var(--warna-utama);
+    color: var(--aksen-teks);
     font: inherit;
     cursor: pointer;
 }
@@ -686,7 +686,7 @@
     background: var(--bg-abu-input);
 }
 .grup-quick-action:hover > span {
-    color: var(--warna-utama);
+    color: var(--aksen-teks);
 }
 .grup-info-section {
     padding: 22px 0;
@@ -918,7 +918,7 @@
 }
 
 .grup-pesan-pengirim {
-    color: var(--warna-utama);
+    color: var(--aksen-teks);
     font-size: .78rem
 }
 
@@ -1239,7 +1239,7 @@
     height: 46px;
     margin: 0;
     background: var(--warna-tipis);
-    color: var(--warna-utama);
+    color: var(--aksen-teks);
 }
 .grup-picker-label {
     flex: 1;
@@ -1316,7 +1316,7 @@
     margin: 0;
     font-size: 0.8rem;
     background: var(--warna-tipis);
-    color: var(--warna-utama);
+    color: var(--aksen-teks);
 }
 .grup-selected-chip button {
     display: grid;
@@ -1610,14 +1610,14 @@
   pointer-events: none;
 }
 .ruang-actions .ruang-icon {
-  color: var(--warna-utama);
+  color: var(--aksen-teks);
   background: var(--warna-tipis);
 }
 .ruang-icon:hover,
 .detail-close:hover,
 .grup-row-menu:hover,
 .grup-member-actions > summary:hover {
-  color: var(--warna-utama);
+  color: var(--aksen-teks);
   background: var(--bg-abu-input);
 }
 .ruang-icon:active {
@@ -1672,7 +1672,7 @@
 .ruang-dialog form[aria-busy="true"] { cursor: progress; }
 .ruang-dialog button:disabled { opacity: 0.6; cursor: wait; }
 .ruang-invite-card { display: grid; justify-items: center; gap: 12px; margin: 20px 0 24px; text-align: center; }
-.ruang-invite-avatar { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 24px; background: var(--warna-tipis); color: var(--warna-utama); font-size: 2rem; font-weight: 600; overflow: hidden; }
+.ruang-invite-avatar { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 24px; background: var(--warna-tipis); color: var(--aksen-teks); font-size: 2rem; font-weight: 600; overflow: hidden; }
 .ruang-invite-avatar img { width: 100%; height: 100%; object-fit: cover; }
 .ruang-invite-card h3 { margin: 0; font-size: 1.2rem; overflow-wrap: anywhere; }
 .ruang-invite-count { margin: 0; color: var(--teks-redup); font-size: 0.85rem; }
@@ -1680,7 +1680,7 @@
 .ruang-view-options { display: flex; flex: none; align-items: center; justify-content: center; gap: 4px; padding: 4px; border: 1px solid var(--border-warna); border-radius: 12px; background: var(--bg-putih); }
 .ruang-view-options .ruang-icon { width: 32px; height: 32px; border-radius: 8px; }
 .ruang-view-options .ikon { width: 17px; height: 17px; }
-.ruang-view-options [aria-pressed="true"] { background: var(--warna-tipis); color: var(--warna-utama); }
+.ruang-view-options [aria-pressed="true"] { background: var(--warna-tipis); color: var(--aksen-teks); }
 .ruang-tile-focus { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; border-radius: inherit; background: transparent; color: #fff; cursor: pointer; }
 .ruang-tile-focus .ikon { position: absolute; width: 17px; height: 17px; right: 12px; bottom: 12px; opacity: 0; transition: opacity 140ms ease; }
 .ruang-tile-focus:hover { background: #ffffff05; }
@@ -1691,7 +1691,7 @@
 .ruang-call-grid[data-view="focus"] > .ruang-focused video { object-fit: contain; background: #0b1013; }
 .ruang-call-grid[data-view="focus"] > :not(.ruang-focused) .ruang-call-avatar { font-size: 2rem; }
 .ruang-call-grid[data-view="focus"][data-count="1"] { max-width: 600px; }
-.ruang-preview-mic[aria-pressed="true"] { background: var(--warna-tipis); color: var(--warna-utama); outline: 2px solid var(--warna-utama); }
+.ruang-preview-mic[aria-pressed="true"] { background: var(--warna-tipis); color: var(--aksen-teks); outline: 2px solid var(--warna-utama); }
 @media (max-width: 700px) {
   .ruang-call-controls { flex-wrap: wrap; justify-content: center; }
   .ruang-call .ruang-call-controls .ruang-icon { width: 44px; height: 44px; }
@@ -1727,7 +1727,7 @@
 }
 .ruang-channel-row.aktif {
   background: var(--warna-tipis);
-  color: var(--warna-utama);
+  color: var(--aksen-teks);
   font-weight: 600;
 }
 .ruang-channel-name {
@@ -1740,7 +1740,7 @@
 .ruang-hash {
   display: inline-grid;
   place-items: center;
-  color: var(--warna-utama);
+  color: var(--aksen-teks);
   font-size: 1.2rem;
   width: 22px;
   flex: none;
@@ -1816,7 +1816,7 @@
   height: 15px;
 }
 .ruang-channel-row.ruang-voice-connected > .ikon {
-  color: var(--warna-utama);
+  color: var(--aksen-teks);
 }
 .ruang-channel-row.ruang-voice-connected::after {
   content: "";
@@ -1908,7 +1908,7 @@ html[data-theme="dark"] .ruang-pesan .grup-pesan-pengirim {
 }
 .ruang-pesan.sendiri .grup-pesan-pengirim,
 html[data-theme='dark'] .ruang-pesan.sendiri .grup-pesan-pengirim {
-  color: var(--warna-utama);
+  color: var(--aksen-teks);
 }
 .ruang-pesan .grup-pesan-isi {
   display: block;
@@ -1961,7 +1961,7 @@ html[data-theme='dark'] .ruang-pesan.sendiri .grup-pesan-pengirim {
   border-radius: 50%;
   font-size: 1.8rem;
   background: var(--warna-tipis);
-  color: var(--warna-utama);
+  color: var(--aksen-teks);
   overflow: hidden;
 }
 .grup-intro-avatar img {
@@ -1996,7 +1996,7 @@ html[data-theme='dark'] .ruang-pesan.sendiri .grup-pesan-pengirim {
   border-radius: 24px;
   font: inherit;
   font-size: 0.78rem;
-  color: var(--warna-utama);
+  color: var(--aksen-teks);
   background: transparent;
   cursor: pointer;
 }
@@ -2217,7 +2217,7 @@ html[data-theme='dark'] .ruang-pesan.sendiri .grup-pesan-pengirim {
   padding: 9px 12px;
   border: 0;
   border-radius: 20px;
-  color: var(--warna-utama);
+  color: var(--aksen-teks);
   background: var(--warna-tipis);
   font: inherit;
   font-size: 0.72rem;
@@ -2349,7 +2349,7 @@ html[data-theme='dark'] .ruang-pesan.sendiri .grup-pesan-pengirim {
   display: block;
   min-width: 0;
   max-width: 100%;
-  color: var(--warna-utama);
+  color: var(--aksen-teks);
   padding: 6px 0;
   overflow-wrap: anywhere;
   font-size: 0.85rem;
@@ -2435,7 +2435,7 @@ html[data-theme='dark'] .ruang-pesan.sendiri .grup-pesan-pengirim {
   border: 0;
   padding: 8px;
   background: transparent;
-  color: var(--warna-utama);
+  color: var(--aksen-teks);
   cursor: pointer;
   font: inherit;
 }
@@ -2527,7 +2527,7 @@ html[data-theme="dark"] .grup-admin-badge {
   height: 64px;
   padding: 17px;
   border-radius: 22px;
-  color: var(--warna-utama);
+  color: var(--aksen-teks);
   background: var(--warna-tipis);
 }
 .ruang-voice-intro small {
@@ -2603,7 +2603,7 @@ html[data-theme="dark"] .grup-admin-badge {
   border: 0;
   border-radius: 8px;
   background: transparent;
-  color: var(--warna-utama);
+  color: var(--aksen-teks);
   font: inherit;
   text-align: left;
   cursor: pointer;
@@ -2657,7 +2657,7 @@ html[data-theme="dark"] .grup-admin-badge {
   padding: 6px;
   border-radius: 6px;
   background: var(--warna-tipis);
-  color: var(--warna-utama);
+  color: var(--aksen-teks);
   font: inherit;
   font-size: 0.8rem;
   cursor: pointer;

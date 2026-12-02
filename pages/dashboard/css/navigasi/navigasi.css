@@ -1,0 +1,164 @@
+/* =====================================================================
+   NAVIGASI DASHBOARD (zona: navigasi)
+   Rel samping (desktop) / bilah bawah (HP), daftar yang bisa disembunyikan
+   dan diubah lebarnya, halaman di dalam Pengaturan.
+   JS: js/navigasi/navigasi.js dan js/navigasi/setelan-nav.js
+   ===================================================================== */
+
+/* ---------- kerangka ---------- */
+.dashboard-container { height: 100vh; height: 100dvh; }
+
+.rail-nav {
+    flex: none;
+    width: 72px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 8px;
+    border: 0;
+    border-right: 1px solid var(--border-warna);
+    background: var(--rail-bg, var(--bg-putih));
+    z-index: 5;
+}
+.rail-logo {
+    width: 40px; height: 40px; margin-bottom: 10px;
+    display: grid; place-items: center;
+    border-radius: 14px;
+    background: var(--warna-utama); color: var(--teks-di-utama, #fff);
+    font-weight: 800; font-size: 1.15rem; letter-spacing: -.02em;
+    user-select: none;
+}
+.rail-tab-grup, .rail-bawah { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.rail-bawah { margin-top: auto; }
+
+.rail-nav .tab,
+.rail-btn {
+    width: 100%;
+    flex: none;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    padding: 9px 0 7px;
+    border: 0;
+    border-radius: 14px;
+    background: none;
+    color: var(--teks-redup);
+    font: inherit; font-size: .68rem; font-weight: 600; line-height: 1.1;
+    cursor: pointer;
+    transition: background-color .16s ease, color .16s ease, transform .16s ease;
+}
+.rail-nav .tab#tab-telepon { cursor: pointer; }
+.rail-nav .tab:hover, .rail-btn:hover { background: var(--bg-abu-input); color: var(--teks-gelap); }
+.rail-nav .tab:active, .rail-btn:active { transform: scale(.95); }
+.rail-nav .tab.aktif,
+.rail-setelan[aria-pressed="true"] {
+    background: var(--warna-tipis);
+    color: var(--aksen-teks, var(--warna-utama));
+    border: 0;
+}
+.rail-nav .tab:focus-visible, .rail-btn:focus-visible { outline: 2px solid var(--warna-utama); outline-offset: 2px; }
+.rail-nav .ikon { width: 23px; height: 23px; }
+.rail-btn:not(.rail-setelan) { padding: 10px 0; }
+.rail-btn:not(.rail-setelan) span { display: none; }
+
+/* saat Pengaturan terbuka, tab Chat tidak ikut menyala (hanya Pengaturan yang menyala) */
+.dashboard-container[data-lapisan="setelan"] .rail-nav .tab.aktif { background: none; box-shadow: none; color: var(--teks-redup); }
+
+/* ---------- daftar: lebar, sembunyikan, pemisah (desktop dan tablet) ---------- */
+@media (min-width: 701px) {
+    .dashboard-container { --lebar-sidebar: var(--lebar-daftar, clamp(300px, 29vw, 420px)); }
+    .dashboard-container.grup-channel-aktif { --lebar-sidebar: var(--lebar-daftar, 300px); }
+    .dashboard-container .sisi-kiri {
+        flex: 0 0 var(--lebar-sidebar);
+        width: auto; min-width: 0; max-width: none;
+        transition: flex-basis .22s cubic-bezier(.22, 1, .36, 1), opacity .18s ease;
+    }
+    .dashboard-container.sedang-ubah-lebar { cursor: col-resize; user-select: none; }
+    .dashboard-container.sedang-ubah-lebar .sisi-kiri { transition: none; }
+
+    .dashboard-container.daftar-tersembunyi:not(.grup-wizard-open) .sisi-kiri {
+        flex-basis: 0; overflow: hidden; border-right: 0; opacity: 0; pointer-events: none;
+    }
+    .dashboard-container.daftar-tersembunyi .pemisah-panel { display: none; }
+
+    .pemisah-panel {
+        position: relative; flex: none; width: 0; z-index: 6; cursor: col-resize; outline: none;
+    }
+    .pemisah-panel::before {
+        content: ""; position: absolute; top: 0; bottom: 0; left: -4px; width: 8px;
+    }
+    .pemisah-panel::after {
+        content: ""; position: absolute; top: 0; bottom: 0; left: -1px; width: 2px;
+        background: var(--warna-utama); opacity: 0; transition: opacity .16s ease;
+    }
+    .pemisah-panel:hover::after, .pemisah-panel:focus-visible::after,
+    .sedang-ubah-lebar .pemisah-panel::after { opacity: .6; }
+}
+
+/* ---------- geser antar tab (HP) ---------- */
+@keyframes geser-dari-kanan { from { opacity: .4; transform: translateX(28px); } }
+@keyframes geser-dari-kiri { from { opacity: .4; transform: translateX(-28px); } }
+.sisi-kiri.geser-dari-kanan .dashboard-tab-panel:not([hidden]) { animation: geser-dari-kanan .22s ease-out; }
+.sisi-kiri.geser-dari-kiri .dashboard-tab-panel:not([hidden]) { animation: geser-dari-kiri .22s ease-out; }
+
+/* ---------- layar sempit: rel menjadi bilah bawah ---------- */
+@media (max-width: 700px) {
+    .pemisah-panel { display: none; }
+    .dashboard-container { flex-direction: column; width: 100%; }
+    .rail-nav {
+        order: 2; width: 100%; flex-direction: row; align-items: stretch; justify-content: space-between;
+        gap: 2px; padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+        border-right: 0; border-top: 1px solid var(--border-warna);
+    }
+    .rail-logo, .rail-btn:not(.rail-setelan) { display: none; }
+    .rail-tab-grup { flex-direction: row; flex: 4; gap: 2px; }
+    .rail-bawah { flex: 1; margin: 0; flex-direction: row; }
+    .rail-nav .tab, .rail-btn.rail-setelan { flex: 1 1 0; width: auto; min-width: 0; padding: 6px 0 4px; border-radius: 12px; }
+    .dashboard-container .sisi-kiri { order: 1; flex: 1 1 auto; min-height: 0; width: 100%; }
+    .dashboard-container .sisi-kanan { order: 1; flex: 1 1 auto; min-height: 0; }
+    /* di dalam ruang chat atau Pengaturan, bilah bawah disembunyikan (seperti WhatsApp) */
+    .dashboard-container[data-lapisan="ruang"] .rail-nav,
+    .dashboard-container[data-lapisan="setelan"] .rail-nav { display: none; }
+}
+
+/* ---------- halaman di dalam Pengaturan ---------- */
+.settings-slide-panel { overflow: hidden; }
+.settings-slide-panel > .settings-list-flow,
+.settings-slide-panel > .settings-subhalaman { overflow-y: auto; }
+.settings-subhalaman {
+    flex: 1; min-height: 0; padding: 24px 20px 40px;
+    animation: setelan-masuk .2s ease-out;
+}
+.settings-subhalaman[hidden] { display: none; }
+@keyframes setelan-masuk { from { opacity: 0; transform: translateX(18px); } }
+.subhalaman-form {
+    display: grid; gap: 14px; max-width: 640px; margin: 0 auto; padding: 18px;
+    background: var(--bg-putih); border: 1px solid var(--border-warna); border-radius: 16px;
+}
+.subhalaman-isi, .subhalaman-isi > .dm-poll { display: grid; gap: 14px; }
+.subhalaman-form label:not(.dm-checkbox) { display: grid; gap: 5px; font-size: .9rem; color: var(--teks-redup); font-weight: 600; }
+.subhalaman-form :is(input:not([type="checkbox"]), textarea, select) {
+    width: 100%; min-height: 44px; margin: 0; padding: 8px 12px;
+    border: 1px solid var(--border-warna); border-radius: 12px;
+    background: var(--bg-abu-input); color: var(--teks-gelap); font: inherit; font-weight: 400;
+}
+.subhalaman-form :is(input, textarea, select):focus-visible { outline: 2px solid var(--warna-utama); outline-offset: 1px; }
+.subhalaman-form .dm-checkbox { display: flex; align-items: center; gap: 10px; color: var(--teks-gelap); }
+.subhalaman-form p[role="alert"] { margin: 0; color: color-mix(in srgb, var(--merah) 70%, var(--teks-gelap)); }
+.subhalaman-form p[role="alert"]:empty { display: none; }
+.subhalaman-aksi { display: flex; flex-wrap: wrap; gap: 8px; }
+.subhalaman-aksi:empty { display: none; }
+.subhalaman-form .dm-poll .dm-button { text-align: left; }
+
+/* ---------- tombol di dalam panel Tambah teman ---------- */
+.contact-qr-baris { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; }
+.contact-link-btn {
+    padding: 4px 0; border: 0; background: none; color: var(--aksen-teks, var(--warna-utama));
+    font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer;
+}
+.contact-link-btn:hover { text-decoration: underline; }
+.dm-inbox-actions[hidden] { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+    .settings-subhalaman, .sisi-kiri.geser-dari-kanan .dashboard-tab-panel, .sisi-kiri.geser-dari-kiri .dashboard-tab-panel { animation: none; }
+    .dashboard-container .sisi-kiri { transition: none; }
+}

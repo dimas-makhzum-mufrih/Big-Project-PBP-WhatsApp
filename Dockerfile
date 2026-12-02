@@ -14,7 +14,7 @@ RUN cd /srv/ngumpul && \
                  pages/dashboard/js/teman/info-kontak.js pages/dashboard/js/grup/grup-data.js \
                  pages/dashboard/js/grup/grup-dasar.js pages/dashboard/js/grup/grup.js \
                  pages/dashboard/js/grup/grup-panggilan.js pages/dashboard/js/setelan/setelan-api.js pages/dashboard/js/panggilan/dm-call.js \
-                 pages/dashboard/css/dashboard.css pages/dashboard/css/teman/kontak.css \
+                 pages/dashboard/css/dashboard.css pages/dashboard/css/navigasi/navigasi.css pages/dashboard/js/navigasi/navigasi.js pages/dashboard/js/navigasi/setelan-nav.js assets/js/pesan/papan-gambar.js pages/dashboard/css/teman/kontak.css \
                  pages/dashboard/css/grup/grup.css pages/dashboard/css/teman/profil-kontak.css \
                  pages/profile/edit-profile.js; do \
         checksum=$(sha256sum "$asset") && version=$(printf "%.12s" "$checksum") && \

@@ -233,19 +233,7 @@
 }
 @media (prefers-reduced-motion: reduce) { .toast-hapus-pesan, .dialog-hapus-pesan[open] { animation: none; } }
 
-/* ---- sentuhan per tema ---- */
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .dialog-hapus-pesan {
-    border: 2.5px solid var(--tinta, #4a3a63); box-shadow: 5px 5px 0 var(--tinta, #4a3a63); border-radius: 22px;
-}
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .toast-hapus-pesan {
-    border: 2.5px solid var(--tinta, #4a3a63); box-shadow: 3px 3px 0 var(--tinta, #4a3a63);
-    background: #fff; color: var(--tinta, #4a3a63);
-}
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .toast-hapus-pesan button { background: #ffc4da; color: var(--tinta, #4a3a63); }
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .dialog-hapus-pesan .grup-form-aksi button:not(.hapus-pesan-batal) { border: 2px solid var(--tinta, #4a3a63); }
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .hapus-pesan-cuplikan { border-left-color: var(--tinta, #4a3a63); background: #fff4fa; }
-
-html[data-theme="gameboy"] .dialog-hapus-pesan, html[data-theme="terminal"] .dialog-hapus-pesan,
+/html[data-theme="gameboy"] .dialog-hapus-pesan, html[data-theme="terminal"] .dialog-hapus-pesan,
 html[data-theme="gameboy"] .toast-hapus-pesan, html[data-theme="terminal"] .toast-hapus-pesan {
     border: 2px solid var(--warna-utama); border-radius: 0; box-shadow: 4px 4px 0 var(--warna-utama);
 }
@@ -259,11 +247,7 @@ html[data-theme="synthwave"] .toast-hapus-pesan { box-shadow: 0 0 18px color-mix
 html .message-row .chat-bubble.pesan-dihapus { padding-right: 36px !important; min-width: 150px; }
 
 /* label "Draf:" di daftar chat */
-.card-draf { color: var(--warna-utama); font-weight: 700; }
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .card-draf { color: #d6457f; }
-
-
-/* =====================================================================
+.card-draf { color: var(--warna-utama); font-weight: 700; }/* =====================================================================
    PEMICU PANAH, DROPDOWN, REAKSI: gaya WhatsApp, warna mengikuti tema
    ===================================================================== */
 /* panah tanpa kotak: hanya panah di atas pudaran warna gelembung */
@@ -365,14 +349,7 @@ button.rx-detail-baris:hover, button.rx-detail-baris:focus-visible { background:
 .rx-detail-teks small { color: var(--teks-redup); font-size: .74rem; }
 .rx-detail-emoji { font-size: 22px; line-height: 1; }
 
-/* ---- per tema ---- */
-html[data-theme="pastelparty"] .reaksi-popup-picker, html[data-theme="pastelparty"] .rx-detail { border: 2px solid var(--tinta, #3b2d4f); box-shadow: 3px 3px 0 var(--tinta, #3b2d4f); }
-html[data-theme="pastelparty"] .reaction-bar { border: 2px solid var(--tinta, #3b2d4f); box-shadow: 2px 2px 0 var(--tinta, #3b2d4f); }
-html[data-theme="pastelparty"] .reaksi-popup-picker .reaksi-cepat.dipilih { background: #ffd1e6; box-shadow: inset 0 0 0 2px #d6457f; }
-html[data-theme="pastelparty"] .reaction-badge.mine { background: #ffd1e6; color: #b3326a; }
-html[data-theme="pastelparty"] .ap-menu, html[data-theme="pastelparty"] .message-context-menu { border-width: 2px; }
-
-html[data-theme="gameboy"] .reaksi-popup-picker, html[data-theme="gameboy"] .reaction-bar, html[data-theme="gameboy"] .rx-detail, html[data-theme="gameboy"] .reaksi-popup-picker *, html[data-theme="gameboy"] .reaction-badge, html[data-theme="gameboy"] .rx-detail * { border-radius: 0 !important; }
+/html[data-theme="gameboy"] .reaksi-popup-picker, html[data-theme="gameboy"] .reaction-bar, html[data-theme="gameboy"] .rx-detail, html[data-theme="gameboy"] .reaksi-popup-picker *, html[data-theme="gameboy"] .reaction-badge, html[data-theme="gameboy"] .rx-detail * { border-radius: 0 !important; }
 html[data-theme="gameboy"] .reaksi-popup-picker, html[data-theme="gameboy"] .reaction-bar, html[data-theme="gameboy"] .rx-detail { border: 3px solid #0f380f; box-shadow: 3px 3px 0 #0f380f; background: #9bbc0f; color: #0f380f; }
 html[data-theme="gameboy"] .reaction-badge { color: #0f380f; }
 html[data-theme="gameboy"] .reaction-badge.mine, html[data-theme="gameboy"] .reaksi-popup-picker .reaksi-cepat.dipilih { background: #0f380f; color: #9bbc0f; box-shadow: none; }

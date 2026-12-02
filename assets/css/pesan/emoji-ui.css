@@ -154,20 +154,7 @@
     .eu-picker .emoji-grid button, .eu-tabs .emoji-tab { transition: none; }
 }
 
-/* ---------- sentuhan per tema (picker emoji + menu pesan) ---------- */
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .eu-picker,
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .eu-grup,
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .ap-menu {
-    border: 2.5px solid var(--tinta, #4a3a63);
-    box-shadow: 4px 4px 0 var(--tinta, #4a3a63);
-    border-radius: 20px;
-}
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .eu-picker .emoji-cari-input,
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .eu-grup .eu-cari { border: 2px solid var(--tinta, #4a3a63); background: #fff; }
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .eu-tabs .emoji-tab.aktif { background: #ffc4da; color: var(--tinta, #4a3a63); }
-html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .eu-tabs .emoji-tab.aktif::after { background: var(--tinta, #4a3a63); }
-
-html[data-theme="gameboy"] .eu-picker, html[data-theme="gameboy"] .eu-grup, html[data-theme="gameboy"] .ap-menu,
+/html[data-theme="gameboy"] .eu-picker, html[data-theme="gameboy"] .eu-grup, html[data-theme="gameboy"] .ap-menu,
 html[data-theme="terminal"] .eu-picker, html[data-theme="terminal"] .eu-grup, html[data-theme="terminal"] .ap-menu {
     border: 2px solid var(--warna-utama);
     border-radius: 0;

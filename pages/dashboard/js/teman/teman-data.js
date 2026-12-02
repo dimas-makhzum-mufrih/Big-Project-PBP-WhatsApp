@@ -1,13 +1,14 @@
 const NgumpulTeman = (() => {
     let teman = new Map();
 
+    // Nama yang tampil di daftar chat, judul, dan pesan: nama tampilan, tanpa "@".
+    // Username (@nama) hanya tampil di panel info dan kartu teman, seperti WhatsApp dan Discord.
     function nama(orang) {
-        const namaUsername = String(orang.username || '').replace(/^@/, '').toLocaleLowerCase();
         for (const candidate of [orang.displayName, orang.name]) {
-            const nilai = typeof candidate === 'string' ? candidate.trim() : '';
-            if (nilai && nilai.replace(/^@/, '').toLocaleLowerCase() !== namaUsername) return nilai;
+            const nilai = typeof candidate === 'string' ? candidate.trim().replace(/^@/, '') : '';
+            if (nilai) return nilai;
         }
-        return username(orang) || 'Pengguna Ngumpul';
+        return String(orang.username || '').replace(/^@/, '') || 'Pengguna Ngumpul';
     }
 
     function punyaNamaTerpisah(orang) {

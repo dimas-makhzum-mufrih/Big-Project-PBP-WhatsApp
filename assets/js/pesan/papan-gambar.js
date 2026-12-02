@@ -1,6 +1,7 @@
 /**
  * NGUMPUL - Papan Gambar (drawboard bersama)
- * Dimuat otomatis oleh theme.js. Berjalan lokal tanpa backend:
+ * Dimuat dari dashboard.html. Dibuka lewat tombol + > Papan gambar di chat pribadi.
+ * Saat ini berjalan lokal tanpa backend (lihat docs/BACKEND_ENDPOINT.md bagian Papan gambar untuk rencana server):
  *  - data papan: meta di localStorage (ngumpul_papan_<id>), goresan di IndexedDB (ngumpul_papan_db)
  *  - sinkron langsung antar tab/akun lewat BroadcastChannel (goresan live, kursor, kehadiran)
  *  - izin menggambar dicek di sisi klien (pembuat, berdua/hanya aku, semua anggota/pilih anggota)
@@ -15,7 +16,7 @@
         var lk = document.createElement('link');
         lk.rel = 'stylesheet';
         lk.id = 'papan-gambar-css';
-        lk.href = skrip.replace(/js\/belum-aktif\/papan-gambar\.js.*$/, 'css/belum-aktif/papan-gambar.css');
+        lk.href = skrip.replace(/js\/pesan\/papan-gambar\.js.*$/, 'css/pesan/papan-gambar.css');
         document.head.appendChild(lk);
     }
 
@@ -164,7 +165,56 @@
     // ---------- BroadcastChannel ----------
     var bc = null;
     try { bc = new BroadcastChannel('ngumpul-papan'); } catch (e) { }
-    function siar(pesan) { if (bc) try { bc.postMessage(pesan); } catch (e) { } }
+    function siar(pesan) {
+        if (bc) try { bc.postMessage(pesan); } catch (e) { }
+        netKirim(pesan);
+    }
+
+    // ---------- sambungan server (opsional) ----------
+    // Kalau server punya /api/boards dan /ws/board, papan disimpan di server dan disiarkan lewat WebSocket.
+    // Kalau tidak (404 atau server mati), semuanya tetap lokal seperti sebelumnya. Kontrak: docs/PAPAN_GAMBAR_API.md.
+    // Pesan WebSocket sama persis dengan pesan BroadcastChannel (k: op, live, kursor, hadir, pergi, meta).
+    var net = { ws: null, id: null, siap: false };
+    var KIRIM_WS = { op: 1, live: 1, 'live-batal': 1, kursor: 1, hadir: 1, pergi: 1, meta: 1 };
+    function auth() { return typeof NgumpulAuth !== 'undefined' ? NgumpulAuth : null; }
+    function pakaiApi() { var a = auth(); return a && a.api ? a.api : null; }
+    function apiPapan(path, opsi) {
+        var f = pakaiApi();
+        return f ? f(path, opsi) : Promise.reject(new Error('api tidak tersedia'));
+    }
+    function netKirim(pesan) {
+        if (!net.ws || net.ws.readyState !== 1 || pesan.papan !== net.id || !KIRIM_WS[pesan.k]) return;
+        try { net.ws.send(JSON.stringify(pesan)); } catch (e) { }
+    }
+    function netSambung(id) {
+        netPutus();
+        if (!auth() || !auth().bukaSocket) return;
+        try {
+            net.id = id;
+            net.ws = auth().bukaSocket('board', id);
+            net.ws.onmessage = function (ev) { try { terima(JSON.parse(ev.data)); } catch (e) { } };
+            net.ws.onopen = function () { net.siap = true; };
+            net.ws.onclose = function () { net.siap = false; };
+        } catch (e) { net.ws = null; }
+    }
+    function netPutus() {
+        if (net.ws) { try { net.ws.onclose = null; net.ws.close(); } catch (e) { } }
+        net.ws = null; net.id = null; net.siap = false;
+    }
+    // Ambil meta dari server dan simpan ke cache lokal. Resolve ke meta, atau null kalau server tidak punya papan ini.
+    function metaServer(id) {
+        return apiPapan('boards/' + encodeURIComponent(id)).then(function (r) {
+            var m = r && r.board;
+            if (!m || !m.id) return null;
+            var lama = bacaMeta(m.id);
+            if (lama && lama.thumb && !m.thumb) m.thumb = lama.thumb;
+            tulisMeta(m);
+            return m;
+        }).catch(function () { return null; });
+    }
+    function opsServer(id) {
+        return apiPapan('boards/' + encodeURIComponent(id) + '/ops').then(function (r) { return (r && r.ops) || []; }).catch(function () { return []; });
+    }
 
     // ---------- keadaan papan terbuka ----------
     var P = null; // papan aktif
@@ -768,6 +818,9 @@
 
     // ---------- buka / tutup ----------
     function buka(id) {
+        return metaServer(id).then(function () { return bukaLokal(id); });
+    }
+    function bukaLokal(id) {
         var m = bacaMeta(id);
         if (!m) { toast('Papan ini tidak tersedia di perangkat ini.'); return Promise.resolve(); }
         var uid = sayaId();
@@ -787,8 +840,10 @@
         document.documentElement.classList.add('pgm-terbuka');
         segarkanIzin();
         ukuranKanvas();
-        return idbSemua(m.id).then(function (ops) {
+        return Promise.all([idbSemua(m.id), opsServer(m.id)]).then(function (hasil) {
+            var ops = hasil[0].concat(hasil[1]);
             if (!P || P.meta.id !== m.id) return;
+            netSambung(m.id);
             ops.forEach(function (o) { if (!P.idSet.has(o.id)) { P.ops.push(o); P.idSet.add(o.id); } });
             P.kotor = true;
             segarkanTombolUndo();
@@ -808,6 +863,7 @@
         clearTimeout(timerThumb);
         if (P.ops.length) { try { simpanThumb(); } catch (e) { } }
         siar({ k: 'pergi', papan: P.meta.id, uid: sayaId() });
+        netPutus();
         clearInterval(P.hb);
         el.root.hidden = true;
         el.menu.hidden = true;
@@ -816,11 +872,11 @@
     }
 
     // ---------- pesan masuk dari tab lain ----------
-    if (bc) bc.onmessage = function (ev) {
-        var d = ev.data || {};
+    if (bc) bc.onmessage = function (ev) { terima(ev.data || {}); };
+    function terima(d) {
         if (d.k === 'meta') { perbaruiKartu(d.papan); if (P && P.meta.id === d.papan) muatUlangMeta(); return; }
         if (!P || d.papan !== P.meta.id) return;
-        var uid = String(d.uid || '');
+        var uid = String(d.uid || (d.op && d.op.uid) || ''); // pesan op membawa uid di dalam op
         if (uid === sayaId()) return;
         if (d.k === 'hadir') { P.hadir[uid] = Date.now(); segarkanHadir(); return; }
         if (d.k === 'pergi') { delete P.hadir[uid]; var kk = P.kursor.get(uid); if (kk) kk.node.hidden = true; segarkanHadir(); return; }
@@ -851,7 +907,7 @@
             segarkanTombolUndo();
             jadwal();
         }
-    };
+    }
     function muatUlangMeta() {
         var m = bacaMeta(P.meta.id);
         if (!m) return;
@@ -1003,22 +1059,49 @@
                 akses: { mode: h.akses.mode, ids: ids }, latar: h.latar, dibuat: Date.now(), rev: 0, thumb: ''
             };
             if (!tulisMeta(m)) { toast('Penyimpanan penuh, papan gagal dibuat.'); return null; }
-            return m;
+            // coba simpan di server; gagal (belum ada endpoint) = tetap lokal
+            return apiPapan('boards', { method: 'POST', body: { id: m.id, nama: m.nama, jenis: m.jenis, peserta: m.peserta, akses: m.akses, latar: m.latar } })
+                .then(function (r) { if (r && r.board && r.board.id) { var b = r.board; if (b.id !== m.id) { try { localStorage.removeItem(KEY + m.id); } catch (e) { } } tulisMeta(b); return b; } return m; })
+                .catch(function () { return m; });
         });
     }
+
+    // ---------- kartu papan di chat ----------
+    // Pesan teks berbentuk: Papan gambar: <nama> (papan:<id>). Di chat, pesan itu diganti tombol "Buka papan".
+    var POLA_PENANDA = /^Papan gambar: (.*) \(papan:(pg_[A-Za-z0-9_-]+)\)$/;
+    function penandaPesan(m) { return 'Papan gambar: ' + String(m.nama).replace(/[\r\n]+/g, ' ') + ' (papan:' + m.id + ')'; }
+    function ubahJadiKartu(akar) {
+        akar.querySelectorAll('.chat-bubble p, .chat-bubble span, .chat-bubble div').forEach(function (n) {
+            if (n.children.length || n.dataset.papanKartu) return;
+            var h = POLA_PENANDA.exec((n.textContent || '').trim());
+            if (!h) return;
+            n.dataset.papanKartu = '1';
+            n.textContent = '';
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'pgm-kartu-chat';
+            b.textContent = 'Buka papan: ' + h[1];
+            b.addEventListener('click', function () { buka(h[2]); });
+            n.appendChild(b);
+        });
+    }
+    function pantauChat() {
+        var wadah = document.querySelector('#panel-chat-aktif .messages-container');
+        if (!wadah) { setTimeout(pantauChat, 800); return; }
+        new MutationObserver(function () { ubahJadiKartu(wadah); }).observe(wadah, { childList: true, subtree: true, characterData: true });
+        ubahJadiKartu(wadah);
+    }
+    pantauChat();
 
     // ---------- sambungan chat pribadi ----------
     function kirimPribadi() {
         if (typeof chatAktifId === 'undefined' || !chatAktifId || !userAktif) return;
-        try { if (chatTerblokir(chatAktifId)) return; } catch (e) { }
-        mulaiBuat({ jenis: 'pribadi', peserta: [String(userAktif.id), String(chatAktifId)] }).then(function (m) {
+        var tujuan = chatAktifId;
+        mulaiBuat({ jenis: 'pribadi', peserta: [String(userAktif.id), String(tujuan)] }).then(function (m) {
             if (!m) return;
-            var tujuan = chatAktifId;
-            var daftar = ambilPesanChat(tujuan);
-            daftar.push({ id: buatIdPesan(), sender: userAktif.id, text: '', papanId: m.id, papanNama: m.nama, time: new Date().toISOString(), status: 'terkirim' });
-            if (!simpanPesanChat(tujuan, daftar)) return;
-            renderPesanAktif();
-            renderChatList();
+            // Papan disimpan lokal di perangkat ini. Lawan chat hanya menerima pesan teks sebagai penanda
+            // sampai backend papan tersedia (lihat docs/BACKEND_ENDPOINT.md).
+            NgumpulDM.send(tujuan, { text: penandaPesan(m) }).catch(function () { });
             buka(m.id);
         });
     }

@@ -73,10 +73,11 @@ window.NgumpulPreferensi = (() => {
         const { privacy } = await api('privacy');
         const visibility = { everyone: 'Semua orang', friends: 'Teman', nobody: 'Tidak seorang pun' };
         const fields = { photoVisibility: 'Foto profil', onlineStatusVisibility: 'Status online', lastSeenVisibility: 'Terakhir dilihat' };
-        dialogDM('Privasi', buatFormDM(
+        halamanSetelan('Privasi', buatFormDM(
             ...Object.entries(fields).map(([name, label]) => select(label, name, visibility, privacy[name])),
             tombolDM('Daftar blokir', button => {
-                button.closest('dialog').close();
+                NgumpulSetelanNav.tutupDari(button);
+                tutupSetelan();
                 $('btn-daftar-blokir').click();
             })
         ), 'Simpan', async form => {
@@ -87,7 +88,7 @@ window.NgumpulPreferensi = (() => {
 
     setting('chat', async () => {
         const { preferences: data } = await api('preferences');
-        dialogDM('Pengaturan chat', buatFormDM(
+        halamanSetelan('Chat', buatFormDM(
             select('Tema dasar', 'theme', { system: 'Ikuti perangkat', light: 'Terang', dark: 'Gelap' }, data.theme),
             select('Ukuran teks pesan', 'textSize', { small: 'Kecil', medium: 'Sedang', large: 'Besar' }, data.textSize),
             select('Urutan chat', 'chatListSort', { recent: 'Terbaru', unread: 'Belum dibaca', name: 'Nama' }, data.chatListSort),
@@ -107,7 +108,7 @@ window.NgumpulPreferensi = (() => {
     setting('panggilan', () => { tutupSetelan(); pilihTabDashboard('telepon'); });
     setting('grup-server', () => { tutupSetelan(); pilihTabDashboard('grup'); $('menu-grup-gabung').click(); });
     setting('bantuan', () => {
-        dialogDM('Bantuan Ngumpul', buatFormDM(
+        halamanSetelan('Bantuan', buatFormDM(
             el('p', 'Buka Teman untuk mencari username atau menerima permintaan pertemanan.'),
             el('p', 'Buka Grup untuk menggunakan channel teks dan ruang suara.'),
             el('p', 'Untuk keamanan akun, buka Pengaturan lalu pilih Akun.')
@@ -154,7 +155,7 @@ window.NgumpulPreferensi = (() => {
         const file = fieldDM('Pilih cadangan JSON', { name: 'backup', type: 'file', accept: '.json,application/json', required: true });
         const status = el('p');
         status.setAttribute('role', 'status');
-        dialogDM('Cadangan akun', buatFormDM(
+        halamanSetelan('Penyimpanan & cadangan', buatFormDM(
             tombolDM('Unduh cadangan', async button => {
                 button.disabled = true;
                 try {
@@ -190,7 +191,7 @@ window.NgumpulPreferensi = (() => {
     async function settingsNotifikasi() {
         const { preferences } = await api('preferences');
         const fields = { notifyDirectMessages: 'Chat pribadi', notifyChannels: 'Pesan channel', notifyMentions: 'Sebutan @username' };
-        dialogDM('Preferensi notifikasi', buatFormDM(...Object.entries(fields).map(([key, label]) =>
+        halamanSetelan('Jenis notifikasi', buatFormDM(...Object.entries(fields).map(([key, label]) =>
             checkbox(label, key, Boolean(preferences[key])))), 'Simpan', async form => {
             await save(Object.fromEntries(Object.keys(fields).map(key => [key, form.elements[key].checked])));
             notify('Preferensi notifikasi disimpan.');
@@ -218,7 +219,7 @@ window.NgumpulPreferensi = (() => {
         const more = tombolDM('Muat lagi', () => load(false));
         const all = tombolDM('Tandai semua dibaca', () => mutate(all, 'notifications/read-all', 'POST'));
         const clear = tombolDM('Hapus notifikasi yang sudah dibaca', () => mutate(clear, 'notifications/read', 'DELETE'));
-        const dialog = dialogDM('Riwayat notifikasi', buatFormDM(all, clear, status, list, more));
+        const dialog = halamanSetelan('Riwayat notifikasi', buatFormDM(all, clear, status, list, more));
         async function mutate(button, path, method, open) {
             button.disabled = true;
             try {
@@ -287,6 +288,8 @@ window.NgumpulPreferensi = (() => {
         notify(failed ? 'Sebagian percakapan gagal ditandai.' : 'Pesan ditandai sudah dibaca.');
     });
     shortcut('arsip', () => $('btn-arsip-dm').click());
+    shortcut('cari-semua', () => $('btn-cari-semua-dm').click());
+    shortcut('daftar-blokir', () => $('btn-daftar-blokir').click());
 
     const revision = themeRevision;
     api('preferences').then(({ preferences }) => {

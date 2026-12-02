@@ -11,8 +11,6 @@
   const BATAS = { gratis: 3, premium: 5 };
   const aktif = () => { try { return localStorage.getItem(KUNCI) === '1'; } catch (e) { return false; } };
   const batasPin = () => aktif() ? BATAS.premium : BATAS.gratis;
-  const judul = $('judul-panel-setelan'), daftar = document.querySelector('.settings-list-flow');
-  const kembali = $('btn-kembali-ke-chat');
 
   function segarkan() {
     const on = aktif();
@@ -30,30 +28,19 @@
   }
   function buka() {
     if (typeof bukaSetelan === 'function') { const lyr = $('panel-layer-setelan'); if (lyr && getComputedStyle(lyr).display === 'none') bukaSetelan(); }
-    [$('panel-setelan-tema'), $('panel-setelan-notifikasi')].forEach(p => { if (p) p.hidden = true; });
-    if (daftar) daftar.style.display = 'none';
-    panel.hidden = false; segarkan();
-    if (judul) judul.textContent = 'Premium';
-  }
-  function tutup() {
-    panel.hidden = true;
-    if (daftar) daftar.style.display = 'block';
-    if (judul) judul.textContent = 'Pengaturan';
+    NgumpulSetelanNav.buka('premium'); segarkan();
   }
   baris.addEventListener('click', buka);
   baris.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); buka(); } });
-  // tombol kembali: tutup halaman premium dulu sebelum handler lain
-  if (kembali) kembali.addEventListener('click', (e) => { if (!panel.hidden) { e.stopImmediatePropagation(); tutup(); } }, true);
-
   aksi.addEventListener('click', () => {
     if (!aktif()) {
       try { localStorage.setItem(KUNCI, '1'); } catch (e) { return; }
       segarkanTema(); segarkan();
       if (typeof tampilPopupPlus === 'function') tampilPopupPlus();
     } else {
-      if (!confirm('Nonaktifkan Premium? Tema premium akan diganti ke Terang dan batas sematan kembali ke ' + BATAS.gratis + '.')) return;
+      if (!confirm('Nonaktifkan Premium? Tema premium akan diganti ke Pastel Party dan batas sematan kembali ke ' + BATAS.gratis + '.')) return;
       try { localStorage.removeItem(KUNCI); } catch (e) { return; }
-      try { if (window.NgumpulTheme) NgumpulTheme.setTheme('light'); } catch (e) { }
+      try { if (window.NgumpulTheme) NgumpulTheme.setTheme('pastelparty'); } catch (e) { }
       segarkanTema(); segarkan();
     }
     document.dispatchEvent(new CustomEvent('ngumpul:premium-berubah', { detail: { aktif: aktif() } }));

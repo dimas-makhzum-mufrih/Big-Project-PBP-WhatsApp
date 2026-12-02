@@ -1306,45 +1306,55 @@ html[data-theme="mapleamber"] {
     --bg-chat-gambar: repeating-linear-gradient(90deg, rgba(255, 200, 140, 0.035) 0 2px, transparent 2px 9px), repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 23px), radial-gradient(ellipse 70% 40% at 85% 0%, rgba(232, 137, 43, 0.26), transparent 65%), linear-gradient(180deg, #1a0e08, #241208);
 }
 
-/* ---------- Pastel Party: Grid pastel; bubble berganti pink, biru, lavender, mint ---------- */
+/* ---------- Pastel Party: lembut, krem muda dengan sentuhan pink, lavender, biru, mint ----------
+   Bentuk dan gerak ada di assets/css/tema/pastel-party.css. Di sini hanya warna. */
 html[data-theme="pastelparty"] {
-    --bg: #fff9fc;
+    --bg: #fdf8fc;
     --kotak: #ffffff;
-    --teks: #3b2f4a;
-    --abu: #78668f;
-    --garis: #eadff5;
+    --teks: #3d3350;
+    --abu: #85789b;
+    --garis: #f0e6f6;
 
-    --hijau: #d7a8f5;
-    --hijau-tua: #bd86e6;
-    --warna-utama: #d7a8f5;
-    --warna-utama-hover: #bd86e6;
-    --warna-tipis: #f2e4fb;
-    --aksen-teks: #7b3fb0;
+    --hijau: #b8a1ee;
+    --hijau-tua: #9d84e0;
+    --warna-utama: #b8a1ee;
+    --warna-utama-hover: #a68ae6;
+    --warna-tipis: #f3ecff;
+    --aksen-teks: #7a58cc;
 
     --bg-putih: #ffffff;
-    --bg-abu-terang: #fff9fc;
-    --bg-abu-input: #f6edfb;
+    --bg-abu-terang: #fdf8fc;
+    --bg-abu-input: #f7f0fb;
 
-    --teks-gelap: #3b2f4a;
-    --teks-redup: #78668f;
-    --teks-di-utama: #2f1f45;
-    --teks-kontras: #2f1f45;
-    --teks-header: #2f1f45;
-    --header-bg: #d7a8f5;
+    --teks-gelap: #3d3350;
+    --teks-redup: #85789b;
+    --teks-di-utama: #2f2547;
+    --teks-kontras: #2f2547;
+    --teks-header: #2f2547;
+    --header-bg: #e8dcff;
 
-    --bub-kirim: #e6d4f7;
+    --bub-kirim: #e9ddff;
     --bub-terima: #ffffff;
-    --teks-bubble: #3b2f4a;
+    --teks-bubble: #3d3350;
 
-    --border-warna: #eadff5;
-    --bg-chat: #fffdfb;
-    --notif-bg: #3b2f4a;
-    --overlay: rgba(59, 47, 74, 0.5);
+    --border-warna: #f0e6f6;
+    --bg-chat: #fffafd;
+    --notif-bg: #3d3350;
+    --overlay: rgba(61, 51, 80, 0.45);
+    --merah: #e0566f;
+    --merah-tipis: #ffedf1;
+    --bg-hover-merah: #ffedf1;
 
-    --grad-header: linear-gradient(110deg, #ffc2dc 0%, #dccbff 55%, #bfe1ff 100%);
-    --grad-latar: linear-gradient(180deg, #fff9fc, #fbf3ff);
-    --bg-chat-gambar: linear-gradient(rgba(255, 150, 190, 0.28) 1px, transparent 1px), linear-gradient(90deg, rgba(130, 190, 250, 0.30) 1px, transparent 1px), linear-gradient(rgba(180, 150, 240, 0.42) 1px, transparent 1px), linear-gradient(90deg, rgba(180, 150, 240, 0.42) 1px, transparent 1px), linear-gradient(#fffdfb, #fffdfb);
-    --bg-chat-ukuran: 24px 24px, 24px 24px, 96px 96px, 96px 96px, auto;
+    --bayangan-dropdown: 0 10px 30px rgba(120, 90, 170, 0.18);
+    --bayangan-card: 0 1px 3px rgba(120, 90, 170, 0.10);
+    --bayangan-profil: 0 4px 14px rgba(120, 90, 170, 0.14);
+    --bayangan-hover-profil: 0 6px 16px rgba(120, 90, 170, 0.16);
+
+    --rail-bg: #fbf4ff;
+    --grad-header: linear-gradient(110deg, #ffdcec 0%, #e6dcff 55%, #d6ecff 100%);
+    --grad-latar: linear-gradient(180deg, #fffafd, #faf3ff);
+    --bg-chat-gambar: radial-gradient(ellipse 340px 260px at 8% 12%, rgba(255, 205, 228, .45), transparent 70%), radial-gradient(ellipse 420px 320px at 96% 90%, rgba(196, 226, 255, .50), transparent 70%), radial-gradient(ellipse 300px 240px at 86% 8%, rgba(226, 212, 255, .45), transparent 70%), linear-gradient(#fffafd, #fffafd);
+    --bg-chat-ukuran: auto;
 }
 
 /* ---------- Aurora: latar bergerak (diatur lewat data-gerak di <html>) ---------- */
