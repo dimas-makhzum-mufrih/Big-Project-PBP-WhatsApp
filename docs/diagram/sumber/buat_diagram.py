@@ -181,7 +181,7 @@ P.panah_baru('b1', 'f2', 'diaktifkan dari sini', 'hijau')
 P.panah_baru('b2', 'f3', 'sinkron antar perangkat', 'hijau')
 P.kotak_baru('z4', 40, 860, 1620, 260, ['**ID TEMA PREMIUM (daftar yang sah, dari assets/js/tema/theme.js, objek TEMA)'], 'kawasan', kawasan=True)
 P.teks('idt', 60, 905, 1580, 200, [
-    'Gratis (pack "dasar"): light, dark, pastelparty',
+    'Gratis (pack "dasar"): light, dark   |   Single (premium): pastelparty, moonriver, reignaissance, sakurabloom, mapleamber, goldenhour, liquidglass',
     'Celeste: skyscape, cumulus   |   Mint: coolmint, chocomint, windmint, coldmint   |   Citrus: lemonzest, coollemon, lime, coldlime, lemonlime',
     'Dessert: matchalatte, taromilk, strawberrymilk, cremebrulee, brownsugar, redvelvet   |   Noir/Gold: noir, ivory   |   Musim: springmeadow, summersolstice, autumnmist, winterfrost',
     'Aurora: aurora, glacier, polardusk   |   Retro: gameboy, terminal, synthwave   |   Cosmos: nebula, supernova, stardust, proximaterra, keplerazure, boomerang, eventhorizon',
@@ -207,7 +207,7 @@ G.kotak_baru('z3', 1300, 130, 360, 700, ['**FRONTEND SETELAH ADA SERVER'], 'kawa
 G.kotak_baru('i1', 1320, 180, 320, 110, ['**Ganti penyimpanan', 'bacaMeta, simpanMeta, goresan: dari', 'localStorage/IndexedDB ke fetch /api/boards.'], 'hijau', rata='kiri')
 G.kotak_baru('i2', 1320, 320, 320, 110, ['**Ganti BroadcastChannel', 'dengan WebSocket /ws/board', '(satu fungsi siaran, mudah diganti).'], 'hijau', rata='kiri')
 G.kotak_baru('i3', 1320, 460, 320, 130, ['**Kartu di chat', 'Pesan memuat boardId, lawan chat melihat', 'kartu "Buka papan". Kartunya sudah ada di', 'papan-gambar.js: fungsi kartu(opsi).'], 'hijau', rata='kiri')
-G.kotak_baru('i4', 1320, 620, 320, 90, ['**Grup', 'menuGrup dan buatGrup sudah ditulis,', 'belum dipasang ke tombol + grup.'], 'kuning', rata='kiri')
+G.kotak_baru('i4', 1320, 620, 320, 90, ['**Grup', 'Sudah dipasang di tombol + grup', '(menu lingkaran ikon > Papan gambar).'], 'kuning', rata='kiri')
 G.panah_baru('g2', 'h1', 'dipindah ke server', 'ungu', True)
 G.panah_baru('g2', 'h2', 'goresan ke server', 'ungu', True)
 G.panah_baru('g3', 'h3', 'diganti', 'ungu', True)
