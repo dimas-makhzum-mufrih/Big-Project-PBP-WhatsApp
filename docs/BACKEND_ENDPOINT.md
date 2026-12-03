@@ -2,6 +2,15 @@
 
 Peta visual: `docs/diagram/peta-sambungan-backend.drawio` (4 halaman) dan gambar `.png` di folder yang sama. Status di sana dihitung dari kode, belum diuji dengan server asli.
 
+## Status penyambungan frontend
+Sudah tersambung di frontend (otomatis memakai server bila endpoint ada, kalau tidak tetap lokal):
+- Premium: `GET /api/premium`, `POST /api/premium/activate` (kirim `{code}` bila server minta kode, jawaban 403), `POST /api/premium/cancel`. Status dari server ditulis ke `ngumpul_premium_<id>`.
+- Tema: id tema apa pun dikirim lewat `PUT /api/preferences { theme }`. Tema premium untuk akun biasa dijawab 403 `premium_required` (frontend diam, tema tetap di perangkat).
+- Cek username saat mengetik: `GET /api/profile/username-availability`.
+- Papan gambar: `/api/boards`, `/api/boards/:id/ops`, `/ws/board` (lihat `PAPAN_GAMBAR_API.md`). Papan grup mengirim `serverId`.
+- Batas sematan 3/5: frontend sudah membatasi sendiri; server menolak dengan 409 `pin_limit`.
+Draf implementasi backend untuk semua itu ada di berkas `ngumpul-server-perubahan.zip` (catatan di `catatan/CATATAN-PREMIUM-PAPAN.md` repo backend).
+
 ## Yang perlu dikerjakan
 1. Pastikan SMTP, LiveKit, dan CORS (`http://localhost:5173`) aktif.
 2. **Tema premium** (lihat bawah).

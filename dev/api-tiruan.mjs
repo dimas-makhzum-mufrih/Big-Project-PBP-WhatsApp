@@ -36,6 +36,25 @@ let prefs = { theme: 'light', textSize: 'medium', chatListSort: 'recent', chatLi
 let privasi = { photoVisibility: 'everyone', onlineStatusVisibility: 'everyone', lastSeenVisibility: 'everyone' };
 const convPref = { favorite: false, archived: false, markedUnread: false, notificationLevel: 'all', mutedUntil: null, disappearingSeconds: null, sortOrder: 0 };
 
+
+// ---- polling dan lokasi (dipakai tombol + di chat dan grup)
+const TEMA_PREMIUM = new Set(['pastelparty', 'keplerazure', 'liquidglass', 'goldenhour', 'mapleamber', 'gameboy', 'terminal', 'synthwave', 'nebula', 'supernova', 'stardust', 'aurora', 'glacier', 'noir', 'ivory']);
+let premium = { active: false, plan: null, expiresAt: null };
+const premiumKeadaan = () => ({ ...premium });
+const polls = new Map();
+let np = 0;
+const lampiranPesan = (x, b) => {
+  if (b.location) x.location = b.location;
+  if (b.poll) {
+    const id = 'pl' + ++np;
+    const poll = { id, question: b.poll.question, allowMultiple: !!b.poll.allowMultiple, anonymous: !!b.poll.anonymous, closedAt: null,
+      options: (b.poll.options || []).map((label, i) => ({ id: id + 'o' + i, label, votes: 0, votedByMe: false })) };
+    polls.set(id, poll);
+    x.poll = poll;
+  }
+  return x;
+};
+
 const pesan = [];
 let n = 0;
 const pins = new Set();
@@ -167,7 +186,12 @@ const srv = http.createServer(async (req, res) => {
     if (M === 'PUT') { profil = { ...profil, ...b }; if (b.username) aku.username = b.username; if (b.displayName) aku.name = b.displayName; }
     return kirim(res, 200, { profile: profil });
   }
+  if (k === 'profile/username-availability' && M === 'GET') {
+    const u = (new URL(req.url, 'http://x').searchParams.get('username') || '').toLowerCase();
+    return kirim(res, 200, { username: u, available: !['lina', 'bayu', 'sari', 'admin'].includes(u) });
+  }
   if (k === 'preferences') {
+    if (M === 'PUT' && b.theme && TEMA_PREMIUM.has(b.theme) && !premium.active) return kirim(res, 403, { error: 'premium_required' });
     if (M === 'PUT') prefs = { ...prefs, ...b, settings: { ...prefs.settings, ...(b.settings || {}) } };
     return kirim(res, 200, { preferences: prefs });
   }
@@ -255,7 +279,7 @@ const srv = http.createServer(async (req, res) => {
   if ((m = k.match(/^servers\/([^/]+)\/channels\/([^/]+)\/messages(?:\/([^/]+))?$/))) {
     const cid = m[2], mid = m[3];
     if (!mid && M === 'GET') return kirim(res, 200, { messages: pesanChannel.filter((x) => x.channelId === cid), nextCursor: null });
-    if (!mid && M === 'POST') { const x = buatCh(cid, aku.id, b.text || ''); peristiwaCh('created', x); return kirim(res, 201, { message: x }); }
+    if (!mid && M === 'POST') { const x = lampiranPesan(buatCh(cid, aku.id, b.text || ''), b); peristiwaCh('created', x); return kirim(res, 201, { message: x }); }
     const x = pesanChannel.find((p) => p.id === mid);
     if (M === 'PATCH' && x) { x.text = b.text; x.editedAt = new Date().toISOString(); peristiwaCh('updated', x); return kirim(res, 200, { message: x }); }
     if (M === 'DELETE' && x) {
@@ -265,6 +289,27 @@ const srv = http.createServer(async (req, res) => {
     }
   }
   if (/^channels\/[^/]+\/read-state$/.test(k)) return kirim(res, 200, { ok: true });
+
+  // ---- premium
+  if (k === 'premium' && M === 'GET') return kirim(res, 200, { premium: premiumKeadaan() });
+  if (k === 'premium/activate' && M === 'POST') { premium = { active: true, plan: 'premium', expiresAt: null }; return kirim(res, 200, { premium: premiumKeadaan() }); }
+  if (k === 'premium/cancel' && M === 'POST') { premium = { active: false, plan: 'premium', expiresAt: null }; return kirim(res, 200, { premium: premiumKeadaan() }); }
+
+  // ---- polling
+  if ((m = k.match(/^polls\/([^/]+)(?:\/(votes|close))?$/))) {
+    const poll = polls.get(m[1]);
+    if (!poll) return kirim(res, 404, { error: 'not_found' });
+    if (m[2] === 'votes' && M === 'POST') {
+      const o = poll.options.find((x) => x.id === b.optionId);
+      if (o && !o.votedByMe) {
+        if (!poll.allowMultiple) poll.options.forEach((x) => { if (x.votedByMe) { x.votedByMe = false; x.votes--; } });
+        o.votedByMe = true; o.votes++;
+      }
+    }
+    if (m[2] === 'votes' && M === 'DELETE') poll.options.forEach((x) => { if (x.votedByMe) { x.votedByMe = false; x.votes--; } });
+    if (m[2] === 'close' && M === 'POST') poll.closedAt = new Date().toISOString();
+    return kirim(res, 200, { poll });
+  }
 
   // ---- papan gambar
   if (k === 'boards' && M === 'POST') {
@@ -305,7 +350,7 @@ const srv = http.createServer(async (req, res) => {
   if ((m = k.match(/^direct-messages\/([^/]+)$/))) {
     if (M === 'GET') return kirim(res, 200, { messages: pesan.filter((x) => peer(x) === m[1]), nextCursor: null });
     if (M === 'POST') {
-      const x = buat(aku.id, m[1], b.text || '');
+      const x = lampiranPesan(buat(aku.id, m[1], b.text || ''), b);
       if (b.replyToMessageId) x.replyTo = pesan.find((p) => p.id === b.replyToMessageId) || null;
       peristiwaDm('created', x);
       balasOtomatis(m[1]);

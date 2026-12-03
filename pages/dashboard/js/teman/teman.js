@@ -354,6 +354,22 @@
         });
     });
 
+    // Cek ketersediaan username saat mengetik (diam bila server belum punya endpoint-nya).
+    let cekUsername = 0, timerUsername;
+    inputUsername.addEventListener('input', () => {
+        clearTimeout(timerUsername);
+        const username = formatUsername(inputUsername.value);
+        if (!polaUsername.test(username)) return;
+        const nomor = ++cekUsername;
+        timerUsername = setTimeout(async () => {
+            try {
+                const hasil = await NgumpulAuth.api('profile/username-availability?username=' + encodeURIComponent(username));
+                if (nomor !== cekUsername || typeof hasil.available !== 'boolean') return;
+                tulisStatus(status, hasil.available ? '@' + username + ' tersedia.' : '@' + username + ' sudah dipakai.', !hasil.available);
+            } catch (error) { /* abaikan */ }
+        }, 400);
+    });
+
     tambah.addEventListener('click', () => {
         panelTambah.hidden = !panelTambah.hidden;
         tambah.setAttribute('aria-expanded', String(!panelTambah.hidden));

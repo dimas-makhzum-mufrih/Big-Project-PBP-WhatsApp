@@ -2926,6 +2926,7 @@
       { label: "Foto & video", ikon: "fa-image", warna: "#3b82f6", aksi: tangani(() => { $("ruang-files").accept = "image/*,video/*"; $("ruang-files").click(); setTimeout(() => { $("ruang-files").accept = ""; }, 500); }) },
       { label: "Papan gambar", ikon: "fa-paintbrush", warna: "#8b5cf6", aksi: tangani(() => window.NgumpulPapan?.buatDiGrup({
           anggotaIds: group.anggotaIds || [],
+          serverId: groupId,
           kirimTeks: (teks) => D.send(groupId, channelId, teks, [], D.uid(), reply).then(() => window.NgumpulBalas?.batalGrup()),
         })) },
       { label: "Lokasi", ikon: "fa-location-dot", warna: "#16a34a", aksi: tangani(() => bukaLokasiDM(null, send)) },

@@ -24,12 +24,21 @@ window.NgumpulPreferensi = (() => {
     function apply(data) {
         prefs = data;
         document.documentElement.dataset.chatTextSize = data.textSize || 'medium';
-        if (data.theme && ['light', 'dark'].includes(NgumpulTheme.getTheme())) {
-            const next = data.theme === 'system' ? (systemTheme.matches ? 'dark' : 'light') : data.theme;
-            if (NgumpulTheme.getTheme() !== next) {
+        // Tema dari server. 'system' tidak menimpa pilihan lokal. Tema terang/gelap dari server tidak
+        // menimpa tema khusus (premium) yang sedang dipakai di perangkat ini.
+        const dasar = ['light', 'dark'];
+        const sekarang = NgumpulTheme.getTheme();
+        if (data.theme && data.theme !== 'system') {
+            if (data.theme !== sekarang && (dasar.includes(sekarang) || !dasar.includes(data.theme))) {
                 applyingTheme = true;
-                NgumpulTheme.setTheme(next);
-                applyingTheme = false;
+                try { NgumpulTheme.setTheme(data.theme); } finally { applyingTheme = false; }
+            }
+            localTheme = NgumpulTheme.getTheme();
+        } else if (data.theme === 'system' && dasar.includes(sekarang)) {
+            const next = systemTheme.matches ? 'dark' : 'light';
+            if (sekarang !== next) {
+                applyingTheme = true;
+                try { NgumpulTheme.setTheme(next); } finally { applyingTheme = false; }
             }
             localTheme = next;
         }
@@ -49,10 +58,13 @@ window.NgumpulPreferensi = (() => {
     document.addEventListener('ngumpul:tema-berubah', ({ detail }) => {
         if (applyingTheme || detail.tema === localTheme) return;
         localTheme = detail.tema;
-        if (['dark', 'light'].includes(localTheme)) {
-            themeRevision++;
-            save({ theme: localTheme }).catch(error => notify(error.message));
-        }
+        themeRevision++;
+        // Server lama hanya menerima light/dark dan menolak tema premium (403) bila premium belum
+        // tercatat di server; kegagalan itu tidak perlu mengganggu: tema tetap tersimpan di perangkat.
+        save({ theme: localTheme }).catch(error => {
+            const diamkan = error && (error.status === 403 || (error.status === 400 && !['dark', 'light'].includes(localTheme)));
+            if (!diamkan) notify(error.message);
+        });
     });
     systemTheme.addEventListener('change', () => { if (prefs.theme === 'system') apply(prefs); });
 

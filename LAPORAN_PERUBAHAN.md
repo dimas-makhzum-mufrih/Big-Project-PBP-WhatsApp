@@ -18,7 +18,7 @@ Dihapus dari daftar chat. Semuanya sekarang di menu titik tiga. Tombol QR di tab
 - File: `pages/dashboard/js/navigasi/navigasi.js`, `setelan-nav.js`, `css/navigasi/navigasi.css`.
 
 ## 4. Tema Pastel Party
-Ditulis ulang jadi lembut (bukan lagi tepi tebal), gratis, dan tema bawaan. Gaya di `assets/css/tema/pastel-party.css`, warna di `themes.css`. Gaya lama dibuang dari 8 berkas CSS. Teks berwarna aksen memakai `--aksen-teks` agar terbaca di tema pastel. Baris chip genre di halaman Tema jadi satu baris.
+Bergaya pop pastel (kotak-kotak, gelombang, stiker), sekarang tema premium di pack Single. Gaya di `assets/css/tema/pastel-party.css`, warna di `themes.css`. Gaya lama dibuang dari 8 berkas CSS. Teks berwarna aksen memakai `--aksen-teks` agar terbaca di tema pastel. Baris chip genre di halaman Tema jadi satu baris.
 
 ## 5. Nama tampilan tanpa "@"
 Daftar chat, judul, dan daftar panggilan memakai nama tampilan. Username (@nama) hanya di panel info dan kartu teman.
@@ -39,7 +39,7 @@ Dipindah dari `belum-aktif` dan dipasang ke tombol **+ > Papan gambar** di chat 
 `dev/uji-navigasi.py`: 24 pemeriksaan (Back, geser, lipat daftar, menu) lulus. `dev/sapu-fitur.py`: sapu fitur chat, grup, telepon, teman, Pengaturan, tema tanpa error konsol. Dicoba di Chromium dengan API tiruan, belum dengan server asli.
 
 ## 9. Belum dikerjakan
-- Papan gambar di grup (fungsinya sudah ada, belum dipasang ke tombol +). Server aslinya dibuat temanmu mengikuti kontrak.
+- Server asli papan gambar (`/api/boards`, `/ws/board`): dibuat tim backend mengikuti kontrak. Papan di grup sudah terpasang di frontend.
 - `dashboard.html` masih satu file besar; saran dipecah per zona.
 - Folder `gen/` sudah tidak sinkron dengan CSS tema; anggap file CSS sebagai sumber.
 - Halaman Akun, Profil, dan login belum diperiksa visual di tema baru.
@@ -61,3 +61,9 @@ Dipindah dari `belum-aktif` dan dipasang ke tombol **+ > Papan gambar** di chat 
 - Bug panel emoji yang loncat saat dibuka sudah diperbaiki.
 - Panel + di Kepler Azure: animasi masuk dan keluar dibuat mulus. Penutupan panel memakai animasi keluar di semua tema.
 - Pembuka tema: tiap pack punya animasi singkat saat tema dipasang atau dashboard dibuka (Kepler Azure: garis pindai, Cosmos: warp bintang, Retro: kedip layar, Aurora dan Liquid Glass: tirai cahaya, Pastel Party: ombak dan gelembung). Berkas: `assets/css/tema/pembuka.css`.
+
+## Tambahan: penyambungan endpoint
+- Premium dibaca dan diubah lewat server bila ada (`/api/premium`), tanda lokal sebagai cadangan.
+- Tema premium ikut tersimpan di akun (`PUT /api/preferences` dengan id tema).
+- Cek ketersediaan username saat mengetik di onboarding.
+- API tiruan mendukung premium, preferensi tema, dan cek username.

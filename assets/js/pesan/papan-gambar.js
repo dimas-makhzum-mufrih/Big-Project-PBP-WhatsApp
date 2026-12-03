@@ -1060,7 +1060,7 @@
             };
             if (!tulisMeta(m)) { toast('Penyimpanan penuh, papan gagal dibuat.'); return null; }
             // coba simpan di server; gagal (belum ada endpoint) = tetap lokal
-            return apiPapan('boards', { method: 'POST', body: { id: m.id, nama: m.nama, jenis: m.jenis, peserta: m.peserta, akses: m.akses, latar: m.latar } })
+            return apiPapan('boards', { method: 'POST', body: { id: m.id, nama: m.nama, jenis: m.jenis, peserta: m.peserta, akses: m.akses, latar: m.latar, serverId: konteks.serverId || undefined } })
                 .then(function (r) { if (r && r.board && r.board.id) { var b = r.board; if (b.id !== m.id) { try { localStorage.removeItem(KEY + m.id); } catch (e) { } } tulisMeta(b); return b; } return m; })
                 .catch(function () { return m; });
         });
@@ -1077,12 +1077,12 @@
             if (!h) return;
             n.dataset.papanKartu = '1';
             n.textContent = '';
-            var b = document.createElement('button');
-            b.type = 'button';
-            b.className = 'pgm-kartu-chat';
-            b.textContent = 'Buka papan: ' + h[1];
-            b.addEventListener('click', function () { buka(h[2]); });
-            n.appendChild(b);
+            var k = kartu({ id: h[2], nama: h[1] });
+            n.appendChild(k);
+            if (!bacaMeta(h[2])) {
+                // belum ada di perangkat ini (mis. papan dibuat lawan chat): ambil dari server kalau ada
+                metaServer(h[2]).then(function (m) { if (m) isiKartu(k, m); });
+            }
         });
     }
     function pantauChat() {
@@ -1095,8 +1095,14 @@
             ubahJadiKartu(wadah);
         });
     }
+    function segarkanKartu() {
+        document.querySelectorAll('#panel-chat-aktif .pgm-kartu[data-papan], #ruang-messages .pgm-kartu[data-papan]').forEach(function (k) {
+            var m = bacaMeta(k.getAttribute('data-papan'));
+            if (m) isiKartu(k, m);
+        });
+    }
     pantauChat();
-    setInterval(pantauChat, 1000); // ruang grup dibuat ulang saat pindah channel
+    setInterval(function () { pantauChat(); segarkanKartu(); }, 1000); // ruang grup dibuat ulang saat pindah channel
 
     // ---------- sambungan chat pribadi ----------
     function kirimPribadi() {
@@ -1140,7 +1146,7 @@
     // Dipanggil dari menu + di ruang grup: k = { anggotaIds, kirimTeks(teks) }
     function buatDiGrup(k) {
         if (!k || !k.kirimTeks) return Promise.resolve();
-        return mulaiBuat({ jenis: 'grup', peserta: (k.anggotaIds || []).map(String) }).then(function (m) {
+        return mulaiBuat({ jenis: 'grup', serverId: k.serverId ? String(k.serverId) : '', peserta: (k.anggotaIds || []).map(String) }).then(function (m) {
             if (!m) return;
             return Promise.resolve(k.kirimTeks(penandaPesan(m))).catch(function () { }).then(function () { buka(m.id); });
         });
