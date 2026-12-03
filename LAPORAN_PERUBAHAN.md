@@ -67,3 +67,8 @@ Dipindah dari `belum-aktif` dan dipasang ke tombol **+ > Papan gambar** di chat 
 - Tema premium ikut tersimpan di akun (`PUT /api/preferences` dengan id tema).
 - Cek ketersediaan username saat mengetik di onboarding.
 - API tiruan mendukung premium, preferensi tema, dan cek username.
+
+## Tambahan v3h: tanpa API tiruan
+- Dihapus: `dev/` (API tiruan, tes otomatis, README-nya), `assets/js/inti/dev-api.js`, `assets/css/inti/dev-api.css`. Tombol "API" di pojok layar ikut hilang.
+- `assets/js/inti/auth.js` tinggal membawa pintasan opsional untuk uji lokal: `?api=lokal` (backend di `localhost:3000`) dan `?api=hapus`. Hanya aktif di localhost; di alamat lain selalu memakai server asli.
+- Dokumen yang menyebut API tiruan sudah disesuaikan. Catatan di atas yang menyebut API tiruan menjelaskan versi sebelumnya.

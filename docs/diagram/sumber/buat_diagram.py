@@ -32,7 +32,7 @@ fe = [  # urutan = baris; panah ke API pada baris yang sama supaya lurus
     ('f_nav', 'Navigasi dasbor', 'js/navigasi: rel, riwayat, geser (lokal)'),
     ('f_tema', 'Tema dan tampilan', 'assets/js/tema, css/tema (lokal)'),
     ('f_papan', 'Papan gambar', 'assets/js/pesan/papan-gambar.js (lokal)'),
-    ('f_dev', 'Alat uji lokal', 'dev/api-tiruan.mjs, dev-api.js'),
+    ('f_dev', 'Uji lokal (opsional)', '?api=lokal di auth.js (opsional)'),
 ]
 for i, (id, judul, ket) in enumerate(fe):
     a.kotak_baru(id, 60, BARIS(i), 420, 56, ['**' + judul, ket], 'ungu' if id == 'f_dev' else ('abu' if id in ('f_nav', 'f_tema', 'f_papan') else 'biru'))
@@ -135,7 +135,7 @@ baris = [
      ['BARU: GET/POST /api/premium, theme jadi string.', 'Detail di halaman "2. Tema premium".']),
     ('PAPAN GAMBAR', ['assets/js/pesan/papan-gambar.js', 'tombol + > Papan gambar'],
      ['Hanya localStorage + IndexedDB +', 'BroadcastChannel (satu browser)'], 'ungu',
-     ['Frontend sudah siap. Kontrak: docs/PAPAN_GAMBAR_API.md', 'Contoh jalan: dev/api-tiruan.mjs (/api/boards, /ws/board).']),
+     ['Frontend sudah siap. Kontrak: docs/PAPAN_GAMBAR_API.md', 'Endpoint: /api/boards dan /ws/board.']),
     ('Masih lokal, tanpa endpoint', ['Nama panggilan kontak, bisukan chat, arsip semua,', 'Berbintang, riwayat aktivitas grup, centang baca grup'],
      ['Tersimpan di browser (localStorage)'], 'merah',
      ['Backend: pilih mana yang mau disimpan di server.', 'Urutan saran ada di halaman "4. Daftar kerja".']),
@@ -172,7 +172,7 @@ P.kotak_baru('z3', 1210, 130, 450, 520, ['**YANG DIUBAH DI FRONTEND (kecil)'], '
 P.kotak_baru('f1', 1230, 180, 410, 110, ['**Saat login / buka dasbor', 'Panggil GET /api/premium, lalu tulis hasilnya ke', 'ngumpul_premium_<id>. theme.js tidak perlu diubah.'], 'hijau', rata='kiri')
 P.kotak_baru('f2', 1230, 320, 410, 100, ['**premium.js (tombol aktifkan)', 'Ganti penulisan lokal dengan POST /api/premium/activate,', 'lalu segarkan seperti sekarang.'], 'hijau', rata='kiri')
 P.kotak_baru('f3', 1230, 450, 410, 110, ['**setelan-api.js (sinkron tema)', 'Kirim semua id tema, bukan hanya light/dark.', 'Terima balik dari server saat login di perangkat lain.'], 'hijau', rata='kiri')
-P.kotak_baru('f4', 1230, 590, 410, 60, ['**Dev: API tiruan', 'Tambah /api/premium di dev/api-tiruan.mjs.'], 'kuning', rata='kiri')
+P.kotak_baru('f4', 1230, 590, 410, 60, ['**Uji lokal (opsional)', 'Backend sendiri di :3000, buka web dengan ?api=lokal.'], 'kuning', rata='kiri')
 P.panah_baru('n1', 'b1', 'diganti', 'ungu', True)
 P.panah_baru('n3', 'b2', 'dipindah ke server', 'ungu', True)
 P.panah_baru('n4', 'b2', 'diperluas', 'merah')
@@ -191,7 +191,7 @@ P.teks('idt', 60, 905, 1580, 200, [
 # ============================================================== 4. PAPAN GAMBAR
 G = Halaman('3. Papan gambar', 1700, 1080)
 G.teks('jd', 40, 20, 1600, 30, ['**Papan gambar: sekarang dan rencana server'], 24, '#3d3350')
-G.teks('ket', 40, 56, 1620, 50, ['Dibuka dari tombol + > Papan gambar di chat pribadi. Frontend sudah siap dan sudah diuji dengan API tiruan (termasuk lawan chat yang menggambar langsung).',
+G.teks('ket', 40, 56, 1620, 50, ['Dibuka dari tombol + > Papan gambar di chat pribadi. Frontend sudah siap.',
                                    'Backend tinggal membuat endpoint di bawah. Kontrak rinci dan bentuk data ada di docs/PAPAN_GAMBAR_API.md. Selama belum ada, papan tetap jalan lokal.'], 13, '#5d5470')
 G.kotak_baru('z1', 40, 130, 520, 560, ['**SEKARANG (siap server, otomatis lokal bila belum ada)'], 'kawasan', kawasan=True)
 G.kotak_baru('g1', 60, 180, 480, 100, ['**UI papan (papan-gambar.js, 1000+ baris)', 'Kanvas, pena, bentuk, teks, undo/redo, zoom, unduh PNG,', 'kursor orang lain, izin menggambar.'], 'biru', rata='kiri')
@@ -200,7 +200,7 @@ G.kotak_baru('g3', 60, 430, 480, 90, ['**Sinkron antar tab', 'BroadcastChannel (
 G.kotak_baru('g4', 60, 550, 480, 110, ['**Pesan di chat', 'Pesan teks "Papan gambar: <nama> (papan:<id>)"', 'tampil sebagai tombol Buka papan di chat.', 'Tanpa perubahan backend.'], 'kuning', rata='kiri')
 G.kotak_baru('z2', 650, 130, 560, 700, ['**ENDPOINT BARU YANG DIUSULKAN'], 'kawasan', kawasan=True)
 G.kotak_baru('h1', 670, 180, 520, 120, ['**Papan', 'POST /api/boards  { name, background, mode, participants[] }', 'GET /api/boards/:id   PATCH /api/boards/:id', 'DELETE /api/boards/:id'], 'ungu', rata='kiri')
-G.kotak_baru('h2', 670, 330, 520, 120, ['**Goresan', 'GET  /api/boards/:id/strokes?after=<urutan>', 'POST /api/boards/:id/strokes  { id, tool, color, size, points[] }', 'DELETE /api/boards/:id/strokes/:strokeId   POST /api/boards/:id/clear'], 'ungu', rata='kiri')
+G.kotak_baru('h2', 670, 330, 520, 120, ['**Goresan', 'GET  /api/boards/:id/ops?after=<jumlah>', 'POST /api/boards/:id/ops  { op }  (cadangan bila WebSocket putus)', 'Realtime: WS /ws/board?papan=<id>'], 'ungu', rata='kiri')
 G.kotak_baru('h3', 670, 480, 520, 120, ['**Waktu nyata (WebSocket)', 'WS /ws/board?boardId=<id>', 'Server cukup meneruskan pesan JSON ke klien lain:', 'op (disimpan), live, kursor, hadir, pergi, meta'], 'ungu', rata='kiri')
 G.kotak_baru('h4', 670, 630, 520, 180, ['**Izin (mode)', 'berdua: kedua peserta boleh menggambar', 'saya: hanya pembuat, lawan melihat', 'semua: semua anggota (grup)', 'pilihan: hanya userId di akses.ids', 'Server menolak goresan dari yang tidak berizin (403)'], 'ungu', rata='kiri')
 G.kotak_baru('z3', 1300, 130, 360, 700, ['**FRONTEND SETELAH ADA SERVER'], 'kawasan', kawasan=True)
@@ -218,7 +218,7 @@ G.teks('cat', 40, 860, 1600, 160, [
     '**Catatan untuk backend',
     '1. Simpan goresan apa adanya sebagai baris terurut (boardId, urutan, JSON). Bentuk data lengkap ada di docs/PAPAN_GAMBAR_API.md.',
     '2. Muat bertahap lewat parameter after kalau goresan ribuan.',
-    '3. Contoh implementasi kerja ada di dev/api-tiruan.mjs, kira-kira 60 baris. Bisa ditiru langsung.',
+    '3. Rincian bentuk pesan ada di docs/PAPAN_GAMBAR_API.md.',
     '4. Bisa dikerjakan terakhir. Fitur lain tidak bergantung pada papan.'], 12, '#3d3350')
 
 # ============================================================== 5. DAFTAR KERJA

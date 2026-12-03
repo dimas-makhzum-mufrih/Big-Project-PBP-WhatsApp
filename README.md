@@ -14,7 +14,6 @@ Aplikasi chat berbasis web, nanti di-convert ke mobile dan desktop.
 | `pages/auth`, `profile`, `account`, `arsip-berbintang` | Halaman masuk/OTP, profil, akun, arsip dan pesan berbintang |
 | `pages/dashboard/` | Aplikasi utama. `js/` dan `css/` dibagi per fitur: `chat/`, `teman/`, `grup/`, `panggilan/`, `setelan/` |
 | `gen/` | Pembuat CSS tema (`python gen/build_baru.py` menulis `assets/css/tema/tema-baru.css`) |
-| `dev/` | API tiruan untuk uji lokal tanpa server asli (lihat `dev/README.md`) |
 | `docs/` | `PETA_KODE.md`, `arsitektur.drawio` (peta visual), dan panduan tim |
 | `ENDPOINT.md` | Daftar endpoint server |
 | `Dockerfile`, `nginx.conf` | Build dan penyajian. Ubah daftar jalur di Dockerfile bila file dipindah |

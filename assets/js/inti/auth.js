@@ -1,41 +1,21 @@
 const NgumpulAuth = (() => {
-  // Pindah API untuk uji lokal. Hanya berlaku di localhost / 127.0.0.1 dan hanya menerima alamat http lokal.
-  //   ?api=tiruan  -> API tiruan   (node dev/api-tiruan.mjs, port 8787)
+  // Opsional, hanya untuk uji lokal (localhost / 127.0.0.1): pakai backend di laptop sendiri.
   //   ?api=lokal   -> backend lokal (pnpm dev di repo server, port 3000)
-  //   ?api=http://localhost:xxxx/api/  -> alamat lain
   //   ?api=hapus   -> kembali ke server asli
-  // Cara termudah: tombol "API" di pojok layar (assets/js/inti/dev-api.js). Detail: dev/README.md.
-  const PRESET_API = { tiruan: 'http://localhost:8787/api/', lokal: 'http://localhost:3000/api/' };
+  // Di alamat lain (produksi) bagian ini tidak aktif sama sekali.
   const KUNCI_API_LOKAL = 'ngumpul_api_lokal';
+  const API_LOKAL = 'http://localhost:3000/api/';
   const apiLokal = (() => {
     try {
       if (!['localhost', '127.0.0.1'].includes(location.hostname)) return null;
       const q = new URLSearchParams(location.search).get('api');
       if (q === 'hapus') localStorage.removeItem(KUNCI_API_LOKAL);
-      else if (PRESET_API[q]) localStorage.setItem(KUNCI_API_LOKAL, PRESET_API[q]);
-      else if (q) localStorage.setItem(KUNCI_API_LOKAL, q);
-      const v = localStorage.getItem(KUNCI_API_LOKAL);
-      return v && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(v) ? v : null;
+      else if (q === 'lokal') localStorage.setItem(KUNCI_API_LOKAL, API_LOKAL);
+      return localStorage.getItem(KUNCI_API_LOKAL) === API_LOKAL ? API_LOKAL : null;
     } catch {
       return null;
     }
   })();
-  // Tombol pindah API hanya dimuat di localhost, tidak ikut ke produksi.
-  if (['localhost', '127.0.0.1'].includes(location.hostname) && document.currentScript) {
-    const dasar = document.currentScript.src.replace(/auth\.js.*$/, '');
-    window.NgumpulApiDev = { presets: PRESET_API, kunci: KUNCI_API_LOKAL, aktif: apiLokal };
-    const pasang = () => {
-      const l = document.createElement('link');
-      l.rel = 'stylesheet';
-      l.href = dasar + '../../css/inti/dev-api.css';
-      document.head.appendChild(l);
-      const sc = document.createElement('script');
-      sc.src = dasar + 'dev-api.js';
-      document.head.appendChild(sc);
-    };
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pasang);
-    else pasang();
-  }
   const baseUrl = new URL(apiLokal || 'https://api.afadhili.my.id/api/');
   const sessionKey = 'ngumpul_auth';
   const verificationKey = 'ngumpul_verifikasi_email';

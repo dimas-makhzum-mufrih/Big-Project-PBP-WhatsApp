@@ -59,5 +59,5 @@ Dihapus karena terbukti tidak dimuat dan tidak dirujuk berkas lain: `pages/dashb
 ## Rombak struktur folder
 Berkas dipindah ke folder per fungsi (lihat bagian Struktur folder). Semua rujukan di HTML, `Dockerfile`, pemuat dinamis, dan `url()` CSS sudah disesuaikan.
 
-## Uji lokal tanpa server
-`node dev/api-tiruan.mjs`, lalu buka halaman lewat localhost dengan `?api=tiruan`. Detail di `dev/README.md`. Fitur ini hanya aktif di localhost (lihat awal `assets/js/inti/auth.js`).
+## Uji lokal dengan backend sendiri
+Jalankan backend di laptop (`pnpm dev`, port 3000), lalu buka halaman lewat localhost dengan `?api=lokal`. Kembali ke server asli dengan `?api=hapus`. Hanya aktif di localhost (lihat awal `assets/js/inti/auth.js`).

@@ -2,7 +2,7 @@
 
 Frontend sudah siap. Kalau server punya endpoint di bawah, papan otomatis disimpan di server dan disiarkan langsung. Kalau tidak ada (404 atau server mati), papan tetap berjalan lokal seperti sebelumnya. Jadi backend bisa dikerjakan kapan saja tanpa mengubah frontend.
 
-Contoh jalan yang sudah bisa dicoba: `node dev/api-tiruan.mjs` lalu buka chat > tombol + > Papan gambar. Implementasi tiruannya ada di `dev/api-tiruan.mjs` (cari "papan gambar") dan bisa dijadikan contoh. Lina akan ikut menggambar hati beberapa detik setelah papan dibuka.
+Cara mencoba: jalankan backend yang sudah memuat endpoint papan gambar, buka web dengan `?api=lokal`, lalu chat > tombol + > Papan gambar. Tanpa endpoint di server, papan tetap jalan lokal (hanya di perangkat itu).
 
 ## Bentuk data
 Papan (`board`), semua bidang dipakai frontend apa adanya:

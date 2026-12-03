@@ -16,7 +16,7 @@ Draf implementasi backend untuk semua itu ada di berkas `ngumpul-server-perubaha
 2. **Tema premium** (lihat bawah).
 3. Foto grup: belum ada endpoint unggah.
 4. Putuskan hapus akun, 2FA, tautkan Google. Endpoint `auth/link-social`, `auth/update-user`, `profile/username-availability` ada tetapi belum dipanggil UI (kerja penyambung).
-5. **Papan gambar**: kontrak lengkap di `docs/PAPAN_GAMBAR_API.md`. Frontend sudah siap dan sudah diuji dengan API tiruan; otomatis memakai server kalau `/api/boards` ada, kalau tidak tetap lokal.
+5. **Papan gambar**: kontrak lengkap di `docs/PAPAN_GAMBAR_API.md`. Frontend sudah siap; otomatis memakai server kalau `/api/boards` ada, kalau tidak tetap lokal.
 6. Opsional: nama panggilan kontak, bisukan chat, arsip, berbintang.
 
 ## Tema premium, cara kerja sekarang

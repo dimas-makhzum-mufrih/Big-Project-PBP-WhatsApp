@@ -12,7 +12,7 @@ Satu zona = satu folder. Kerjakan zona sendiri supaya tidak bentrok di Git. Mau 
 | Panggilan | `pages/dashboard/js/panggilan/`, `assets/js/panggilan/` | Telepon dan video |
 | Tema | `assets/js/tema/`, `assets/css/tema/` | Semua tema, termasuk `pastel-party.css` |
 | Pesan (bersama) | `assets/js/pesan/`, `assets/css/pesan/` | Balas, emoji, papan gambar |
-| Alat dev | `dev/`, `docs/` | API tiruan, tes, dokumen |
+| Dokumen | `docs/` | dokumen dan diagram |
 
 Titik rawan bentrok: `pages/dashboard/dashboard.html` (satu file untuk semua zona, 1700 baris). Tambah blok HTML di akhir bagian zona sendiri dan commit kecil-kecil. Saran berikutnya: pecah jadi potongan HTML per zona.
 Penanggung jawab: isi `.github/CODEOWNERS`.
