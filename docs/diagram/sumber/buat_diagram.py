@@ -32,7 +32,6 @@ fe = [  # urutan = baris; panah ke API pada baris yang sama supaya lurus
     ('f_nav', 'Navigasi dasbor', 'js/navigasi: rel, riwayat, geser (lokal)'),
     ('f_tema', 'Tema dan tampilan', 'assets/js/tema, css/tema (lokal)'),
     ('f_papan', 'Papan gambar', 'assets/js/pesan/papan-gambar.js (lokal)'),
-    ('f_dev', 'Uji lokal (opsional)', '?api=lokal di auth.js (opsional)'),
 ]
 for i, (id, judul, ket) in enumerate(fe):
     a.kotak_baru(id, 60, BARIS(i), 420, 56, ['**' + judul, ket], 'ungu' if id == 'f_dev' else ('abu' if id in ('f_nav', 'f_tema', 'f_papan') else 'biru'))
@@ -172,7 +171,6 @@ P.kotak_baru('z3', 1210, 130, 450, 520, ['**YANG DIUBAH DI FRONTEND (kecil)'], '
 P.kotak_baru('f1', 1230, 180, 410, 110, ['**Saat login / buka dasbor', 'Panggil GET /api/premium, lalu tulis hasilnya ke', 'ngumpul_premium_<id>. theme.js tidak perlu diubah.'], 'hijau', rata='kiri')
 P.kotak_baru('f2', 1230, 320, 410, 100, ['**premium.js (tombol aktifkan)', 'Ganti penulisan lokal dengan POST /api/premium/activate,', 'lalu segarkan seperti sekarang.'], 'hijau', rata='kiri')
 P.kotak_baru('f3', 1230, 450, 410, 110, ['**setelan-api.js (sinkron tema)', 'Kirim semua id tema, bukan hanya light/dark.', 'Terima balik dari server saat login di perangkat lain.'], 'hijau', rata='kiri')
-P.kotak_baru('f4', 1230, 590, 410, 60, ['**Uji lokal (opsional)', 'Backend sendiri di :3000, buka web dengan ?api=lokal.'], 'kuning', rata='kiri')
 P.panah_baru('n1', 'b1', 'diganti', 'ungu', True)
 P.panah_baru('n3', 'b2', 'dipindah ke server', 'ungu', True)
 P.panah_baru('n4', 'b2', 'diperluas', 'merah')

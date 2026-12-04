@@ -124,7 +124,9 @@ body {
 
 .banner-box {
     width: 100%;
-    height: 160px;
+    aspect-ratio: 2.13 / 1;
+    min-height: 140px;
+    max-height: 230px;
     background: var(--warna-tipis);
     position: relative;
     display: flex;
@@ -642,4 +644,56 @@ body {
     outline: 2px solid var(--warna-utama);
     outline-offset: 2px;
     border-radius: 4px;
+}
+
+/* =====================================================================
+   v3i: tampilan edit profil lebih rapi
+   ===================================================================== */
+.profile-header { position: sticky; top: 0; z-index: 10; }
+.profile-header h2 { letter-spacing: .01em; }
+.btn-save { background: var(--teks-kontras, #fff); color: var(--warna-utama); padding: 9px 20px; box-shadow: 0 1px 3px rgba(0, 0, 0, .15); transition: transform .12s, opacity .2s; }
+.btn-save:hover { background: var(--teks-kontras, #fff); opacity: .92; }
+.btn-save:active { transform: scale(.97); }
+.btn-save:disabled { opacity: .55; cursor: default; }
+
+.media-banner-section { border-radius: 18px; box-shadow: 0 1px 2px rgba(0, 0, 0, .04); padding-bottom: 20px; }
+.banner-box::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, .0) 55%, rgba(0, 0, 0, .18)); pointer-events: none; }
+.btn-banner {
+    position: absolute; right: 12px; bottom: 12px; z-index: 1; display: inline-flex; align-items: center; gap: 7px;
+    height: 36px; padding: 0 14px 0 11px; border-radius: 999px; cursor: pointer;
+    background: rgba(255, 255, 255, .94); color: var(--teks-gelap); font-size: .84rem; font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .22); transition: transform .12s, background .2s;
+}
+.btn-banner:hover { background: #fff; }
+.btn-banner:active { transform: scale(.96); }
+.btn-banner .ikon { width: 16px; height: 16px; color: var(--aksen-teks, var(--warna-utama)); }
+.avatar-box { width: 104px; height: 104px; margin: -52px auto 10px; }
+.avatar-circle { border-width: 5px; box-shadow: 0 4px 14px rgba(0, 0, 0, .16); }
+.avatar-cam { width: 34px; height: 34px; border: 2px solid var(--bg-putih); }
+.avatar-hint-text { font-weight: 600; color: var(--aksen-teks, var(--warna-utama)); }
+.banner-hint { margin: 8px auto 0; max-width: 440px; padding: 0 20px; text-align: center; color: var(--teks-redup); font-size: .8rem; line-height: 1.45; }
+
+.label-baris { display: flex; justify-content: space-between; align-items: baseline; padding-right: 4px; }
+.char-counter { font-size: .75rem; color: var(--teks-redup); font-variant-numeric: tabular-nums; }
+.char-counter.hampir { color: #c2410c; font-weight: 700; }
+.input-card-group { border-radius: 14px; transition: border-color .18s, box-shadow .18s; }
+.input-card-group:focus-within { border-color: var(--warna-utama); box-shadow: 0 0 0 3px color-mix(in srgb, var(--warna-utama) 20%, transparent); }
+.profile-text-input::placeholder { color: var(--teks-redup); opacity: .7; }
+
+.info-list-card { border-radius: 14px; }
+.info-row-item { gap: 14px; justify-content: flex-start; }
+.info-ikon {
+    flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px;
+    background: var(--warna-tipis); color: var(--aksen-teks, var(--warna-utama));
+}
+.info-ikon .ikon { width: 17px; height: 17px; fill: currentColor; stroke: none; }
+.info-row-item .info-row-text { flex: 1; }
+.info-row-item .field-value { overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.info-row-item .info-arrow { margin-left: auto; }
+.info-row-item .social-input-field { margin-top: 4px; }
+
+@media (max-width: 700px) {
+    .profile-content { padding: 16px 12px 32px; }
+    .btn-banner span { display: none; }
+    .btn-banner { width: 38px; padding: 0; justify-content: center; }
 }

@@ -105,10 +105,12 @@
 
     // ------------------------------------------------------------ rel: tab dan Pengaturan
     // Memilih tab saat daftar tersembunyi akan menampilkannya lagi, seperti WhatsApp Web.
+    const setelanTerbuka = () => getComputedStyle(panelSetelan).display !== 'none';
+    // Memilih tab (Chat, Grup, Telepon, Teman) saat Pengaturan terbuka menutup Pengaturan, jadi tab itu langsung terlihat.
     document.querySelectorAll('.rail-nav .tab').forEach(tab => tab.addEventListener('click', () => {
+        if (setelanTerbuka()) tutupSetelan();
         if (terlipat() && !sempit.matches) aturLipat(false);
     }));
-    const setelanTerbuka = () => getComputedStyle(panelSetelan).display !== 'none';
     if (btnSetelan) btnSetelan.addEventListener('click', () => {
         if (setelanTerbuka()) tutupSetelan(); else bukaSetelan();
     });

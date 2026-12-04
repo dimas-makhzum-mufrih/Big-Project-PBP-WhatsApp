@@ -1,22 +1,5 @@
 const NgumpulAuth = (() => {
-  // Opsional, hanya untuk uji lokal (localhost / 127.0.0.1): pakai backend di laptop sendiri.
-  //   ?api=lokal   -> backend lokal (pnpm dev di repo server, port 3000)
-  //   ?api=hapus   -> kembali ke server asli
-  // Di alamat lain (produksi) bagian ini tidak aktif sama sekali.
-  const KUNCI_API_LOKAL = 'ngumpul_api_lokal';
-  const API_LOKAL = 'http://localhost:3000/api/';
-  const apiLokal = (() => {
-    try {
-      if (!['localhost', '127.0.0.1'].includes(location.hostname)) return null;
-      const q = new URLSearchParams(location.search).get('api');
-      if (q === 'hapus') localStorage.removeItem(KUNCI_API_LOKAL);
-      else if (q === 'lokal') localStorage.setItem(KUNCI_API_LOKAL, API_LOKAL);
-      return localStorage.getItem(KUNCI_API_LOKAL) === API_LOKAL ? API_LOKAL : null;
-    } catch {
-      return null;
-    }
-  })();
-  const baseUrl = new URL(apiLokal || 'https://api.afadhili.my.id/api/');
+  const baseUrl = new URL('https://api.afadhili.my.id/api/');
   const sessionKey = 'ngumpul_auth';
   const verificationKey = 'ngumpul_verifikasi_email';
   let pengguna = null;

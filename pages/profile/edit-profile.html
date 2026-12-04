@@ -22,6 +22,9 @@
             <path d="M20 6L9 17l-5-5" />
         </symbol>
         <symbol id="i-user" viewBox="0 0 448 512" data-fa="1"><path fill="currentColor" stroke="none" d="M224 248a120 120 0 1 0 0-240 120 120 0 1 0 0 240m-29.7 56C95.8 304 16 383.8 16 482.3c0 16.4 13.3 29.7 29.7 29.7h356.6c16.4 0 29.7-13.3 29.7-29.7 0-98.5-79.8-178.3-178.3-178.3z"/></symbol>
+        <symbol id="i-at" viewBox="0 0 512 512" data-fa="1"><path fill="currentColor" stroke="none" d="M256 64C150 64 64 150 64 256s86 192 192 192c17.7 0 32 14.3 32 32s-14.3 32-32 32C114.6 512 0 397.4 0 256S114.6 0 256 0s256 114.6 256 256v32c0 53-43 96-96 96-29.3 0-55.6-13.2-73.2-33.9-22.8 21-53.3 33.9-86.8 33.9-70.7 0-128-57.3-128-128s57.3-128 128-128c27.9 0 53.7 8.9 74.7 24.1 5.7-5 13.1-8.1 21.3-8.1 17.7 0 32 14.3 32 32v112c0 17.7 14.3 32 32 32s32-14.3 32-32v-32c0-106-86-192-192-192m64 192a64 64 0 1 0-128 0 64 64 0 1 0 128 0"/></symbol>
+        <symbol id="i-info" viewBox="0 0 448 512" data-fa="1"><path fill="currentColor" stroke="none" d="M288 64c0 17.7-14.3 32-32 32H32C14.3 96 0 81.7 0 64s14.3-32 32-32h224c17.7 0 32 14.3 32 32m0 256c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32h224c17.7 0 32 14.3 32 32M0 192c0-17.7 14.3-32 32-32h384c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32m448 256c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32h384c17.7 0 32 14.3 32 32"/></symbol>
+        <symbol id="i-link" viewBox="0 0 576 512" data-fa="1"><path fill="currentColor" stroke="none" d="M419.5 96c-16.6 0-32.7 4.5-46.8 12.7-15.8-16-34.2-29.4-54.5-39.5 28.2-24 64.1-37.2 101.3-37.2C505.9 32 576 102 576 188.5c0 41.5-16.5 81.3-45.8 110.6l-71.1 71.1C429.8 399.5 390 416 348.5 416 262.1 416 192 346 192 259.5c0-1.5 0-3 .1-4.5.5-17.7 15.2-31.6 32.9-31.1s31.6 15.2 31.1 32.9v2.6c0 51.1 41.4 92.5 92.5 92.5 24.5 0 48-9.7 65.4-27.1l71.1-71.1c17.3-17.3 27.1-40.9 27.1-65.4 0-51.1-41.4-92.5-92.5-92.5zm-144.3 77.3c-1.9-.8-3.8-1.9-5.5-3.1-12.6-6.5-27-10.2-42.1-10.2-24.5 0-48 9.7-65.4 27.1l-71.1 71.1C73.8 275.5 64 299.1 64 323.6c0 51.1 41.4 92.5 92.5 92.5 16.5 0 32.6-4.4 46.7-12.6 15.8 16 34.2 29.4 54.6 39.5-28.2 23.9-64 37.2-101.3 37.2C70.1 480.2 0 410.2 0 323.7c0-41.5 16.5-81.3 45.8-110.6l71.1-71.1c29.3-29.3 69.1-45.8 110.6-45.8 86.6 0 156.5 70.6 156.5 156.9v3.9c-.4 17.7-15.1 31.6-32.8 31.2s-31.6-15.1-31.2-32.8v-2.3c0-33.7-18-63.3-44.8-79.6z"/></symbol>
     </svg>
 
     <div class="profile-container">
@@ -30,7 +33,7 @@
                 <button class="btn-back" id="btn-back-dashboard" aria-label="Kembali"><svg class="ikon">
                         <use href="#i-back" />
                     </svg></button>
-                <h2>Profil</h2>
+                <h2>Edit profil</h2>
             </div>
             <button class="btn-save" id="btn-save-profile">Simpan</button>
         </header>
@@ -40,9 +43,9 @@
                 <!-- Banner & Avatar -->
                 <section class="media-banner-section">
                     <div class="banner-box" id="banner-preview-container">
-                        <label for="input-banner" class="floating-camera-btn"><svg class="ikon">
+                        <label for="input-banner" class="btn-banner"><svg class="ikon">
                                 <use href="#i-camera" />
-                            </svg></label>
+                            </svg><span>Ganti banner</span></label>
                         <input type="file" id="input-banner" accept="image/*" hidden>
                     </div>
                     <div class="avatar-box">
@@ -58,13 +61,17 @@
                         <input type="file" id="input-avatar" accept="image/*" hidden>
                     </div>
                     <div class="avatar-hint-text">Ubah foto profil</div>
+                    <p class="banner-hint">Banner 16:9, ideal 1920 &times; 1080. Di HP yang tampil bagian tengahnya, dan foto profil menutup tengah bawah.</p>
                 </section>
 
                 <!-- Input Nama -->
                 <section class="form-section">
-                    <label class="section-label-title">NAMA</label>
+                    <div class="label-baris">
+                        <label class="section-label-title" for="input-nama-user">NAMA</label>
+                        <span class="char-counter" id="hitung-nama" aria-live="polite">0/60</span>
+                    </div>
                     <div class="input-card-group">
-                        <input type="text" id="input-nama-user" class="profile-text-input" maxlength="60">
+                        <input type="text" id="input-nama-user" class="profile-text-input" maxlength="60" placeholder="Nama yang tampil ke temanmu" autocomplete="name">
                     </div>
                 </section>
 
@@ -73,6 +80,7 @@
                     <label class="section-label-title">INFORMASI PROFIL</label>
                     <div class="info-list-card">
                         <div class="info-row-item" data-field="username">
+                            <span class="info-ikon" aria-hidden="true"><svg class="ikon"><use href="#i-at" /></svg></span>
                             <div class="info-row-text">
                                 <span class="field-title">Username</span>
                                 <span class="field-value" id="val-username">Atur username</span>
@@ -82,6 +90,7 @@
                             </svg>
                         </div>
                         <div class="info-row-item" data-field="bio">
+                            <span class="info-ikon" aria-hidden="true"><svg class="ikon"><use href="#i-info" /></svg></span>
                             <div class="info-row-text">
                                 <span class="field-title">Bio</span>
                                 <span class="field-value" id="val-bio">Tambah bio</span>
@@ -92,6 +101,7 @@
                         </div>
                         <!-- Menu Tautan Media Sosial menuju Layar 3 -->
                         <div class="info-row-item" id="nav-to-social">
+                            <span class="info-ikon" aria-hidden="true"><svg class="ikon"><use href="#i-link" /></svg></span>
                             <div class="info-row-text">
                                 <span class="field-title">Tautan media sosial</span>
                                 <span class="field-value text-muted">Instagram, Facebook, LinkedIn, TikTok</span>

@@ -9,7 +9,11 @@
  *       pengganti dialogDM untuk isi Pengaturan: tampil sebagai halaman, bukan jendela pop-up.
  *       Tanda tangannya sama dengan dialogDM. Mengembalikan { close, element }.
  *
+ * - NgumpulSetelanNav.pindahKe(fitur)  lompat langsung ke bagian lain lewat bilah chip (tanpa Back dulu)
+ *
  * Tombol kembali di header dan tombol Back peramban (lihat navigasi.js) sama-sama memakai kembali().
+ * Bilah chip di bawah header (Premium, Akun, Tema, Chat, ...) dibangun dari baris daftar Pengaturan, jadi
+ * selalu sama dengan isi daftar. Esc menutup halaman teratas.
  * Berkas ini hanya mengurus halaman di dalam Pengaturan. Rel samping, geser, dan riwayat ada di navigasi.js. */
 const NgumpulSetelanNav = (() => {
     const $ = id => document.getElementById(id);
@@ -32,6 +36,71 @@ const NgumpulSetelanNav = (() => {
         ? { el: STATIS[id].el(), judul: STATIS[id].judul }
         : dinamis.get(id);
 
+    // ---- bilah chip: pindah antar bagian tanpa kembali ke daftar ----
+    const nav = document.createElement('nav');
+    nav.className = 'setelan-chip-nav';
+    nav.id = 'setelan-chip-nav';
+    nav.hidden = true;
+    nav.setAttribute('aria-label', 'Bagian Pengaturan');
+    const kepala = panel.querySelector('.settings-panel-header');
+    if (kepala) kepala.after(nav); else panel.prepend(nav);
+    let fiturAktif = null;
+    // baris yang tidak membuka halaman di dalam Pengaturan (pindah ke tab lain atau halaman lain)
+    const KELUAR = ['akun', 'panggilan', 'grup-server'];
+
+    function bangunChip() {
+        nav.textContent = '';
+        daftar.querySelectorAll('.settings-row-item[data-fitur]').forEach(baris => {
+            const label = baris.querySelector('b');
+            if (!label) return;
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'setelan-chip';
+            chip.dataset.bagian = baris.dataset.fitur;
+            if (KELUAR.includes(baris.dataset.fitur)) {
+                chip.classList.add('keluar');
+                chip.title = 'Membuka halaman lain';
+            }
+            const ikon = baris.querySelector('.settings-item-icon svg');
+            if (ikon) chip.append(ikon.cloneNode(true));
+            const teks = document.createElement('span');
+            teks.textContent = label.textContent;
+            chip.append(teks);
+            chip.addEventListener('click', () => pindahKe(chip.dataset.bagian));
+            nav.append(chip);
+        });
+    }
+
+    function segarkanChip() {
+        nav.hidden = tumpukan.length <= 1;
+        nav.querySelectorAll('.setelan-chip').forEach(chip => {
+            const aktif = chip.dataset.bagian === fiturAktif;
+            chip.classList.toggle('aktif', aktif);
+            if (aktif) chip.setAttribute('aria-current', 'page'); else chip.removeAttribute('aria-current');
+        });
+        const aktif = nav.querySelector('.setelan-chip.aktif');
+        if (aktif && !nav.hidden) {
+            const tengah = aktif.offsetLeft - (nav.clientWidth - aktif.offsetWidth) / 2;
+            nav.scrollTo({ left: Math.max(0, tengah), behavior: 'smooth' });
+        }
+    }
+
+    // bagian terakhir yang dibuka lewat baris daftar (halaman di dalamnya tetap dianggap bagian itu)
+    daftar.addEventListener('click', e => {
+        const baris = e.target.closest && e.target.closest('.settings-row-item[data-fitur]');
+        if (baris) fiturAktif = baris.dataset.fitur;
+    }, true);
+
+    function pindahKe(fitur) {
+        if (fitur === fiturAktif && tumpukan.length > 1) return;
+        const baris = daftar.querySelector('.settings-row-item[data-fitur="' + fitur + '"]');
+        if (!baris) return;
+        setel();
+        fiturAktif = fitur;
+        baris.click();
+        segarkanChip();
+    }
+
     function tampil() {
         const atas = tumpukan[tumpukan.length - 1];
         const data = dataHalaman(atas);
@@ -45,6 +114,9 @@ const NgumpulSetelanNav = (() => {
         panel.dataset.halaman = atas;
         panel.dataset.kedalaman = String(tumpukan.length - 1);
         panel.scrollTop = 0;
+        data.el.scrollTop = 0;
+        if (atas === 'daftar') fiturAktif = null;
+        segarkanChip();
         document.dispatchEvent(new CustomEvent('ngumpul:setelan-halaman', { detail: { id: atas, kedalaman: tumpukan.length - 1 } }));
     }
 
@@ -139,5 +211,16 @@ const NgumpulSetelanNav = (() => {
         return api;
     };
 
-    return { buka, kembali, setel, tutupDari, kedalaman: () => tumpukan.length - 1, halamanAtas: () => tumpukan[tumpukan.length - 1] };
+    bangunChip();
+
+    document.addEventListener('keydown', e => {
+        if (e.key !== 'Escape' || e.defaultPrevented) return;
+        if (getComputedStyle(panel).display === 'none') return;
+        if (document.querySelector('dialog[open], .plus-overlay, .crop-overlay:not([hidden])')) return;
+        if (/^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '') && e.target.value) return;
+        e.preventDefault();
+        if (!kembali() && typeof tutupSetelan === 'function') tutupSetelan();
+    });
+
+    return { buka, kembali, setel, pindahKe, tutupDari, kedalaman: () => tumpukan.length - 1, halamanAtas: () => tumpukan[tumpukan.length - 1] };
 })();

@@ -70,5 +70,14 @@ Dipindah dari `belum-aktif` dan dipasang ke tombol **+ > Papan gambar** di chat 
 
 ## Tambahan v3h: tanpa API tiruan
 - Dihapus: `dev/` (API tiruan, tes otomatis, README-nya), `assets/js/inti/dev-api.js`, `assets/css/inti/dev-api.css`. Tombol "API" di pojok layar ikut hilang.
-- `assets/js/inti/auth.js` tinggal membawa pintasan opsional untuk uji lokal: `?api=lokal` (backend di `localhost:3000`) dan `?api=hapus`. Hanya aktif di localhost; di alamat lain selalu memakai server asli.
+- `assets/js/inti/auth.js` tidak lagi punya pintasan API lokal (`?api=lokal` dan `?api=hapus` dihapus di v3i). Web selalu memakai server asli.
 - Dokumen yang menyebut API tiruan sudah disesuaikan. Catatan di atas yang menyebut API tiruan menjelaskan versi sebelumnya.
+
+## Tambahan v3i: Pengaturan, tema, profil
+- Pengaturan: bilah chip di bawah header (Premium, Akun, Tema & tampilan, Chat, Notifikasi, Privasi, Penyimpanan, Bantuan, dan seterusnya) untuk pindah bagian tanpa kembali ke daftar. Chip bergaris putus-putus membuka halaman lain (Akun, Panggilan, Grup & server). Esc menutup halaman teratas, lalu Pengaturan. Setiap halaman dibuka dari posisi paling atas.
+- Perbaikan bug: saat Pengaturan terbuka, menekan tab Chat atau Grup di rel tidak menutup Pengaturan. Sekarang semua tab menutupnya.
+- Tema & tampilan: kartu "Tema aktif" (pratinjau, nama, pack, pintasan Terang/Gelap), dua tab (Tema dan Tampilan), dan kolom cari tema atau pack. Tab Tampilan memuat preferensi perangkat dan tingkat hiasan.
+- Transisi ganti tema pack Andromeda: lompatan hiperspace (garis bintang, pusaran galaksi berwarna tema, gelombang kejut). Event Horizon kebalikannya, tersedot ke tengah. Isi aplikasi tiba dengan efek cahaya dan fokus.
+- Pastel Party: ombak pembuka sekarang menutupi seluruh layar sampai tepi bawah, bertahan sebentar, lalu keluar lewat atas dengan tepi bawah bergelombang.
+- Banner profil: tampil dengan rasio sekitar 2,13:1 (tinggi 140 sampai 230 px), bingkai potong 16:9 (1280 x 720) dengan panduan area aman dan tempat foto profil. Kualitas JPEG diturunkan bertahap agar muat batas 512 KB server.
+- Edit profil: header, tombol "Ganti banner", petunjuk ukuran, penghitung huruf nama, baris informasi dengan ikon.

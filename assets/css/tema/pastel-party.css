@@ -76,8 +76,8 @@ html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .tab.aktif { color: #d
 html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .chat-bubble { border-radius: 22px; }
 html[data-theme="pastelparty"]:not([data-hiasan="polos"])::after {
     content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 120vh; z-index: 2147483000; pointer-events: none;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 30' preserveAspectRatio='none'%3E%3Cpath d='M0 15C20 0 40 0 60 15S100 30 120 15V30H0Z' fill='%23ffd9ea'/%3E%3Cpath d='M0 15C20 0 40 0 60 15S100 30 120 15' fill='none' stroke='%238f7fb8' stroke-width='2.6'/%3E%3C/svg%3E") 0 0/240px 40px repeat-x, linear-gradient(180deg, #ffd9ea 0%, #e6d8ff 55%, #cfe6ff 100%) 0 39px/100% 100% no-repeat;
-    transform: translateY(100%); opacity: .8; animation: pp-ombak-naik 1.9s cubic-bezier(.45, .05, .35, 1) both;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 30' preserveAspectRatio='none'%3E%3Cpath d='M0 15C20 0 40 0 60 15S100 30 120 15V30H0Z' fill='%23ffd9ea'/%3E%3Cpath d='M0 15C20 0 40 0 60 15S100 30 120 15' fill='none' stroke='%238f7fb8' stroke-width='2.6'/%3E%3C/svg%3E") 0 0/240px 40px repeat-x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 30' preserveAspectRatio='none'%3E%3Cpath d='M0 0H120V15C100 30 80 30 60 15S20 0 0 15Z' fill='%23cfe6ff'/%3E%3Cpath d='M0 15C20 0 40 0 60 15S100 30 120 15' fill='none' stroke='%238f7fb8' stroke-width='2.6'/%3E%3C/svg%3E") 0 100%/240px 40px repeat-x, linear-gradient(180deg, #ffd9ea 0%, #e6d8ff 55%, #cfe6ff 100%) 0 39px/100% calc(100% - 39px - 20px) no-repeat;
+    transform: translateY(100%); opacity: .8; animation: pp-ombak-naik 2.1s linear both;
 }
 html[data-theme="pastelparty"]:not([data-hiasan="polos"])::before {
     content: ""; position: fixed; inset: 0; z-index: 2147483001; pointer-events: none;
@@ -85,7 +85,15 @@ html[data-theme="pastelparty"]:not([data-hiasan="polos"])::before {
                 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='16' fill='%23c2efdc' fill-opacity='.75' stroke='%238f7fb8' stroke-width='2.4'/%3E%3Cpath d='M12 15a9 9 0 0 1 7-5' stroke='%23fff' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") 70% 110%/38px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='16' fill='%23ffe48a' fill-opacity='.75' stroke='%238f7fb8' stroke-width='2.4'/%3E%3Cpath d='M12 15a9 9 0 0 1 7-5' stroke='%23fff' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") 88% 110%/44px no-repeat;
     animation: pp-gelembung-naik 2.4s ease-out both;
 }
-@keyframes pp-ombak-naik { 0% { transform: translateY(100%); } 55% { transform: translateY(-5%); opacity: .8; } 100% { transform: translateY(-110%); opacity: 0; } }
+/* Ombak naik menutupi seluruh layar sampai tepi bawah (translateY 44px supaya ombak bawahnya di luar layar), sebentar bertahan, lalu terangkat keluar lewat atas.
+   Dulu puncaknya -5% sehingga sekitar 6% layar bawah tidak tertutup dan terlihat terpotong. */
+@keyframes pp-ombak-naik {
+    0% { transform: translateY(100%); opacity: .94; animation-timing-function: cubic-bezier(.4, .1, .3, 1); }
+    44% { transform: translateY(44px); opacity: .94; }
+    54% { transform: translateY(44px); opacity: .94; animation-timing-function: cubic-bezier(.55, 0, .45, 1); }
+    96% { transform: translateY(-112%); opacity: .94; }
+    100% { transform: translateY(-112%); opacity: 0; }
+}
 @keyframes pp-gelembung-naik { 0% { transform: translateY(0); opacity: 1; } 80% { opacity: 1; } 100% { transform: translateY(-125vh); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { html[data-theme="pastelparty"]::before, html[data-theme="pastelparty"]::after { display: none; } }
 html[data-theme="pastelparty"]:not([data-hiasan="polos"]) .ruang-channel::after{

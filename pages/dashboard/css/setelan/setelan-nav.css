@@ -1,0 +1,85 @@
+/* Navigasi di dalam Pengaturan: bilah chip antar bagian + tampilan baru halaman Tema & tampilan.
+   Dipakai bersama setelan-nav.js (chip) dan tema-tab.js (hero, tab, pencarian). */
+
+/* ---------- bilah chip antar bagian ---------- */
+.setelan-chip-nav {
+    flex: none; display: flex; gap: 8px; align-items: center;
+    padding: 10px 16px; overflow-x: auto; scrollbar-width: none;
+    background: var(--bg-putih); border-bottom: 1px solid var(--border-warna);
+    scroll-snap-type: x proximity;
+}
+.setelan-chip-nav[hidden] { display: none; }
+.setelan-chip-nav::-webkit-scrollbar { display: none; }
+.setelan-chip {
+    flex: none; display: inline-flex; align-items: center; gap: 7px; scroll-snap-align: center;
+    height: 36px; padding: 0 14px 0 11px; border: 1px solid var(--border-warna); border-radius: 999px;
+    background: var(--bg-putih); color: var(--teks-redup); font: inherit; font-size: .84rem; font-weight: 600;
+    cursor: pointer; white-space: nowrap; transition: background .18s, color .18s, border-color .18s, transform .12s;
+}
+.setelan-chip .ikon { width: 16px; height: 16px; }
+.setelan-chip:hover { color: var(--teks-gelap); border-color: var(--warna-utama); }
+.setelan-chip:active { transform: scale(.96); }
+.setelan-chip.aktif { background: var(--warna-utama); border-color: var(--warna-utama); color: var(--teks-kontras, #fff); }
+.setelan-chip.keluar { border-style: dashed; }
+.setelan-chip.keluar::after { content: "\2197"; font-size: .8rem; opacity: .7; }
+.setelan-chip:focus-visible { outline: 2px solid var(--warna-utama); outline-offset: 2px; }
+
+/* ---------- Tema & tampilan: hero tema aktif ---------- */
+.tema-hero {
+    max-width: 640px; margin: 0 auto 14px; display: flex; align-items: center; gap: 16px;
+    padding: 16px; background: var(--bg-putih); border: 1px solid var(--border-warna); border-radius: 18px;
+}
+.tema-hero-pratinjau { flex: none; width: 96px; height: 76px; border-radius: 12px; overflow: hidden; position: relative; }
+.tema-hero-pratinjau .theme-preview { width: 100%; height: 100%; margin: 0; }
+.tema-hero-teks { min-width: 0; flex: 1; display: grid; gap: 3px; }
+.tema-hero-label { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--teks-redup); }
+.tema-hero-nama { font-size: 1.15rem; font-weight: 700; color: var(--teks-gelap); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tema-hero-pack { font-size: .85rem; color: var(--teks-redup); }
+.tema-hero-aksi { flex: none; display: grid; gap: 6px; }
+.tema-hero-aksi button {
+    height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--border-warna);
+    background: var(--bg-putih); color: var(--teks-gelap); font: inherit; font-size: .8rem; font-weight: 600; cursor: pointer;
+}
+.tema-hero-aksi button:hover { border-color: var(--warna-utama); color: var(--aksen-teks); }
+.tema-hero-aksi button[aria-pressed="true"] { background: var(--warna-tipis); border-color: var(--warna-utama); color: var(--aksen-teks); }
+
+/* ---------- tab Tema / Tampilan ---------- */
+.tema-tab {
+    position: sticky; top: -28px; z-index: 5; max-width: 640px; margin: 0 auto 14px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px;
+    background: var(--bg-abu-input, #eef0f3); border-radius: 14px;
+    box-shadow: 0 6px 12px -8px rgba(0, 0, 0, .25);
+}
+.tema-tab button {
+    height: 40px; border: 0; border-radius: 11px; background: transparent; color: var(--teks-redup);
+    font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; transition: background .18s, color .18s;
+}
+.tema-tab button[aria-selected="true"] { background: var(--bg-putih); color: var(--aksen-teks); box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+.tema-tab button:focus-visible { outline: 2px solid var(--warna-utama); outline-offset: 2px; }
+.tema-pane[hidden] { display: none; }
+.tema-pane { animation: tema-pane-masuk .22s ease-out; }
+@keyframes tema-pane-masuk { from { opacity: 0; transform: translateY(6px); } }
+
+/* ---------- pencarian tema ---------- */
+.tema-cari { position: relative; max-width: 640px; margin: 0 auto 10px; }
+.tema-cari input {
+    width: 100%; height: 42px; padding: 0 14px 0 40px; border-radius: 12px; border: 1px solid var(--border-warna);
+    background: var(--bg-putih); color: var(--teks-gelap); font: inherit; font-size: .92rem;
+}
+.tema-cari input:focus { outline: 2px solid var(--warna-utama); outline-offset: 1px; }
+.tema-cari .ikon { position: absolute; left: 13px; top: 50%; width: 16px; height: 16px; margin-top: -8px; color: var(--teks-redup); pointer-events: none; }
+.tema-kosong { max-width: 640px; margin: 18px auto; text-align: center; color: var(--teks-redup); font-size: .9rem; }
+[data-cari-sembunyi] { display: none !important; }
+
+/* tab Tampilan: kartu preferensi dibuat selebar halaman */
+.tema-pane[data-pane="tampilan"] > * { max-width: 640px; margin-left: auto; margin-right: auto; }
+.tema-pane[data-pane="tampilan"] .sky-cycle { margin-top: 0; margin-bottom: 14px; }
+
+@media (max-width: 700px) {
+    .setelan-chip-nav { padding: 8px 12px; }
+    .tema-tab { top: -20px; }
+    .tema-hero { padding: 12px; gap: 12px; }
+    .tema-hero-pratinjau { width: 76px; height: 62px; }
+    .tema-hero-aksi { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .tema-pane { animation: none; } }

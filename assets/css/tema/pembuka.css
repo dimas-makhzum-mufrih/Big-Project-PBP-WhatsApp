@@ -23,14 +23,63 @@ html[data-theme="keplerazure"] .tema-pembuka > i:nth-child(2) { inset: 0 0 auto 
 @keyframes pb-holo { 0% { opacity: 0 } 25% { opacity: 1 } 100% { opacity: 0 } }
 @keyframes pb-pindai { to { transform: translateY(110vh) } }
 
-/* ---- pack Cosmos (Andromeda, Nebula, dst): lompatan warp bintang ---- */
-html[data-pack="cosmos"]:not([data-theme="keplerazure"]) .tema-pembuka > i:nth-child(1) {
-    background: radial-gradient(circle, transparent 0 8%, rgba(255, 255, 255, .0) 9%),
-        repeating-conic-gradient(from 0deg at 50% 50%, rgba(255, 255, 255, .8) 0 .4deg, transparent .4deg 6deg);
-    -webkit-mask: radial-gradient(circle, transparent 5%, #000 40%, transparent 75%); mask: radial-gradient(circle, transparent 5%, #000 40%, transparent 75%);
-    animation: pb-warp var(--pb-d) ease-in both
+/* ---- pack Andromeda (Proxima Terra, Event Horizon, Nebula, dst; Kepler Azure punya sendiri di atas) ----
+   Lompatan hiperspace: layar menggelap, garis bintang melesat dari tengah, pusaran galaksi berputar dengan
+   warna tema, gelombang kejut melebar, lalu cahaya putih memudar. Event Horizon kebalikannya: semuanya tersedot ke tengah. */
+html[data-pack="cosmos"]:not([data-theme="keplerazure"]) .tema-pembuka { --pb-d: 1.35s; --pb-aksen: var(--warna-utama, #8b7bff) }
+html[data-pack="cosmos"]:not([data-theme="keplerazure"]) .tema-pembuka::before {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 50%, transparent 18%, rgba(2, 3, 14, .78) 78%);
+    animation: pb-gelap var(--pb-d) ease-in-out both
 }
-@keyframes pb-warp { 0% { opacity: 0; transform: scale(.3) rotate(0) } 40% { opacity: .9 } 100% { opacity: 0; transform: scale(2.6) rotate(25deg) } }
+/* garis bintang, lapis dekat dan lapis jauh berputar berlawanan */
+html[data-pack="cosmos"]:not([data-theme="keplerazure"]) .tema-pembuka > i:nth-child(1) {
+    background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(255, 255, 255, .95) 0 .35deg, transparent .35deg 5.2deg);
+    -webkit-mask: radial-gradient(circle, transparent 6%, #000 34%, transparent 72%); mask: radial-gradient(circle, transparent 6%, #000 34%, transparent 72%);
+    animation: pb-warp var(--pb-d) cubic-bezier(.5, 0, .9, .5) both
+}
+html[data-pack="cosmos"]:not([data-theme="keplerazure"]) .tema-pembuka > i:nth-child(2) {
+    background: repeating-conic-gradient(from 2deg at 50% 50%, color-mix(in srgb, var(--pb-aksen) 70%, #fff) 0 .22deg, transparent .22deg 3.1deg);
+    -webkit-mask: radial-gradient(circle, transparent 10%, #000 40%, transparent 78%); mask: radial-gradient(circle, transparent 10%, #000 40%, transparent 78%);
+    animation: pb-warp-jauh var(--pb-d) cubic-bezier(.5, 0, .9, .5) both
+}
+/* pusaran galaksi */
+html[data-pack="cosmos"]:not([data-theme="keplerazure"]) .tema-pembuka > i:nth-child(3) {
+    inset: -20%;
+    background:
+        radial-gradient(circle, rgba(255, 255, 255, .85) 0 3%, transparent 14%),
+        conic-gradient(from 0deg at 50% 50%, transparent 0 8%, color-mix(in srgb, var(--pb-aksen) 80%, transparent) 20%, transparent 36%,
+            color-mix(in srgb, var(--pb-aksen) 45%, #ff9de2) 52%, transparent 68%, color-mix(in srgb, var(--pb-aksen) 70%, transparent) 84%, transparent 100%);
+    -webkit-mask: radial-gradient(circle, #000 0 12%, rgba(0, 0, 0, .65) 34%, transparent 66%); mask: radial-gradient(circle, #000 0 12%, rgba(0, 0, 0, .65) 34%, transparent 66%);
+    filter: blur(14px) saturate(1.3); mix-blend-mode: screen;
+    animation: pb-pusaran var(--pb-d) ease-out both
+}
+/* gelombang kejut + inti cahaya */
+html[data-pack="cosmos"]:not([data-theme="keplerazure"]) .tema-pembuka > i:nth-child(4) {
+    inset: auto; left: 50%; top: 50%; width: 26vmax; height: 26vmax; margin: -13vmax 0 0 -13vmax; border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, .85);
+    box-shadow: 0 0 50px 6px color-mix(in srgb, var(--pb-aksen) 75%, transparent), inset 0 0 40px color-mix(in srgb, var(--pb-aksen) 55%, transparent);
+    animation: pb-gelombang var(--pb-d) cubic-bezier(.2, .7, .3, 1) both
+}
+@keyframes pb-gelap { 0% { opacity: 0 } 25% { opacity: 1 } 70% { opacity: .85 } 100% { opacity: 0 } }
+@keyframes pb-warp { 0% { opacity: 0; transform: scale(.25) rotate(0) } 30% { opacity: 1 } 78% { opacity: .85 } 100% { opacity: 0; transform: scale(3.4) rotate(14deg) } }
+@keyframes pb-warp-jauh { 0% { opacity: 0; transform: scale(.15) rotate(0) } 35% { opacity: .9 } 100% { opacity: 0; transform: scale(2.6) rotate(-22deg) } }
+@keyframes pb-pusaran { 0% { opacity: 0; transform: scale(.35) rotate(0) } 28% { opacity: 1 } 100% { opacity: 0; transform: scale(1.7) rotate(150deg) } }
+@keyframes pb-gelombang { 0% { opacity: 0; transform: scale(.05) } 12% { opacity: 1 } 100% { opacity: 0; transform: scale(2.6) } }
+
+/* Event Horizon: tersedot ke lubang hitam */
+html[data-pack="cosmos"][data-theme="eventhorizon"] .tema-pembuka > i:nth-child(1) { animation-name: pb-sedot; animation-timing-function: cubic-bezier(.6, 0, .4, 1) }
+html[data-pack="cosmos"][data-theme="eventhorizon"] .tema-pembuka > i:nth-child(2) { animation-name: pb-sedot-jauh; animation-timing-function: cubic-bezier(.6, 0, .4, 1) }
+html[data-pack="cosmos"][data-theme="eventhorizon"] .tema-pembuka > i:nth-child(3) { animation-name: pb-pusaran-balik }
+html[data-pack="cosmos"][data-theme="eventhorizon"] .tema-pembuka > i:nth-child(4) { animation-name: pb-gelombang-balik; border-color: rgba(255, 120, 90, .9) }
+@keyframes pb-sedot { 0% { opacity: 0; transform: scale(3.4) rotate(14deg) } 30% { opacity: 1 } 100% { opacity: 0; transform: scale(.2) rotate(0) } }
+@keyframes pb-sedot-jauh { 0% { opacity: 0; transform: scale(2.6) rotate(-22deg) } 35% { opacity: .9 } 100% { opacity: 0; transform: scale(.15) rotate(0) } }
+@keyframes pb-pusaran-balik { 0% { opacity: 0; transform: scale(1.7) rotate(-150deg) } 40% { opacity: 1 } 100% { opacity: 0; transform: scale(.3) rotate(0) } }
+@keyframes pb-gelombang-balik { 0% { opacity: 0; transform: scale(2.6) } 30% { opacity: 1 } 100% { opacity: 0; transform: scale(.05) } }
+
+/* isi aplikasi "tiba" dari lompatan: terang dan sedikit kabur, lalu jernih */
+html[data-pack="cosmos"]:not([data-theme="keplerazure"]).tema-ganti .dashboard-container { animation: pb-tiba .7s ease-out both }
+@keyframes pb-tiba { 0% { opacity: .35; filter: blur(7px) brightness(1.8) saturate(1.4) } 100% { opacity: 1; filter: none } }
 
 /* ---- pack Retro (Terminal, Gameboy, Synthwave): kedip layar menyala ---- */
 html[data-pack="retro"] .tema-pembuka > i:nth-child(1) { background: repeating-linear-gradient(0deg, color-mix(in srgb, var(--warna-utama, #3f3) 40%, transparent) 0 2px, transparent 2px 5px); animation: pb-kedip .8s steps(8, end) both }
