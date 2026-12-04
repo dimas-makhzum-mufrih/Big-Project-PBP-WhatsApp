@@ -133,6 +133,6 @@
     dialog.addEventListener('close', () => { versi++; });
     dialog.querySelector('.account-detail-close').onclick = () => { if (!sibuk) dialog.close(); };
     document.getElementById('btn-back-to-dashboard').onclick = () => {
-        location.href = '../dashboard/dashboard.html#settings';
+        location.replace('../dashboard/dashboard.html#settings');
     };
 })();

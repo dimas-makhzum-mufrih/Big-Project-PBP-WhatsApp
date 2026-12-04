@@ -350,8 +350,13 @@
             var d = document.createElement("div");
             d.className = "tema-pembuka"; d.setAttribute("aria-hidden", "true");
             d.innerHTML = "<i></i><i></i><i></i><i></i>";
-            setTimeout(function () { document.body.appendChild(d); }, 70); // beri waktu css termuat
-            setTimeout(function () { d.remove(); }, 1600);
+            // Pasang lapisan SEKETIKA (di frame yang sama dengan pergantian tema) kalau CSS-nya sudah siap.
+            // Kalau belum (pertama kali), tunggu CSS selesai dimuat supaya animasi tidak mulai dari tengah.
+            var tautan = document.getElementById("pembuka-css");
+            var pasang = function () { if (!d.isConnected) document.body.appendChild(d); };
+            if (!tautan || tautan.sheet) pasang();
+            else { tautan.addEventListener("load", pasang, { once: true }); setTimeout(pasang, 900); }
+            setTimeout(function () { d.remove(); }, 2400);
         } catch (e) { }
     }
     function transisiGanti() {
@@ -430,6 +435,11 @@
     // Sinkron antar tab
     window.addEventListener("storage", function (e) {
         if (e.key && (e.key.indexOf(KEY_TEMA) === 0 || e.key === KEY_SKY || e.key === KEY_GERAK || e.key === KEY_HIASAN || e.key === KEY_GH || e.key.indexOf("ngumpul_pref_") === 0)) apply();
+    });
+
+    // CSS pembuka dimuat lebih awal di dashboard, supaya animasi ganti tema langsung jalan
+    document.addEventListener("DOMContentLoaded", function () {
+        try { if (document.querySelector(".dashboard-container")) muatCss("pembuka"); } catch (e) { }
     });
 
     // API untuk halaman lain

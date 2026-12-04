@@ -179,8 +179,13 @@ if (btnKembaliKeChat) {
 }
 
 // ===== Buka otomatis jika URL menggunakan #settings =====
+// Tautan #settings (dipakai halaman Edit profil / Akun untuk kembali ke sini) hanya dipakai SEKALI sebagai pintu masuk.
+// Hash langsung dibuang dari alamat; kalau dibiarkan, entri riwayat lama tetap membawa #settings dan setiap kali
+// peramban mundur ke entri itu Pengaturan terbuka lagi, jadi tidak bisa ditutup lewat tab Chat/Grup/dsb.
 function bukaSetelanDariTautan() {
-    if (location.hash === '#settings') bukaSetelan();
+    if (location.hash !== '#settings') return;
+    history.replaceState(history.state, '', location.pathname + location.search);
+    bukaSetelan();
 }
 bukaSetelanDariTautan();
 window.addEventListener('hashchange', bukaSetelanDariTautan);

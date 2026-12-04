@@ -101,18 +101,13 @@ window.NgumpulPreferensi = (() => {
     setting('chat', async () => {
         const { preferences: data } = await api('preferences');
         halamanSetelan('Chat', buatFormDM(
-            select('Tema dasar', 'theme', { system: 'Ikuti perangkat', light: 'Terang', dark: 'Gelap' }, data.theme),
             select('Ukuran teks pesan', 'textSize', { small: 'Kecil', medium: 'Sedang', large: 'Besar' }, data.textSize),
             select('Urutan chat', 'chatListSort', { recent: 'Terbaru', unread: 'Belum dibaca', name: 'Nama' }, data.chatListSort),
             select('Tampilkan chat', 'chatListFilter', { all: 'Semua', unread: 'Belum dibaca', favorites: 'Favorit' },
                 ['unread', 'favorites'].includes(data.chatListFilter) ? data.chatListFilter : 'all')
         ), 'Simpan', async form => {
-            const body = Object.fromEntries(['theme', 'textSize', 'chatListSort', 'chatListFilter'].map(key => [key, value(form, key)]));
+            const body = Object.fromEntries(['textSize', 'chatListSort', 'chatListFilter'].map(key => [key, value(form, key)]));
             await save(body);
-            applyingTheme = true;
-            try { NgumpulTheme.setTheme(body.theme === 'system' ? (systemTheme.matches ? 'dark' : 'light') : body.theme); }
-            finally { applyingTheme = false; }
-            localTheme = NgumpulTheme.getTheme();
             notify('Pengaturan chat disimpan.');
         });
     });
@@ -120,10 +115,20 @@ window.NgumpulPreferensi = (() => {
     setting('panggilan', () => { tutupSetelan(); pilihTabDashboard('telepon'); });
     setting('grup-server', () => { tutupSetelan(); pilihTabDashboard('grup'); $('menu-grup-gabung').click(); });
     setting('bantuan', () => {
+        const topik = (judul, isi) => {
+            const d = el('details');
+            d.className = 'bantuan-topik';
+            d.append(el('summary', judul), el('p', isi));
+            return d;
+        };
         halamanSetelan('Bantuan', buatFormDM(
-            el('p', 'Buka Teman untuk mencari username atau menerima permintaan pertemanan.'),
-            el('p', 'Buka Grup untuk menggunakan channel teks dan ruang suara.'),
-            el('p', 'Untuk keamanan akun, buka Pengaturan lalu pilih Akun.')
+            topik('Cara menambah teman', 'Buka tab Teman, cari username lawan bicara, lalu kirim permintaan pertemanan. Permintaan masuk juga diterima di tab yang sama.'),
+            topik('Grup, channel, dan ruang suara', 'Buka tab Grup untuk membuat atau bergabung ke grup. Di dalamnya ada channel teks dan ruang suara.'),
+            topik('Mengganti tema dan tampilan', 'Pengaturan > Tema & tampilan. Tema premium dibuka lewat Pengaturan > Premium. Pilihan tema tersimpan di akunmu.'),
+            topik('Papan gambar, polling, dan lokasi', 'Tekan tombol + di kolom pesan untuk membuat papan gambar bersama, polling, atau membagikan lokasi.'),
+            topik('Melihat dan mengelola penyimpanan', 'Pengaturan > Penyimpanan & data menampilkan ukuran foto, video, dan pesanmu, plus tombol cadangan dan pemulihan.'),
+            topik('Keamanan akun', 'Pengaturan > Akun untuk mengubah sandi dan mengelola perangkat yang sedang masuk.'),
+            topik('Pintasan keyboard', 'Esc menutup halaman Pengaturan yang sedang terbuka. Chip di atas halaman Pengaturan mempercepat pindah antar bagian.')
         ));
     });
 
@@ -167,7 +172,8 @@ window.NgumpulPreferensi = (() => {
         const file = fieldDM('Pilih cadangan JSON', { name: 'backup', type: 'file', accept: '.json,application/json', required: true });
         const status = el('p');
         status.setAttribute('role', 'status');
-        halamanSetelan('Penyimpanan & cadangan', buatFormDM(
+        halamanSetelan('Penyimpanan & data', buatFormDM(
+            window.NgumpulStatistikPenyimpanan ? NgumpulStatistikPenyimpanan.buat() : el('span'),
             tombolDM('Unduh cadangan', async button => {
                 button.disabled = true;
                 try {

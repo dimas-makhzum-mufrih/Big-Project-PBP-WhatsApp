@@ -67,7 +67,7 @@ function adaGambar(v) { return typeof v === 'string' && /^(https?:\/\/|data:imag
     if (btnBack) {
         btnBack.addEventListener('click', () => {
             hapusDraft();
-            window.location.href = '../dashboard/dashboard.html#settings';
+            window.location.replace('../dashboard/dashboard.html#settings');
         });
     }
 

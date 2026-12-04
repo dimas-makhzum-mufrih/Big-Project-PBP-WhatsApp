@@ -81,3 +81,10 @@ Dipindah dari `belum-aktif` dan dipasang ke tombol **+ > Papan gambar** di chat 
 - Pastel Party: ombak pembuka sekarang menutupi seluruh layar sampai tepi bawah, bertahan sebentar, lalu keluar lewat atas dengan tepi bawah bergelombang.
 - Banner profil: tampil dengan rasio sekitar 2,13:1 (tinggi 140 sampai 230 px), bingkai potong 16:9 (1280 x 720) dengan panduan area aman dan tempat foto profil. Kualitas JPEG diturunkan bertahap agar muat batas 512 KB server.
 - Edit profil: header, tombol "Ganti banner", petunjuk ukuran, penghitung huruf nama, baris informasi dengan ikon.
+
+## Tambahan v3j
+- Perbaikan Pengaturan yang tidak mau tertutup: tautan `#settings` (dipakai Edit profil dan Akun untuk kembali ke dashboard) sekarang hanya jadi pintu masuk sekali pakai dan hash langsung dibuang dari alamat (`setelan.js`). Sebelumnya entri riwayat lama tetap membawa `#settings`, sehingga setiap kali riwayat mundur Pengaturan terbuka lagi dan tab Chat/Grup/Telepon seolah tidak berfungsi. Tombol kembali di Edit profil dan Akun memakai `location.replace` supaya riwayat tidak menumpuk.
+- Transisi ganti tema tidak lagi telat: `pembuka.css` dimuat lebih awal di dashboard dan lapisan animasi dipasang seketika (sebelumnya menunggu jeda 70 ms dan unduhan CSS saat pertama kali).
+- Penyimpanan & data: kartu statistik penggunaan (total, rincian foto/video/pesan suara/dokumen/pesan teks, percakapan terbesar, pemakaian peramban). Dihitung di peramban dari `GET /api/backup` dan `GET /api/attachments`, tanpa endpoint baru (`js/setelan/penyimpanan-statistik.js`).
+- Halaman Chat: pilihan "Tema dasar" dihapus karena menimpa tema premium saat menyimpan; tema diatur di Tema & tampilan.
+- Bantuan: berisi topik lipat yang lebih lengkap.
