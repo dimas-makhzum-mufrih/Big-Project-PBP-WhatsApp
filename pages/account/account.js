@@ -107,6 +107,21 @@
         const list = el('ul');
         for (const row of rows) list.append(el('li', label[row.providerId] || row.providerId));
         isi.replaceChildren(el('p', NgumpulAuth.pengguna.email), list);
+        if (!rows.some(row => row.providerId === 'google')) isi.append(tombol('Tautkan Google', tautkanGoogle));
+    }
+
+    async function tautkanGoogle() {
+        const kembali = hasil => {
+            const url = new URL(location.pathname, location.origin);
+            url.searchParams.set('tautkan', hasil);
+            return url.href;
+        };
+        // cookie: true supaya cookie "state" OAuth dari server tersimpan di browser.
+        const { url } = await api('auth/link-social', { method: 'POST', cookie: true, body: {
+            provider: 'google', callbackURL: kembali('selesai'), errorCallbackURL: kembali('gagal')
+        } });
+        if (!url) throw new Error('Alamat Google tidak diterima.');
+        location.assign(url);
     }
 
     const actions = {
@@ -128,6 +143,18 @@
             try { await action(version); }
             catch (error) { if (version === versi) status.textContent = error.message; }
         });
+    }
+    // Kembali dari Google: buka lagi daftar akun tertaut dan beri tahu hasilnya.
+    const parameter = new URLSearchParams(location.search);
+    const hasilTautan = parameter.get('tautkan');
+    if (hasilTautan) {
+        const gagal = hasilTautan === 'gagal' || parameter.has('error');
+        const kode = parameter.get('error');
+        history.replaceState(null, '', location.pathname);
+        document.querySelector('.account-row-item[data-action="keamanan"]')?.click();
+        status.textContent = gagal
+            ? 'Google gagal ditautkan' + (kode ? ' (' + kode + ')' : '') + '. Pakai akun Google dengan email yang sama.'
+            : 'Selesai dari Google. Periksa daftar akun tertaut.';
     }
     dialog.addEventListener('cancel', event => { if (sibuk) event.preventDefault(); });
     dialog.addEventListener('close', () => { versi++; });

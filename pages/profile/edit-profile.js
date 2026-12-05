@@ -473,6 +473,14 @@ function adaGambar(v) { return typeof v === 'string' && /^(https?:\/\/|data:imag
             valEl.username.textContent = '@' + profile.username;
             simpanProfil(user.id, { nama: profile.displayName || user.nama,
                 username: valEl.username.textContent, bio: profile.bio || '' });
+            // Samakan nama akun (data login) dengan nama tampilan.
+            if (profile.displayName) {
+                try {
+                    await NgumpulAuth.api('auth/update-user', { method: 'POST', body: { name: profile.displayName } });
+                } catch (error) {
+                    console.warn('Nama akun belum ikut diperbarui:', error);
+                }
+            }
             hapusDraft();
             tampilkanToast();
         } catch (error) {

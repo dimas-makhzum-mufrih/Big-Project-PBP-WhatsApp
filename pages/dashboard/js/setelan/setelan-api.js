@@ -21,34 +21,42 @@ window.NgumpulPreferensi = (() => {
     const checkbox = (label, name, checked) => fieldDM(label, { type: 'checkbox', name, checked });
     const notify = text => tampilToastTema(text);
 
-    function apply(data) {
+    // pakaiTema = false: simpan data saja, jangan timpa tema yang baru dipilih di layar.
+    function apply(data, pakaiTema = true) {
         prefs = data;
         document.documentElement.dataset.chatTextSize = data.textSize || 'medium';
-        // Tema dari server. 'system' tidak menimpa pilihan lokal. Tema terang/gelap dari server tidak
-        // menimpa tema khusus (premium) yang sedang dipakai di perangkat ini.
-        const dasar = ['light', 'dark'];
-        const sekarang = NgumpulTheme.getTheme();
-        if (data.theme && data.theme !== 'system') {
-            if (data.theme !== sekarang && (dasar.includes(sekarang) || !dasar.includes(data.theme))) {
+        const tersimpan = data.settings?.tema;
+        if (pakaiTema && typeof tersimpan === 'string' && tersimpan) {
+            // Id tema dari akun (termasuk premium) didahulukan.
+            if (NgumpulTheme.getTheme() !== tersimpan) {
                 applyingTheme = true;
-                try { NgumpulTheme.setTheme(data.theme); } finally { applyingTheme = false; }
+                try { NgumpulTheme.setTheme(tersimpan); }
+                finally { applyingTheme = false; }
             }
             localTheme = NgumpulTheme.getTheme();
-        } else if (data.theme === 'system' && dasar.includes(sekarang)) {
-            const next = systemTheme.matches ? 'dark' : 'light';
-            if (sekarang !== next) {
+        } else if (pakaiTema && data.theme && ['light', 'dark'].includes(NgumpulTheme.getTheme())) {
+            const next = data.theme === 'system' ? (systemTheme.matches ? 'dark' : 'light') : data.theme;
+            if (NgumpulTheme.getTheme() !== next) {
                 applyingTheme = true;
-                try { NgumpulTheme.setTheme(next); } finally { applyingTheme = false; }
+                NgumpulTheme.setTheme(next);
+                applyingTheme = false;
             }
             localTheme = next;
         }
         renderChatList();
     }
 
-    function save(body) {
+    // tema: undefined = tidak diubah, string = id tema, null = hapus (ikuti perangkat).
+    function save(body, tema) {
+        const revisionSaatSimpan = themeRevision;
         const pending = writes.then(async () => {
+            if (tema !== undefined) {
+                // Ambil settings terbaru supaya isian lain tidak tertimpa.
+                const { preferences: lama } = await api('preferences');
+                body = { ...body, settings: { ...lama.settings, tema } };
+            }
             const { preferences } = await api('preferences', { method: 'PUT', body });
-            apply(preferences);
+            apply(preferences, themeRevision === revisionSaatSimpan);
             return preferences;
         });
         writes = pending.catch(() => {});
@@ -59,14 +67,13 @@ window.NgumpulPreferensi = (() => {
         if (applyingTheme || detail.tema === localTheme) return;
         localTheme = detail.tema;
         themeRevision++;
-        // Server lama hanya menerima light/dark dan menolak tema premium (403) bila premium belum
-        // tercatat di server; kegagalan itu tidak perlu mengganggu: tema tetap tersimpan di perangkat.
-        save({ theme: localTheme }).catch(error => {
-            const diamkan = error && (error.status === 403 || (error.status === 400 && !['dark', 'light'].includes(localTheme)));
-            if (!diamkan) notify(error.message);
-        });
+        // Field theme di server hanya menerima system/light/dark; id lain disimpan di settings.tema.
+        const body = ['dark', 'light'].includes(localTheme) ? { theme: localTheme } : {};
+        save(body, localTheme).catch(error => notify(error.message));
     });
     systemTheme.addEventListener('change', () => { if (prefs.theme === 'system') apply(prefs); });
+    // Tema premium dari akun baru bisa dipasang setelah premium aktif di perangkat ini.
+    document.addEventListener('ngumpul:premium-berubah', ({ detail }) => { if (detail.aktif) apply(prefs); });
 
     const setting = (key, action) => {
         const node = document.querySelector('.settings-row-item[data-fitur="' + key + '"]');
@@ -101,13 +108,25 @@ window.NgumpulPreferensi = (() => {
     setting('chat', async () => {
         const { preferences: data } = await api('preferences');
         halamanSetelan('Chat', buatFormDM(
+            select('Tema dasar', 'theme', { system: 'Ikuti perangkat', light: 'Terang', dark: 'Gelap' }, data.theme),
             select('Ukuran teks pesan', 'textSize', { small: 'Kecil', medium: 'Sedang', large: 'Besar' }, data.textSize),
             select('Urutan chat', 'chatListSort', { recent: 'Terbaru', unread: 'Belum dibaca', name: 'Nama' }, data.chatListSort),
             select('Tampilkan chat', 'chatListFilter', { all: 'Semua', unread: 'Belum dibaca', favorites: 'Favorit' },
                 ['unread', 'favorites'].includes(data.chatListFilter) ? data.chatListFilter : 'all')
         ), 'Simpan', async form => {
-            const body = Object.fromEntries(['textSize', 'chatListSort', 'chatListFilter'].map(key => [key, value(form, key)]));
-            await save(body);
+            const body = Object.fromEntries(['theme', 'textSize', 'chatListSort', 'chatListFilter'].map(key => [key, value(form, key)]));
+            // Tema dasar hanya diubah kalau pilihannya diganti, supaya tema premium tidak hilang.
+            let tema;
+            if (body.theme !== data.theme) {
+                themeRevision++;
+                tema = body.theme === 'system' ? null : body.theme;
+            }
+            await save(body, tema);
+            if (tema === undefined) { notify('Pengaturan chat disimpan.'); return; }
+            applyingTheme = true;
+            try { NgumpulTheme.setTheme(body.theme === 'system' ? (systemTheme.matches ? 'dark' : 'light') : body.theme); }
+            finally { applyingTheme = false; }
+            localTheme = NgumpulTheme.getTheme();
             notify('Pengaturan chat disimpan.');
         });
     });

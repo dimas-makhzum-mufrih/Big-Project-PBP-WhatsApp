@@ -286,8 +286,8 @@
         const button = event.currentTarget;
         button.disabled = true;
         try {
-            const moduleUrl = new URL('../../assets/vendor/qrcode/qrcode-generator-2.0.4.mjs', location.href);
-            const [{ qr }, { default: generator }] = await Promise.all([NgumpulAuth.api('friends/qr'), import(moduleUrl)]);
+            const [{ qr }, { default: generator }] = await Promise.all([NgumpulAuth.api('friends/qr'), 
+                import('../../../../assets/vendor/qrcode/qrcode-generator-2.0.4.mjs')]);
             const link = linkTeman(qr.code);
             const image = buat('img', 'friend-qr-image');
             image.alt = 'Kode QR untuk menambahkan ' + (qr.username || 'akun kamu');
@@ -337,6 +337,32 @@
     window.addEventListener('hashchange', bukaKodeTertunda);
 
     formUsername.hidden = !!getUserAktif().username;
+    // Cek ketersediaan username saat mengetik.
+    const petunjukUsername = el('petunjuk-username');
+    const petunjukAwal = petunjukUsername?.textContent;
+    let timerCekUsername;
+    let urutanCek = 0;
+    petunjukUsername?.setAttribute('aria-live', 'polite');
+    if (petunjukUsername) inputUsername.addEventListener('input', () => {
+        clearTimeout(timerCekUsername);
+        const urutan = ++urutanCek;
+        const username = formatUsername(inputUsername.value);
+        petunjukUsername.textContent = petunjukAwal;
+        if (!polaUsername.test(username)) return;
+        timerCekUsername = setTimeout(async () => {
+            try {
+                const { available } = await NgumpulAuth.api(
+                    'profile/username-availability?' + new URLSearchParams({ username }));
+                if (urutan !== urutanCek) return; // isi kolom sudah berubah
+                petunjukUsername.textContent = available
+                    ? '@' + username + ' tersedia.'
+                    : '@' + username + ' sudah dipakai.';
+            } catch (_) {
+                // Gagal cek tidak menghalangi simpan; server tetap memeriksa saat disimpan.
+            }
+        }, 400);
+    });
+
     formUsername.addEventListener('submit', event => {
         event.preventDefault();
         const username = formatUsername(inputUsername.value);
