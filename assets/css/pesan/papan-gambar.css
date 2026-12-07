@@ -78,6 +78,9 @@ html.pgm-terbuka { overflow: hidden; }
 .pgm-kursor span { position: absolute; left: 16px; top: 14px; padding: 2px 8px; border-radius: 999px; background: var(--o); color: #fff; font-size: .7rem; font-weight: 700; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
 .pgm-lihat { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); display: flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; background: rgba(20,24,29,.82); color: #fff; font-size: .78rem; font-weight: 600; white-space: nowrap; pointer-events: none; }
 .pgm-lihat[hidden] { display: none; }
+.pgm-radial-pemicu { position: absolute; left: 12px; bottom: 12px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--p-garis); background: var(--p-aksen); color: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.25); cursor: pointer; transition: transform .15s; }
+.pgm-radial-pemicu:hover { transform: scale(1.08); }
+.pgm-radial-pemicu:disabled, .pgm-radial-pemicu[hidden] { display: none; }
 .pgm-zoom { position: absolute; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 2px; padding: 4px; background: var(--p-bar); border: 1px solid var(--p-garis); border-radius: 999px; box-shadow: 0 4px 14px rgba(0,0,0,.14); }
 .pgm-zoom button { width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; }
 .pgm-zoom button:hover { background: var(--p-input); }

@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <title>Ngumpul - Ruang Chat</title>
-    <link rel="stylesheet" href="css/teman/kontak.css">
+    <link rel="stylesheet" href="css/teman/kontak.css?v=2">
     <link rel="stylesheet" href="css/teman/profil-kontak.css?v=3">
     <link rel="stylesheet" href="css/dashboard.css">
     <link rel="stylesheet" href="css/chat/chat.css">
@@ -14,15 +14,19 @@
     <link rel="stylesheet" href="css/chat/lampiran-pop.css">
     <link rel="stylesheet" href="css/setelan/setelan.css">
     <link rel="stylesheet" href="css/setelan/setelan-lanjut.css">
-    <link rel="stylesheet" href="css/setelan/setelan-nav.css">
+    <link rel="stylesheet" href="css/setelan/setelan-nav.css?v=2">
     <link rel="stylesheet" href="css/grup/grup.css">
     <link rel="stylesheet" href="css/chat/media.css">
+    <link rel="stylesheet" href="css/chat/kamera.css">
     <link rel="stylesheet" href="../../assets/css/inti/variables.css">
     <link rel="stylesheet" href="../../assets/css/tema/themes.css">
     <link rel="stylesheet" href="../../assets/css/tema/tema-premium.css">
     <link rel="stylesheet" href="../../assets/css/inti/auth.css">
     <link rel="stylesheet" href="css/navigasi/navigasi.css">
     <link rel="stylesheet" id="papan-gambar-css" href="../../assets/css/pesan/papan-gambar.css">
+    <link rel="stylesheet" href="../../assets/css/pesan/radial.css">
+    <link rel="stylesheet" href="css/setelan/tur.css">
+    <link rel="stylesheet" href="css/chat/lompat-bawah.css">
     <script src="../../assets/js/tema/theme.js"></script>
 </head>
 
@@ -154,12 +158,15 @@
                     <button type="button" class="dm-button" id="btn-cari-semua-dm">Cari semua pesan</button>
                     <button type="button" class="dm-button" id="btn-daftar-blokir">Daftar blokir</button>
                 </div>
-                <div class="chat-scroll-area"></div>
+                <div class="chat-scroll-area"><div class="skeleton-chat" aria-hidden="true"><i></i><div><b></b><u></u></div></div><div class="skeleton-chat" aria-hidden="true"><i></i><div><b></b><u></u></div></div><div class="skeleton-chat" aria-hidden="true"><i></i><div><b></b><u></u></div></div><div class="skeleton-chat" aria-hidden="true"><i></i><div><b></b><u></u></div></div></div>
             </div>
             <section class="dashboard-tab-panel grup-panel" id="panel-tab-grup" aria-labelledby="judul-grup" hidden>
                 <h2 class="sr-only" id="judul-grup">Grup</h2>
                 <div class="grup-content">
-                    <button class="grup-buat-baru" id="btn-buat-grup" type="button" hidden style="display:none" tabindex="-1" aria-hidden="true">+ Buat grup baru</button>
+                    <div class="grup-aksi-cepat">
+                        <button class="grup-aksi-utama" id="btn-buat-grup" type="button">+ Buat grup</button>
+                        <button class="grup-aksi-kedua" id="btn-gabung-grup" type="button">Gabung grup</button>
+                    </div>
                     <p class="grup-status" id="status-grup" role="status" aria-live="polite"></p>
                     <label class="sr-only" for="input-cari-grup">Cari grup</label>
                     <input class="grup-input" id="input-cari-grup" type="search" placeholder="Cari grup..." autocomplete="off">
@@ -194,12 +201,14 @@
                             <button type="submit">Simpan</button>
                         </div>
                     </form>
-                    <section class="contact-form" id="panel-tambah-teman" aria-label="Tambah teman" hidden>
+                    <section class="contact-form tambah-teman-kartu" id="panel-tambah-teman" aria-label="Tambah teman" hidden>
+                        <h3 class="tambah-teman-judul">Tambah teman baru</h3>
+                        <p class="contact-hint">Ketik username lengkap temanmu (bukan nama), lalu tekan Cari.</p>
                         <form id="form-tambah-teman">
                             <label for="cari-username-teman">Username teman</label>
                             <div class="contact-form-row">
                                 <input id="cari-username-teman" type="search" autocapitalize="none" autocomplete="off"
-                                    spellcheck="false" maxlength="25" placeholder="Contoh: budi" required>
+                                    spellcheck="false" maxlength="25" placeholder="mis. budi" required>
                                 <button type="submit">Cari</button>
                             </div>
                         </form>
@@ -224,8 +233,8 @@
                     </section>
                     <section class="friend-section" aria-labelledby="judul-daftar-teman">
                         <h3 id="judul-daftar-teman">Daftar teman</h3>
-                        <label class="sr-only" for="input-cari-teman">Cari di daftar teman</label>
-                        <input class="contact-search" id="input-cari-teman" type="search" placeholder="Cari di daftar teman"
+                        <label class="sr-only" for="input-cari-teman">Saring daftar teman</label>
+                        <input class="contact-search contact-search-ikon" id="input-cari-teman" type="search" placeholder="Saring daftar temanmu"
                             autocomplete="off">
                         <div class="contact-list" id="daftar-teman"></div>
                     </section>
@@ -735,6 +744,15 @@
                                 </svg></span>
                             <div class="settings-item-text"><b>Grup &amp; server</b><small>Undangan dan tampilan
                                     channel</small></div><svg class="ikon settings-arrow" aria-hidden="true">
+                                <use href="#i-next" />
+                            </svg>
+                        </div>
+                        <div class="settings-row-item" data-fitur="pintasan"><span
+                                class="settings-item-icon"><svg class="ikon" aria-hidden="true">
+                                    <use href="#i-keyboard" />
+                                </svg></span>
+                            <div class="settings-item-text"><b>Pintasan keyboard</b><small>Tombol cepat di aplikasi</small></div>
+                            <svg class="ikon settings-arrow" aria-hidden="true">
                                 <use href="#i-next" />
                             </svg>
                         </div>
@@ -1581,12 +1599,13 @@
     <script type="text/plain" data-setelah-login="../../assets/js/pesan/data-emoji-pencarian.js"></script>
     <script type="text/plain" data-setelah-login="js/teman/profil-avatar.js?v=3"></script>
     <script type="text/plain" data-setelah-login="js/teman/teman-data.js?v=3"></script>
-    <script type="text/plain" data-setelah-login="js/chat/dm-data.js"></script>
+    <script type="text/plain" data-setelah-login="js/chat/dm-data.js?v=2"></script>
     <script type="text/plain" data-setelah-login="js/chat/chat-data.js?v=3"></script>
-    <script type="text/plain" data-setelah-login="js/chat/dm-ui.js"></script>
-    <script type="text/plain" data-setelah-login="js/chat/chat-tampil.js"></script>
-    <script type="text/plain" data-setelah-login="js/chat/chat-footer.js"></script>
-    <script type="text/plain" data-setelah-login="js/chat/chat-gambar.js"></script>
+    <script type="text/plain" data-setelah-login="js/chat/kamera-dialog.js"></script>
+    <script type="text/plain" data-setelah-login="js/chat/dm-ui.js?v=2"></script>
+    <script type="text/plain" data-setelah-login="js/chat/chat-tampil.js?v=3"></script>
+    <script type="text/plain" data-setelah-login="js/chat/chat-footer.js?v=2"></script>
+    <script type="text/plain" data-setelah-login="js/chat/chat-gambar.js?v=2"></script>
     <script type="text/plain" data-setelah-login="js/chat/lightbox.js"></script>
     <script type="text/plain" data-setelah-login="js/chat/chat-edit.js"></script>
     <script type="text/plain" data-setelah-login="js/chat/chat-aksi.js?v=3"></script>
@@ -1597,23 +1616,29 @@
     <script type="text/plain" data-setelah-login="js/teman/info-kontak.js?v=3"></script>
     <script type="text/plain" data-setelah-login="js/grup/grup-data.js?v=2"></script>
     <script type="text/plain" data-setelah-login="js/grup/grup-lampiran.js"></script>
+    <script type="text/plain" data-setelah-login="js/grup/grup-aksi-cepat.js"></script>
     <script type="text/plain" data-setelah-login="js/grup/grup-dasar.js?v=3"></script>
     <script type="text/plain" data-setelah-login="js/grup/grup-media.js"></script>
     <script type="text/plain" data-setelah-login="../../assets/js/panggilan/livekit.js?v=2"></script>
     <script type="text/plain" data-setelah-login="js/grup/grup-panggilan.js?v=2"></script>
     <script type="text/plain" data-setelah-login="js/grup/grup.js?v=4"></script>
     <script type="text/plain" data-setelah-login="../../assets/js/notifikasi/notifikasi.js"></script>
-    <script type="text/plain" data-setelah-login="js/setelan/setelan-api.js?v=4"></script>
+    <script type="text/plain" data-setelah-login="js/chat/lompat-bawah.js"></script>
+    <script type="text/plain" data-setelah-login="js/setelan/bantuan.js"></script>
+    <script type="text/plain" data-setelah-login="js/setelan/tur.js"></script>
+    <script type="text/plain" data-setelah-login="js/setelan/pintasan.js"></script>
+    <script type="text/plain" data-setelah-login="js/setelan/setelan-api.js?v=5"></script>
     <script type="text/plain" data-setelah-login="js/setelan/premium.js"></script>
     <script type="text/plain" data-setelah-login="js/setelan/setelan-lanjut.js"></script>
     <script type="text/plain" data-setelah-login="js/setelan/tema-tab.js"></script>
     <script type="text/plain" data-setelah-login="js/setelan/penyimpanan-statistik.js"></script>
     <script type="text/plain" data-setelah-login="../../assets/js/tema/tema-efek.js"></script>
-    <script type="text/plain" data-setelah-login="../../assets/js/pesan/format-teks.js"></script>
+    <script type="text/plain" data-setelah-login="../../assets/js/pesan/format-teks.js?v=2"></script>
     <script type="text/plain" data-setelah-login="../../assets/js/pesan/aksi-pesan.js"></script>
     <script type="text/plain" data-setelah-login="../../assets/js/pesan/emoji-ui.js"></script>
     <script type="text/plain" data-setelah-login="../../assets/js/pesan/balas-pesan.js"></script>
-    <script type="text/plain" data-setelah-login="../../assets/js/pesan/papan-gambar.js"></script>
+    <script type="text/plain" data-setelah-login="../../assets/js/pesan/radial.js"></script>
+    <script type="text/plain" data-setelah-login="../../assets/js/pesan/papan-gambar.js?v=2"></script>
     <script type="text/plain" data-setelah-login="js/panggilan/dm-call.js?v=2"></script>
     <script type="text/plain" data-setelah-login="js/navigasi/navigasi.js"></script>
     <div id="status-sesi">

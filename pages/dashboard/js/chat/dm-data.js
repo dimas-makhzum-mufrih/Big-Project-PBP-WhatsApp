@@ -31,6 +31,8 @@ const NgumpulDM = (() => {
         if (error.status === 403) return 'Percakapan tidak dapat diakses. Periksa pertemanan dan daftar blokir.';
         if (error.status === 413) return 'Lampiran melebihi batas ukuran.';
         if (error.status === 415) return 'Format lampiran ini tidak didukung.';
+        if (error.status === 409 && /pin/i.test(String(error.code || '') + ' ' + String(error.message || '')))
+            return 'Sematan penuh. Lepas satu pesan yang disematkan dulu, atau buka Premium untuk 5 sematan.';
         return NgumpulAuth.pesanError(error, fallback);
     }
 

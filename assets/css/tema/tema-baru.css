@@ -366,3 +366,31 @@ html[data-theme="liquidglass"][data-hiasan="penuh"] .ruang-call::before{ animati
 html[data-theme="keplerazure"]:not([data-hiasan="polos"]) .ruang-call{ background: linear-gradient(180deg, #050d1f, #040a18); }
 html[data-theme="keplerazure"]:not([data-hiasan="polos"]) .ruang-call::before{ content: ""; inset: 0; background: radial-gradient(rgba(143,192,255,.22) 1px, transparent 1.3px) 0 0/26px 26px; opacity: .7; }
 html[data-theme="boomerang"]:not([data-hiasan="polos"]) .ruang-call{ background: radial-gradient(90% 70% at 60% 40%, #0d2c46 0%, #061424 70%); }
+
+/* ===== Kepler Azure: garis LED putih di tepi header dan kolom pesan ===== */
+@keyframes ka-led-bawah { from { background-position: -30% 100%, 0 0; } to { background-position: 130% 100%, 0 0; } }
+@keyframes ka-led-atas { from { background-position: 130% 0, 0 0; } to { background-position: -30% 0, 0 0; } }
+html[data-theme="keplerazure"]:not([data-hiasan="polos"]) .header-kiri,
+html[data-theme="keplerazure"]:not([data-hiasan="polos"]) .active-chat-header,
+html[data-theme="keplerazure"]:not([data-hiasan="polos"]) .ruang-header {
+    background:
+        linear-gradient(90deg, transparent, #fff 45%, #fff 55%, transparent) -30% 100% / 30% 2px no-repeat,
+        linear-gradient(110deg, #0a1f4a, #123c8c 65%, #1d63d6);
+    border-bottom: 1px solid rgba(255, 255, 255, .85);
+    box-shadow: 0 0 0 1px rgba(61, 139, 255, .4), 0 1px 10px rgba(255, 255, 255, .35), 0 6px 22px rgba(10, 40, 120, .5);
+    animation: ka-led-bawah 4.5s linear infinite;
+}
+html[data-theme="keplerazure"]:not([data-hiasan="polos"]) .active-chat-footer,
+html[data-theme="keplerazure"]:not([data-hiasan="polos"]) .ruang-composer {
+    background:
+        linear-gradient(90deg, transparent, #fff 45%, #fff 55%, transparent) 130% 0 / 30% 2px no-repeat,
+        #060f24;
+    border-top: 1px solid rgba(255, 255, 255, .7);
+    box-shadow: 0 -1px 10px rgba(255, 255, 255, .22);
+    animation: ka-led-atas 5.5s linear infinite;
+}
+html[data-theme="keplerazure"]:not([data-hiasan="polos"]) .chat-card.aktif { box-shadow: inset 3px 0 0 #fff, 0 0 12px rgba(255, 255, 255, .25); }
+@media (prefers-reduced-motion: reduce) {
+    html[data-theme="keplerazure"] .header-kiri, html[data-theme="keplerazure"] .active-chat-header, html[data-theme="keplerazure"] .ruang-header,
+    html[data-theme="keplerazure"] .active-chat-footer, html[data-theme="keplerazure"] .ruang-composer { animation: none; }
+}

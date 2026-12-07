@@ -133,22 +133,11 @@ window.NgumpulPreferensi = (() => {
 
     setting('panggilan', () => { tutupSetelan(); pilihTabDashboard('telepon'); });
     setting('grup-server', () => { tutupSetelan(); pilihTabDashboard('grup'); $('menu-grup-gabung').click(); });
+    setting('pintasan', () => {
+        halamanSetelan('Pintasan keyboard', NgumpulPintasan.buat());
+    });
     setting('bantuan', () => {
-        const topik = (judul, isi) => {
-            const d = el('details');
-            d.className = 'bantuan-topik';
-            d.append(el('summary', judul), el('p', isi));
-            return d;
-        };
-        halamanSetelan('Bantuan', buatFormDM(
-            topik('Cara menambah teman', 'Buka tab Teman, cari username lawan bicara, lalu kirim permintaan pertemanan. Permintaan masuk juga diterima di tab yang sama.'),
-            topik('Grup, channel, dan ruang suara', 'Buka tab Grup untuk membuat atau bergabung ke grup. Di dalamnya ada channel teks dan ruang suara.'),
-            topik('Mengganti tema dan tampilan', 'Pengaturan > Tema & tampilan. Tema premium dibuka lewat Pengaturan > Premium. Pilihan tema tersimpan di akunmu.'),
-            topik('Papan gambar, polling, dan lokasi', 'Tekan tombol + di kolom pesan untuk membuat papan gambar bersama, polling, atau membagikan lokasi.'),
-            topik('Melihat dan mengelola penyimpanan', 'Pengaturan > Penyimpanan & data menampilkan ukuran foto, video, dan pesanmu, plus tombol cadangan dan pemulihan.'),
-            topik('Keamanan akun', 'Pengaturan > Akun untuk mengubah sandi dan mengelola perangkat yang sedang masuk.'),
-            topik('Pintasan keyboard', 'Esc menutup halaman Pengaturan yang sedang terbuka. Chip di atas halaman Pengaturan mempercepat pindah antar bagian.')
-        ));
+        halamanSetelan('Bantuan', window.NgumpulBantuan ? NgumpulBantuan.buat() : buatFormDM(el('p', 'Bantuan belum tersedia.')));
     });
 
     async function restoreBackup(source, status) {

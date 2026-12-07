@@ -88,3 +88,21 @@ Dipindah dari `belum-aktif` dan dipasang ke tombol **+ > Papan gambar** di chat 
 - Penyimpanan & data: kartu statistik penggunaan (total, rincian foto/video/pesan suara/dokumen/pesan teks, percakapan terbesar, pemakaian peramban). Dihitung di peramban dari `GET /api/backup` dan `GET /api/attachments`, tanpa endpoint baru (`js/setelan/penyimpanan-statistik.js`).
 - Halaman Chat: pilihan "Tema dasar" dihapus karena menimpa tema premium saat menyimpan; tema diatur di Tema & tampilan.
 - Bantuan: berisi topik lipat yang lebih lengkap.
+
+## Tambahan v3k
+- Chat: setelah mengirim pesan (teks, gambar, polling, lokasi, dll) layar selalu turun ke pesan terbaru, walau tadi sedang membaca pesan lama.
+- Menu + > Kamera: di komputer sekarang membuka kamera sungguhan (dialog ambil foto), bukan pemilih berkas. Di HP tetap memakai kamera bawaan.
+- Teks spoiler (`||teks||`) bisa dibuka dan ditutup: handler klik dipasang di fase capture karena handler gelembung pesan menghentikan perambatan event.
+- Teman: baris judul ganda diganti satu tombol besar "Tambah teman"; panel tambah teman berupa kartu bertepi dengan judul dan petunjuk; kolom saring daftar teman diberi ikon dan placeholder "Saring daftar temanmu"; tombol Hapus dibuat samar.
+- Grup: tombol "Buat grup" dan "Gabung grup" terlihat langsung di tab Grup.
+
+## Tambahan v3l
+- Papan gambar: menu radial (palet cepat). Klik kanan di kanvas, atau tombol bulat di pojok kiri bawah. Lingkaran dalam berisi pena, sorot, hapus, teks, persegi, panah, dan urungkan. Lingkaran luar berisi 8 warna terakhir yang dipakai (tersimpan di perangkat). Roda mouse saat menu terbuka mengubah ketebalan. Esc atau klik di luar menutup. Komponen umum: `assets/js/pesan/radial.js` dan `assets/css/pesan/radial.css`.
+- Bantuan ditulis ulang: kartu ikon per kategori (Teman, Chat, Grup, Papan gambar, Tampilan & Premium, Akun & keamanan, Panggilan, Penyimpanan), kolom cari, langkah bernomor, dan tombol "Tunjukkan caranya" yang membuka tab terkait dan menyorot tombol aslinya. File: `pages/dashboard/js/setelan/bantuan.js`.
+- Tur singkat 7 langkah dengan sorotan elemen (`tur.js`, `tur.css`). Dimulai dari tombol di Bantuan. Undangan kecil muncul sekali per akun ("Nanti saja" atau "Mulai tur").
+- Pengaturan > Pintasan keyboard (`pintasan.js`): daftar tombol yang benar-benar ada di aplikasi (Esc, Ctrl+B, Enter, Shift+Enter, dan tombol papan gambar).
+- Tema Kepler Azure: garis LED putih di tepi bawah header dan tepi atas kolom pesan, dengan kilau yang berjalan. Mati otomatis pada mode hiasan polos dan saat pengguna memilih kurangi gerakan.
+- Chat: tombol bulat "lompat ke pesan terbaru" saat pesan digulir jauh ke atas (`lompat-bawah.js`).
+- Daftar chat: kerangka (skeleton) saat memuat dan tampilan kosong yang lebih ramah.
+- Pesan galat 409 saat sematan penuh: "Sematan penuh. Lepas satu pesan yang disematkan dulu, atau buka Premium untuk 5 sematan." (`dm-data.js`).
+- Tidak ada perubahan backend atau endpoint.

@@ -376,6 +376,7 @@
             ALAT.map(function (a) { return '<button type="button" class="pgm-alat-tbl" data-alat="' + a[0] + '" title="' + a[1] + '" aria-label="' + a[1] + '">' + ikAlat(a[2], 22) + '</button>'; }).join('') +
             '</nav>' +
             '<div class="pgm-stage"><canvas class="pgm-kvs"></canvas><div class="pgm-kursor-lapis"></div><div class="pgm-lihat" hidden>' + ik('kunci', 16) + '<span>Hanya lihat · kamu tidak punya izin menggambar</span></div>' +
+            '<button type="button" class="pgm-radial-pemicu" title="Palet cepat (klik kanan)" aria-label="Buka palet cepat" aria-haspopup="menu">' + ik('papan', 22) + '</button>' +
             '<div class="pgm-zoom"><button type="button" data-p="zoom-" aria-label="Perkecil">' + ik('minus', 16) + '</button><span class="pgm-zoom-label">100%</span><button type="button" data-p="zoom+" aria-label="Perbesar">' + ik('plus', 16) + '</button><button type="button" data-p="fit" aria-label="Pas layar" title="Pas layar">' + ik('fit', 16) + '</button></div>' +
             '</div></div>' +
             '<div class="pgm-opsi"></div>';
@@ -399,6 +400,12 @@
             if (a) { pilihAlat(a.getAttribute('data-alat')); return; }
             if (!e.target.closest('.pgm-menu')) el.menu.hidden = true;
         });
+        el.kvs.addEventListener('contextmenu', function (e) { e.preventDefault(); bukaRadial(e.clientX, e.clientY); });
+        el.radialTbl = r.querySelector('.pgm-radial-pemicu');
+        el.radialTbl.addEventListener('click', function () {
+            var rc = el.radialTbl.getBoundingClientRect();
+            bukaRadial(rc.left + rc.width / 2, rc.top + rc.height / 2);
+        });
         el.kvs.addEventListener('pointerdown', tekan);
         el.kvs.addEventListener('pointermove', geser);
         el.kvs.addEventListener('pointerup', lepas);
@@ -416,6 +423,7 @@
             if (!P) return;
             var ketik = /^(INPUT|TEXTAREA)$/.test((e.target || {}).tagName || '');
             if (e.key === 'Escape') {
+                if (window.NgumpulRadial && NgumpulRadial.terbuka()) return;
                 e.preventDefault(); e.stopPropagation();
                 if (!el.menu.hidden) { el.menu.hidden = true; return; }
                 if (ketik) { e.target.blur(); return; }
@@ -491,6 +499,59 @@
         var isi = el.opsi.querySelector('[data-isi]');
         if (isi) isi.onclick = function () { P.isi = !P.isi; gambarOpsi(); };
     }
+
+    // ---------- menu radial (klik kanan atau tombol bulat di kanvas) ----------
+    var KUNCI_WARNA = 'ngumpul_papan_warna_terakhir';
+    function warnaTerakhir() {
+        var a = [];
+        try { a = JSON.parse(localStorage.getItem(KUNCI_WARNA) || '[]'); } catch (e) { }
+        if (!Array.isArray(a)) a = [];
+        a = a.filter(function (w) { return typeof w === 'string' && /^#[0-9a-f]{6}$/i.test(w); });
+        WARNA.forEach(function (w) { if (a.length < 8 && a.indexOf(w) < 0) a.push(w); });
+        return a.slice(0, 8);
+    }
+    function ingatWarna(w) {
+        var a = warnaTerakhir().filter(function (x) { return x.toLowerCase() !== String(w).toLowerCase(); });
+        a.unshift(w);
+        try { localStorage.setItem(KUNCI_WARNA, JSON.stringify(a.slice(0, 8))); } catch (e) { }
+    }
+    var ALAT_RADIAL = ['pena', 'sorot', 'hapus', 'teks', 'persegi', 'panah'];
+    function bukaRadial(x, y) {
+        if (!P || !window.NgumpulRadial || !bisa()) return;
+        if (P.editTeks) selesaiTeks(true);
+        var dalam = ALAT_RADIAL.map(function (id) {
+            var a = ALAT.filter(function (t) { return t[0] === id; })[0];
+            return { id: id, label: a[1], html: ikAlat(a[2], 22), aktif: P.alat === id };
+        });
+        dalam.push({ id: '_undo', label: 'Urungkan', html: ik('undo', 22) });
+        var luar = warnaTerakhir().map(function (w) { return { id: '_w' + w, label: w, warna: w, aktif: w.toLowerCase() === String(P.warna).toLowerCase() }; });
+        var segarkanPusat = function (b) {
+            b.innerHTML = '<i></i>';
+            var i = b.firstChild;
+            i.style.setProperty('--u', Math.min(44, Math.max(4, P.ukuran)) + 'px');
+            i.style.setProperty('--w', P.warna);
+            b.title = 'Tebal ' + P.ukuran + ' · putar roda mouse untuk mengubah';
+        };
+        NgumpulRadial.buka({
+            x: x, y: y, wadah: el.stage, induk: el.root,
+            cincin: [dalam, luar],
+            tengah: segarkanPusat,
+            saatRoda: function (arah, tgh) {
+                P.ukuran = Math.min(40, Math.max(1, P.ukuran + arah * 2));
+                segarkanPusat(tgh);
+            },
+            saatTutup: function () { if (P) gambarOpsi(); },
+            saatPilih: function (it) {
+                if (it.id === '_undo') { undo(); return; }
+                if (it.id.indexOf('_w') === 0) {
+                    P.warna = it.warna;
+                    if (P.alat === 'geser' || P.alat === 'hapus') pilihAlat('pena'); else gambarOpsi();
+                    return;
+                }
+                pilihAlat(it.id);
+            }
+        });
+    }
     function pilihAlat(a) {
         if (P.editTeks) selesaiTeks(true);
         P.alat = a;
@@ -502,6 +563,7 @@
         var boleh = bisa();
         el.root.classList.toggle('pgm-lihat-saja', !boleh);
         el.lihat.hidden = boleh;
+        if (el.radialTbl) el.radialTbl.hidden = !boleh;
         el.root.querySelectorAll('[data-alat]').forEach(function (b) {
             b.disabled = !boleh && b.getAttribute('data-alat') !== 'geser';
         });
@@ -690,6 +752,7 @@
     }
 
     function komitOp(op, siarkan) {
+        if (siarkan && op.c && String(op.uid) === sayaId() && !op.e) ingatWarna(op.c);
         P.ops.push(op);
         P.idSet.add(op.id);
         if (op.t !== 'x' && op.t !== 'c' && !op.e) { gambarOp(P.lc, op); if (!P.tampil) P.tampil = []; P.tampil.push(op); }

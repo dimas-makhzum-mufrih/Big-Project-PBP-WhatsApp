@@ -69,7 +69,16 @@ function renderChatList() {
                 if (btnTambah.getAttribute('aria-expanded') === 'false') btnTambah.click();
             });
             kosong.append(teks);
-            if (!tampilArsipDM && !['favorites', 'unread'].includes(settings.chatListFilter)) kosong.append(tombol);
+            if (!tampilArsipDM && !['favorites', 'unread'].includes(settings.chatListFilter)) {
+                kosong.className = 'daftar-kosong';
+                const ikon = document.createElement('span');
+                ikon.className = 'kosong-ikon';
+                ikon.innerHTML = '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h6M9 14h3"/></svg>';
+                const judul = document.createElement('b');
+                judul.textContent = 'Belum ada obrolan';
+                teks.textContent = 'Tambahkan teman dulu, lalu mulai ngobrol atau buat papan gambar bareng.';
+                kosong.replaceChildren(ikon, judul, teks, tombol);
+            }
         }
         chatScrollArea.appendChild(kosong);
         return;
@@ -170,6 +179,14 @@ function tingkatPesan(item) {
 
 // id pesan yang sudah tampil per chat: hanya pesan yang benar-benar baru yang dapat animasi masuk
 const idPesanTerender = new Map();
+
+// Setelah pengguna mengirim sesuatu, layar harus turun ke pesan terbaru walau tadi sedang membaca pesan lama.
+// Berlaku beberapa detik karena pesan dirender lebih dari sekali (sementara, lalu konfirmasi server).
+let gulirBawahHingga = 0;
+function gulirKeBawahSetelahKirim() {
+    gulirBawahHingga = Date.now() + 5000;
+    if (boxListPesan) boxListPesan.scrollTop = boxListPesan.scrollHeight;
+}
 
 function renderPesanAktif(jagaGulir = false) {
     if (!boxListPesan || !chatAktifId) return;
@@ -464,7 +481,7 @@ function renderPesanAktif(jagaGulir = false) {
     });
 
     idPesanTerender.set(String(chatAktifId), new Set(pesan.map(item => String(item.id))));
-    boxListPesan.scrollTop = jagaGulir && !dekatBawah ? posisi : boxListPesan.scrollHeight;
+    boxListPesan.scrollTop = jagaGulir && !dekatBawah && Date.now() > gulirBawahHingga ? posisi : boxListPesan.scrollHeight;
     renderPratinjauBalasan();
 }
 
