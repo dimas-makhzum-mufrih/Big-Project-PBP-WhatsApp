@@ -964,7 +964,7 @@
             .forEach((k) => {
                 const chip = el('span', 'grup-selected-chip'),
                     av = el('span', 'circle-avatar');
-                avatar(av, k.nama, fotoAkun(k.id));
+                tampilkanAvatarChat(av, k.id, k.nama);
                 const hapus = el('button');
                 hapus.append(ikon('i-close'));
                 hapus.type = 'button';
@@ -1027,7 +1027,7 @@
                 }
                 const row = el('label', 'grup-picker-option'),
                     av = el('span', 'circle-avatar');
-                avatar(av, k.nama, fotoAkun(k.id));
+                tampilkanAvatarChat(av, k.id, k.nama);
                 const detail = el('span', 'grup-picker-label');
                 detail.append(el('strong', '', k.nama));
                 const bio = bacaSemuaProfil()[k.id]?.bio;

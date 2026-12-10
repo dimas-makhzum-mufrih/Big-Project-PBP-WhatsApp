@@ -1,5 +1,6 @@
 const NgumpulAuth = (() => {
-  const baseUrl = new URL('https://api.afadhili.my.id/api/');
+  const lokal = ['localhost', '127.0.0.1'].includes(location.hostname);
+  const baseUrl = new URL(lokal ? 'http://localhost:3000/api/' : 'https://api.afadhili.my.id/api/');
   const sessionKey = 'ngumpul_auth';
   const verificationKey = 'ngumpul_verifikasi_email';
   let pengguna = null;

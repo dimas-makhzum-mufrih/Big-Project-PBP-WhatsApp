@@ -87,15 +87,66 @@ function adaGambar(v) { return typeof v === 'string' && /^(https?:\/\/|data:imag
     const imgAvatarOutput = document.getElementById('img-avatar-output');
     const avatarDefaultIcon = document.querySelector('.avatar-default-icon');
 
+    const avatarContainer = document.getElementById('avatar-preview-container');
+    let bannerSaatIni = '';
     function tampilkanAvatar(dataUrl) {
         if (!adaGambar(dataUrl) || !imgAvatarOutput) return;
         imgAvatarOutput.src = dataUrl;
         imgAvatarOutput.style.display = 'block';
         if (avatarDefaultIcon) avatarDefaultIcon.style.display = 'none';
+        jadikanBisaDibuka(avatarContainer, () => imgAvatarOutput.src, 'Foto profil');
     }
     function tampilkanBanner(dataUrl) {
         if (!adaGambar(dataUrl) || !bannerContainer) return;
         bannerContainer.style.backgroundImage = 'url(' + JSON.stringify(dataUrl) + ')';
+        bannerSaatIni = dataUrl;
+        jadikanBisaDibuka(bannerContainer, () => bannerSaatIni, 'Banner');
+    }
+
+    // --- Penampil foto: ketuk foto profil atau banner untuk melihatnya penuh ---
+    function bukaFoto(src, judul) {
+        if (!adaGambar(src)) return;
+        const dialog = document.createElement('dialog');
+        dialog.className = 'foto-profil-viewer';
+        dialog.setAttribute('aria-label', judul);
+        const kepala = document.createElement('header');
+        const teks = document.createElement('strong');
+        teks.textContent = judul;
+        const tutup = document.createElement('button');
+        tutup.type = 'button';
+        tutup.className = 'foto-profil-tutup';
+        tutup.setAttribute('aria-label', 'Tutup');
+        tutup.textContent = '×';
+        kepala.append(teks, tutup);
+        const panggung = document.createElement('div');
+        panggung.className = 'foto-profil-panggung';
+        const img = document.createElement('img');
+        img.alt = judul;
+        img.src = src;
+        panggung.append(img);
+        dialog.append(kepala, panggung);
+        img.addEventListener('click', () => dialog.classList.toggle('zoom'));
+        panggung.addEventListener('click', e => { if (e.target === panggung) dialog.close(); });
+        tutup.addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+        dialog.addEventListener('close', () => dialog.remove());
+        document.body.append(dialog);
+        dialog.showModal();
+        tutup.focus({ preventScroll: true });
+    }
+    function jadikanBisaDibuka(node, ambilSrc, judul) {
+        if (!node) return;
+        node.classList.add('foto-bisa-dibuka');
+        node.setAttribute('role', 'button');
+        node.tabIndex = 0;
+        node.setAttribute('aria-label', 'Lihat ' + judul.toLowerCase());
+        // tombol kamera dan "Ganti banner" tetap membuka pemilih berkas, bukan penampil
+        node.onclick = e => { if (!e.target.closest('label, input, button')) bukaFoto(ambilSrc(), judul); };
+        node.onkeydown = e => {
+            if (e.target !== node || (e.key !== 'Enter' && e.key !== ' ')) return;
+            e.preventDefault();
+            bukaFoto(ambilSrc(), judul);
+        };
     }
 
     // muat gambar yang pernah tersimpan

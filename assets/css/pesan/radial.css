@@ -1,0 +1,38 @@
+/* Menu radial (palet cepat). Komponen umum: assets/js/pesan/radial.js
+   Warna mengikuti variabel papan gambar (--p-*) dengan cadangan variabel tema aplikasi. */
+.radial-lapis { position: absolute; inset: 0; z-index: 60; touch-action: none; }
+.radial { position: absolute; width: 0; height: 0; }
+.radial-item, .radial-tengah {
+    position: absolute; left: 0; top: 0; display: grid; place-items: center; padding: 0; margin: 0;
+    border-radius: 50%; cursor: pointer; font: inherit;
+    border: 1px solid var(--p-garis, var(--border-warna, #e2e5ea));
+    background: var(--p-bar, var(--bg-putih, #fff));
+    color: var(--p-teks, var(--teks-gelap, #1b1f24));
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .28);
+}
+.radial-item {
+    width: var(--ukuran, 44px); height: var(--ukuran, 44px);
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.2); opacity: 0;
+    animation: radial-muncul .18s cubic-bezier(.2, .9, .3, 1.2) forwards; animation-delay: calc(var(--n) * 18ms);
+    transition: box-shadow .12s, border-color .12s;
+}
+.radial-item:hover, .radial-item:focus-visible {
+    z-index: 2; outline: 0; border-color: var(--p-aksen, var(--warna-utama, #0891b2));
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--p-aksen, var(--warna-utama, #0891b2)) 35%, transparent), 0 6px 18px rgba(0, 0, 0, .28);
+}
+.radial-item.aktif { background: var(--p-aksen, var(--warna-utama, #0891b2)); color: #fff; border-color: transparent; }
+.radial-item.luar .radial-warna { width: 100%; height: 100%; border-radius: 50%; border: 2px solid var(--p-bar, #fff); box-sizing: border-box; background: var(--w); }
+.radial-item.luar.aktif { box-shadow: 0 0 0 3px var(--p-aksen, var(--warna-utama, #0891b2)), 0 6px 18px rgba(0, 0, 0, .28); background: var(--p-bar, #fff); }
+.radial-item svg { pointer-events: none; }
+.radial-tengah {
+    width: 52px; height: 52px; transform: translate(-50%, -50%); cursor: default;
+    animation: radial-tengah .16s ease-out;
+}
+/* titik pratinjau tebal + warna pena di tengah */
+.radial-tengah i { display: block; width: var(--u, 12px); height: var(--u, 12px); border-radius: 50%; background: var(--w, #000); max-width: 44px; max-height: 44px; }
+@keyframes radial-muncul { to { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1); opacity: 1; } }
+@keyframes radial-tengah { from { transform: translate(-50%, -50%) scale(.3); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+    .radial-item { animation: none; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))); opacity: 1; }
+    .radial-tengah { animation: none; }
+}

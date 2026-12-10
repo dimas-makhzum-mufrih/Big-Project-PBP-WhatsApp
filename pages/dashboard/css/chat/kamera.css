@@ -1,0 +1,26 @@
+/* Dialog kamera (js/chat/kamera-dialog.js): ambil foto dari webcam di komputer */
+.kamera-dialog {
+    width: min(94vw, 560px); max-height: 94vh; padding: 0; overflow: hidden;
+    border: 1px solid var(--border-warna, #e2e5ea); border-radius: 20px;
+    background: var(--bg-putih, #fff); color: var(--teks-gelap, #1b1f24);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .4);
+}
+.kamera-dialog::backdrop { background: rgba(0, 0, 0, .6); }
+.kamera-isi { display: flex; flex-direction: column; }
+.kamera-judul { margin: 0; padding: 14px 18px; font-size: 1.05rem; }
+.kamera-layar { position: relative; aspect-ratio: 4 / 3; background: #000; display: grid; place-items: center; }
+.kamera-layar video, .kamera-layar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.kamera-layar video.cermin { transform: scaleX(-1); }
+.kamera-pesan { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; text-align: center; color: #e9edef; font-size: .92rem; line-height: 1.5; }
+.kamera-pesan[hidden] { display: none; }
+.kamera-aksi { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 18px; }
+.kamera-aksi .kanan { display: flex; gap: 8px; }
+.kamera-tombol {
+    min-height: 40px; padding: 0 16px; border-radius: 999px; cursor: pointer; font: inherit; font-weight: 600;
+    border: 1px solid var(--border-warna, #e2e5ea); background: transparent; color: inherit;
+}
+.kamera-tombol:hover:not(:disabled) { background: rgba(127, 127, 127, .14); }
+.kamera-tombol:disabled { opacity: .45; cursor: default; }
+.kamera-tombol.utama { border-color: transparent; background: var(--warna-utama, #0891b2); color: #fff; }
+.kamera-tombol.utama:hover:not(:disabled) { background: var(--warna-utama-hover, #155e75); }
+.kamera-tombol:focus-visible { outline: 3px solid color-mix(in srgb, var(--warna-utama, #0891b2) 45%, transparent); outline-offset: 2px; }

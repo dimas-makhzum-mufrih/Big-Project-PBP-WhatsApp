@@ -454,8 +454,23 @@ const NgumpulDM = (() => {
         });
     }
 
+    // Laporkan status sendiri (PUT /api/presence) supaya teman melihat Online / Tidak aktif / Terakhir dilihat.
+    let presenceTerakhir = null;
+    function laporPresence(status, keepalive = false) {
+        if (presenceTerakhir === status) return;
+        presenceTerakhir = status;
+        api('presence', { method: 'PUT', body: { status }, keepalive }).catch(() => {
+            if (presenceTerakhir === status) presenceTerakhir = null;
+        });
+    }
+    const presenceSaatIni = () => document.hidden ? 'away' : 'online';
+
     function start() {
+        document.addEventListener('visibilitychange', () => laporPresence(presenceSaatIni()));
+        window.addEventListener('pagehide', () => laporPresence('offline', true));
+        window.addEventListener('pageshow', event => { if (event.persisted) laporPresence(presenceSaatIni()); });
         const userSocket = connect('user', null, event => {
+            if (event.type === 'connected') { presenceTerakhir = null; laporPresence(presenceSaatIni()); }
             if (event.type === 'direct_message' && (peerOf(event.message) !== activePeer || !dmConnection?.connected()))
                 directEvent(event);
             if (event.type === 'message_reaction' && event.scope === 'direct' && event.senderId && event.recipientId)

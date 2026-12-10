@@ -524,18 +524,36 @@ elDM('btn-arsip-dm').addEventListener('click', event => {
 elDM('btn-cari-semua-dm').addEventListener('click', () => {
     const results = buatFormDM();
     const body = buatFormDM(fieldDM('Kata kunci', { name: 'query', type: 'search', required: true, maxLength: 200 }), results);
-    dialogDM('Cari semua pesan pribadi', body, 'Cari', async (form, dialog) => {
+    dialogDM('Cari semua pesan', body, 'Cari', async (form, dialog) => {
         const query = form.elements.query.value.trim();
         if (!query) throw new Error('Masukkan kata kunci.');
-        const messages = await NgumpulDM.search(null, query);
-        results.replaceChildren(...messages.map(item => tombolDM(
+        // DM dan channel grup dicari bersamaan; kegagalan satu sisi tidak menyembunyikan hasil sisi lain.
+        const [dmHasil, grupHasil] = await Promise.allSettled([
+            NgumpulDM.search(null, query),
+            window.NgumpulGrupData?.searchAll ? NgumpulGrupData.searchAll(query) : Promise.resolve([])
+        ]);
+        if (dmHasil.status === 'rejected' && grupHasil.status === 'rejected') throw dmHasil.reason;
+        const baris = [];
+        if (dmHasil.status === 'fulfilled') for (const item of dmHasil.value) baris.push(tombolDM(
             getProfilChat(item.peer).nama + ' · ' + ringkasanPesan(item), () => {
                 dialog.close();
                 document.dispatchEvent(new CustomEvent('ngumpul:buka-chat', { detail: { idLawan: item.peer } }));
                 lompatKePesanDM(item.peer, item.id);
             }
-        )));
-        if (!messages.length) results.textContent = 'Tidak ada pesan yang cocok.';
+        ));
+        if (grupHasil.status === 'fulfilled') for (const item of grupHasil.value) baris.push(tombolDM(
+            item.grupNama + (item.channelNama ? ' #' + item.channelNama : '') +
+            (item.pengirimNama ? ' · ' + item.pengirimNama : '') + ' · ' +
+            (item.isi || (item.lampiran.length ? 'Lampiran' : 'Pesan')).slice(0, 120), async () => {
+                dialog.close();
+                await window.NgumpulRuang?.open(item.grupId, item.channelId);
+                await window.NgumpulRuang?.reveal(item.grupId, item.channelId, item.id);
+            }
+        ));
+        results.replaceChildren(...baris);
+        if (!baris.length) results.textContent = 'Tidak ada pesan yang cocok.';
+        else if (grupHasil.status === 'rejected') results.append('Pencarian grup gagal; hanya hasil chat pribadi yang tampil.');
+        else if (dmHasil.status === 'rejected') results.append('Pencarian chat pribadi gagal; hanya hasil grup yang tampil.');
         return false;
     });
 });

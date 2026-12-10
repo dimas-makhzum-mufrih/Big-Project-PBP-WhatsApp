@@ -3315,3 +3315,12 @@ html[data-theme="dark"] .grup-info-panel .grup-admin-badge {
 
 /* Panel samping grup: satu tombol silang di kiri, silang kanan disembunyikan agar tidak ganda */
 #ruang-drawer-close { display: none }
+
+/* ===== Tombol "Buat grup" dan "Gabung grup" di tab Grup (js/grup/grup-aksi-cepat.js) ===== */
+.grup-aksi-cepat { display: flex; gap: 10px; margin-bottom: 12px; }
+.grup-aksi-cepat button { flex: 1; min-height: 44px; padding: 0 14px; border-radius: 999px; cursor: pointer; font: inherit; font-weight: 600; transition: background .15s, transform .12s; }
+.grup-aksi-cepat button:active { transform: scale(.98); }
+.grup-aksi-utama { border: 0; background: var(--warna-utama, #0891b2); color: #fff; }
+.grup-aksi-utama:hover { background: var(--warna-utama-hover, #155e75); }
+.grup-aksi-kedua { border: 1px solid var(--warna-utama, #0891b2); background: transparent; color: var(--warna-utama, #0891b2); }
+.grup-aksi-kedua:hover { background: color-mix(in srgb, var(--warna-utama, #0891b2) 12%, transparent); }

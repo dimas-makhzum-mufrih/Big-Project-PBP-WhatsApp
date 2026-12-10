@@ -176,7 +176,65 @@ function identitasPengguna(id, remote) {
 function tampilkanBanner(node, url) {
     node.hidden = !url;
     node.style.backgroundImage = url ? 'url(' + JSON.stringify(url) + ')' : '';
+    node.dataset.foto = url || '';
 }
+
+// ----- Penampil foto profil / banner (ketuk avatar atau banner untuk melihat ukuran penuh) -----
+function urlFotoAman(nilai) {
+    return NgumpulAvatar.url(nilai) || (/^data:image\/(png|jpeg|webp);base64,/i.test(nilai || '') ? nilai : '');
+}
+
+function bukaFotoProfil(nilai, judul) {
+    const src = urlFotoAman(nilai);
+    if (!src) return;
+    const dialog = document.createElement('dialog');
+    dialog.className = 'foto-profil-viewer';
+    dialog.setAttribute('aria-label', judul);
+    const kepala = document.createElement('header');
+    const teks = document.createElement('strong');
+    teks.textContent = judul;
+    const tutup = document.createElement('button');
+    tutup.type = 'button';
+    tutup.className = 'foto-profil-tutup';
+    tutup.setAttribute('aria-label', 'Tutup');
+    tutup.textContent = '×';
+    kepala.append(teks, tutup);
+    const panggung = document.createElement('div');
+    panggung.className = 'foto-profil-panggung';
+    const img = document.createElement('img');
+    img.alt = judul;
+    img.referrerPolicy = 'no-referrer';
+    img.src = src;
+    panggung.append(img);
+    dialog.append(kepala, panggung);
+    // klik gambar = perbesar / kecilkan; klik area kosong atau tombol tutup = keluar
+    img.addEventListener('click', () => dialog.classList.toggle('zoom'));
+    panggung.addEventListener('click', e => { if (e.target === panggung) dialog.close(); });
+    tutup.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', () => dialog.remove());
+    document.body.append(dialog);
+    dialog.showModal();
+    tutup.focus({ preventScroll: true });
+}
+
+// node = avatar atau banner; ambilFoto() mengembalikan alamat gambar saat diketuk (kosong = belum ada foto)
+function jadikanFotoBisaDibuka(node, ambilFoto, judul) {
+    if (!node) return;
+    node.classList.add('foto-bisa-dibuka');
+    node.setAttribute('role', 'button');
+    node.tabIndex = 0;
+    node.setAttribute('aria-label', judul);
+    node.title = 'Lihat foto';
+    node.onclick = () => bukaFotoProfil(ambilFoto(), judul);
+    node.onkeydown = e => {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        e.preventDefault();
+        bukaFotoProfil(ambilFoto(), judul);
+    };
+}
+const fotoAvatar = node => () => node.querySelector('img')?.currentSrc || node.querySelector('img')?.src || '';
+const fotoBanner = node => () => node.dataset.foto || '';
 
 // Isi bergaya info grup WhatsApp. Dipakai panel info chat dan dialog profil anggota grup.
 function bangunInfoWa(isi, id, opsi) {
@@ -338,7 +396,10 @@ function perkayaInfoKontak(dialog, id, remote) {
     isi.insertBefore(banner, identitas);
     document.getElementById('nama-info-kontak').textContent = profil.nama;
     document.getElementById('bio-info-kontak').textContent = profil.bio;
-    tampilkanAvatarChat(document.getElementById('foto-info-kontak'), id, profil.nama, profil.foto);
+    const avatarKontak = document.getElementById('foto-info-kontak');
+    tampilkanAvatarChat(avatarKontak, id, profil.nama, profil.foto);
+    jadikanFotoBisaDibuka(avatarKontak, fotoAvatar(avatarKontak), 'Foto profil ' + profil.nama);
+    jadikanFotoBisaDibuka(banner, fotoBanner(banner), 'Banner ' + profil.nama);
     identitas.appendChild(elInfo('p', 'info-username', profil.username));
     const diri = userAktif && userAktif.id === id;
     const tutup = () => dialog.close();
@@ -381,8 +442,12 @@ function perkayaPanelInfoPengguna(id) {
         const profil = identitasPengguna(id, remote);
         document.getElementById('nama-info-pengguna').textContent = profil.nama;
         document.getElementById('username-info-pengguna').textContent = profil.username;
-        tampilkanAvatarChat(document.getElementById('avatar-info-pengguna'), id, profil.nama, profil.foto);
-        tampilkanBanner(document.getElementById('banner-info-pengguna'), profil.banner);
+        const avatarPanel = document.getElementById('avatar-info-pengguna');
+        const bannerPanel = document.getElementById('banner-info-pengguna');
+        tampilkanAvatarChat(avatarPanel, id, profil.nama, profil.foto);
+        tampilkanBanner(bannerPanel, profil.banner);
+        jadikanFotoBisaDibuka(avatarPanel, fotoAvatar(avatarPanel), 'Foto profil ' + profil.nama);
+        jadikanFotoBisaDibuka(bannerPanel, fotoBanner(bannerPanel), 'Banner ' + profil.nama);
 
         isi.querySelectorAll('.info-tambahan, .info-aksi-baris').forEach(n => n.remove());
         const akhir = isi.querySelector('.contact-info-actions');

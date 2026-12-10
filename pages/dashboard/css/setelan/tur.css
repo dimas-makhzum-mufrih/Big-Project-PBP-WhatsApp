@@ -1,0 +1,40 @@
+/* Tur singkat dengan sorotan elemen + undangan kecil (js/setelan/tur.js) */
+.tur-lapis { position: fixed; inset: 0; z-index: 2000; }
+.tur-sorot {
+    position: fixed; border-radius: 14px; pointer-events: none;
+    box-shadow: 0 0 0 9999px rgba(8, 12, 20, .66), 0 0 0 3px var(--warna-utama, #0891b2);
+    transition: left .25s ease, top .25s ease, width .25s ease, height .25s ease;
+}
+.tur-sorot.tanpa { width: 0 !important; height: 0 !important; box-shadow: 0 0 0 9999px rgba(8, 12, 20, .66); }
+.tur-kartu {
+    position: fixed; width: min(340px, calc(100vw - 24px)); padding: 16px 18px;
+    border: 1px solid var(--border-warna, #e2e5ea); border-radius: 18px;
+    background: var(--bg-putih, #fff); color: var(--teks-gelap, #1b1f24);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, .4);
+}
+.tur-langkah { margin: 0 0 4px; font-size: .74rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--warna-utama, #0891b2); }
+.tur-kartu h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.tur-kartu p { margin: 0; font-size: .9rem; line-height: 1.5; color: var(--teks-redup, #6b7280); }
+.tur-titik { display: flex; gap: 5px; margin: 12px 0 2px; }
+.tur-titik i { width: 7px; height: 7px; border-radius: 50%; background: var(--border-warna, #cfd4db); }
+.tur-titik i.aktif { width: 18px; border-radius: 99px; background: var(--warna-utama, #0891b2); }
+.tur-aksi { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
+.tur-aksi .jarak { flex: 1; }
+.tur-tombol { min-height: 38px; padding: 0 16px; border-radius: 999px; cursor: pointer; font: inherit; font-weight: 600; border: 1px solid var(--border-warna, #e2e5ea); background: transparent; color: inherit; }
+.tur-tombol:hover { background: rgba(127, 127, 127, .14); }
+.tur-tombol.utama { border-color: transparent; background: var(--warna-utama, #0891b2); color: #fff; }
+.tur-tombol.utama:hover { background: var(--warna-utama-hover, #155e75); }
+.tur-tombol.polos { border-color: transparent; color: var(--teks-redup, #6b7280); }
+.tur-tombol:focus-visible { outline: 3px solid color-mix(in srgb, var(--warna-utama, #0891b2) 45%, transparent); outline-offset: 2px; }
+
+.tur-undangan {
+    position: fixed; right: 18px; bottom: 18px; z-index: 1900; width: min(320px, calc(100vw - 36px)); padding: 14px 16px;
+    border: 1px solid var(--border-warna, #e2e5ea); border-radius: 18px;
+    background: var(--bg-putih, #fff); color: var(--teks-gelap, #1b1f24); box-shadow: 0 14px 36px rgba(0, 0, 0, .32);
+    animation: tur-masuk .28s ease-out;
+}
+.tur-undangan b { display: block; margin-bottom: 2px; }
+.tur-undangan p { margin: 0 0 12px; font-size: .88rem; line-height: 1.45; color: var(--teks-redup, #6b7280); }
+.tur-undangan .tur-aksi { margin-top: 0; justify-content: flex-end; }
+@keyframes tur-masuk { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) { .tur-sorot { transition: none; } .tur-undangan { animation: none; } }

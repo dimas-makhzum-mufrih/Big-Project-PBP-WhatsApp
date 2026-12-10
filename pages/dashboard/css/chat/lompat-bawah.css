@@ -1,0 +1,17 @@
+/* Tombol bulat "lompat ke pesan terbaru" (js/chat/lompat-bawah.js) */
+.lompat-bawah {
+    position: absolute; right: 18px; bottom: 16px; z-index: 20;
+    width: 44px; height: 44px; display: grid; place-items: center; padding: 0;
+    border-radius: 50%; cursor: pointer;
+    border: 1px solid var(--border-warna, #e2e5ea);
+    background: var(--bg-putih, #fff); color: var(--teks-gelap, #1b1f24);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .22);
+    opacity: 0; transform: translateY(8px) scale(.9); pointer-events: none;
+    transition: opacity .18s, transform .18s, background .15s;
+}
+.lompat-bawah.tampil { opacity: 1; transform: none; pointer-events: auto; }
+.lompat-bawah:hover { background: var(--warna-utama, #0891b2); color: #fff; border-color: transparent; }
+.lompat-bawah:focus-visible { outline: 3px solid color-mix(in srgb, var(--warna-utama, #0891b2) 45%, transparent); outline-offset: 2px; }
+.lompat-bawah svg { width: 22px; height: 22px; }
+.lompat-bawah[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .lompat-bawah { transition: none; } }

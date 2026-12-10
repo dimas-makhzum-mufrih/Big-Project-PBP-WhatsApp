@@ -266,15 +266,40 @@ function tutupPanelLampiran() {
 
 // mic tampil kalau kolom kosong, tombol Kirim tampil kalau ada teks (seperti WhatsApp)
 function perbaruiTombolKirim() {
-    const adaTeks = !!(inputTeksKirim && inputTeksKirim.value.trim());
+    const adaTeks = !!(inputTeksKirim && inputTeksKirim.value.trim()) || (typeof adaDokumenDM === 'function' && adaDokumenDM());
     const rekam = sedangMerekamDM();
     if (btnKirimPesan) btnKirimPesan.hidden = !adaTeks || rekam;
     if (btnMic) btnMic.hidden = adaTeks && !rekam;
 }
 
+// Menu "+" chat pribadi memakai popup lingkaran ikon yang sama dengan ruang grup (NgumpulMenuLampiran).
+// Tiap item meneruskan klik ke tombol aslinya di #panel-lampiran (data-fitur), jadi pemeriksaan blokir,
+// dokumen, kamera, papan gambar, dll. tetap lewat alur masing-masing.
+function bukaMenuLampiranDM() {
+    if (!btnLampir || typeof NgumpulMenuLampiran === 'undefined') return false;
+    // item yang tombol aslinya belum ada (mis. papan gambar belum dimuat) tidak ditampilkan
+    const lewatPanel = fitur => document.querySelector('[data-fitur="lampir-' + fitur + '"]')
+        ? () => document.querySelector('[data-fitur="lampir-' + fitur + '"]')?.click() : null;
+    const bila = fn => () => { if (chatAktifId && !chatTerblokir(chatAktifId)) fn(chatAktifId); };
+    const daftar = [
+        { label: 'Dokumen', ikon: 'fa-file-lines', warna: '#7c5cfc', aksi: lewatPanel('dokumen') },
+        { label: 'Foto & video', ikon: 'fa-image', warna: '#3b82f6', aksi: lewatPanel('media') },
+        { label: 'Papan gambar', ikon: 'fa-paintbrush', warna: '#8b5cf6', aksi: lewatPanel('papan') },
+        { label: 'Kamera', ikon: 'fa-camera', warna: '#0ea5e9', aksi: lewatPanel('kamera') },
+        { label: 'Lokasi', ikon: 'fa-location-dot', warna: '#16a34a', aksi: lewatPanel('lokasi') },
+        { label: 'Polling', ikon: 'fa-square-poll-horizontal', warna: '#f59e0b', aksi: lewatPanel('polling') },
+        { label: 'Bagikan username', ikon: 'fa-user', warna: '#14b8a6', aksi: lewatPanel('kontak') },
+        { label: 'Jadwalkan', ikon: 'fa-clock', warna: '#e0457b', aksi: bila(jadwalDM) },
+        { label: 'Terjadwal', ikon: 'fa-calendar-check', warna: '#0d9488', aksi: bila(daftarJadwalDM) }
+    ].filter(item => item.aksi);
+    NgumpulMenuLampiran.buka(btnLampir, daftar);
+    return true;
+}
+
 if (btnLampir && panelLampiran) {
     btnLampir.addEventListener('click', event => {
         event.stopPropagation();
+        if (bukaMenuLampiranDM()) { tutupPanelLampiran(); return; }
         const buka = panelLampiran.hidden;
         panelLampiran.hidden = !buka;
         btnLampir.setAttribute('aria-expanded', String(buka));
@@ -307,6 +332,10 @@ async function kirimPesanAktif() {
     if (!peer || chatTerblokir(peer) || mengirimTeksDM || sedangMerekamDM()) return;
     if (antreanGambar.length) {
         await kirimSemuaGambarAntrean();
+        return;
+    }
+    if (typeof adaDokumenDM === 'function' && adaDokumenDM()) {
+        await kirimDokumenAntreanDM();
         return;
     }
     const teksAwal = inputTeksKirim.value;
