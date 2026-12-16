@@ -51,3 +51,18 @@ Setelah papan dibuat, frontend mengirim pesan teks biasa lewat `/api/direct-mess
 
 ## Cakupan sekarang
 Papan sudah bisa dibuat dari tombol + di chat pribadi dan di grup (menu lingkaran ikon, item "Papan gambar"). Di grup, pilihan akses `semua` atau `pilihan` memakai daftar anggota grup. Unduh PNG dan zoom jalan di sisi klien.
+
+## Alat Pro (bidang tambahan goresan, tanpa perubahan server)
+Server menyimpan goresan apa adanya, jadi alat Pro hanya menambah bidang di goresan `s` dan bentuk:
+| Bidang | Arti |
+|---|---|
+| `br` | jenis kuas: `kaligrafi` atau `airbrush` (kosong = biasa) |
+| `al` | opasitas 0.05 sampai 1 |
+| `sm` | simetri cermin: `h` kiri-kanan, `v` atas-bawah, `hv` empat arah (berlaku untuk goresan bebas, garis, panah, persegi, elips) |
+| `pr` | bernilai 1 kalau titik membawa tekanan: `p` berisi `[x, y, tekanan 0-1]` |
+
+Klien lama mengabaikan bidang ini dan menggambar goresan biasa. Penggambarnya sama di semua klien, jadi peserta tanpa Premium tetap melihat goresan Pro persis sama.
+
+Op izin Pro: `{ id, papan, uid, ts, t: "pro", fitur: ["stabilizer","tekanan","kuas","warna","simetri","unduhhd"] }`.
+Dikirim oleh pembuat papan yang Premium lewat menu "Bagikan alat Pro ke peserta". Klien memakai op `pro` terbaru dari `uid` pembuat papan (server mengisi `uid` dari token, jadi tidak bisa dipalsukan) untuk membuka alat Pro bagi peserta di papan itu. Op ini bukan goresan: tidak digambar dan tidak ikut undo.
+

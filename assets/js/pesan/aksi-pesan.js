@@ -30,6 +30,7 @@
         balas: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v2"/>',
         teruskan: '<polyline points="15 17 20 12 15 7"/><path d="M4 18v-2a4 4 0 0 1 4-4h12"/>',
         edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+        info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
         tutup: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
         hapus: '<path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/>'
     };
@@ -233,6 +234,71 @@
     dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
     dlg.addEventListener("close", function () { targetEdit = null; });
 
+
+    /* ---------- info pesan grup: siapa yang sudah membaca (hanya pengirim) ---------- */
+    var dlgInfo = el("dialog", "ap-dialog");
+    dlgInfo.setAttribute("aria-labelledby", "ap-judul-info");
+    dlgInfo.innerHTML =
+        '<div class="ap-form">' +
+        '<header class="ap-kepala"><h2 id="ap-judul-info">Info pesan</h2>' +
+        '<button type="button" class="ap-tutup" aria-label="Tutup"></button></header>' +
+        '<div class="ap-badan ap-info-isi" aria-live="polite"></div>' +
+        '<footer class="ap-kaki"><button type="button" class="ap-batal">Tutup</button></footer></div>';
+    document.body.appendChild(dlgInfo);
+    dlgInfo.querySelector(".ap-tutup").appendChild(svg("tutup"));
+    var isiInfo = dlgInfo.querySelector(".ap-info-isi"), tokenInfo = 0;
+    dlgInfo.querySelector(".ap-batal").addEventListener("click", function () { dlgInfo.close(); });
+    dlgInfo.querySelector(".ap-tutup").addEventListener("click", function () { dlgInfo.close(); });
+    dlgInfo.addEventListener("click", function (e) { if (e.target === dlgInfo) dlgInfo.close(); });
+    dlgInfo.addEventListener("close", function () { tokenInfo++; });
+
+    function barisOrang(orang) {
+        var r = el("div", "rx-detail-baris");
+        var av = el("span", "rx-detail-avatar");
+        if (orang.image) {
+            var im = document.createElement("img");
+            im.src = orang.image; im.alt = ""; im.loading = "lazy";
+            av.appendChild(im);
+        } else av.textContent = String(orang.name || orang.username || "?").trim().charAt(0).toUpperCase();
+        var t = el("span", "rx-detail-teks");
+        t.appendChild(el("strong", "", orang.name || orang.username || "Pengguna"));
+        if (orang.username) t.appendChild(el("small", "", "@" + orang.username));
+        r.append(av, t);
+        return r;
+    }
+
+    function bagianInfo(judul, daftar, kosong) {
+        var b = el("section", "ap-info-bagian");
+        b.appendChild(el("h3", "ap-info-judul", judul + " (" + daftar.length + ")"));
+        if (!daftar.length) b.appendChild(el("p", "ap-ket", kosong));
+        else daftar.forEach(function (o) { b.appendChild(barisOrang(o)); });
+        return b;
+    }
+
+    async function bukaInfoGrup(idPesan) {
+        var aktif = window.NgumpulRuang && window.NgumpulRuang.active && window.NgumpulRuang.active();
+        if (!aktif || typeof NgumpulAuth === "undefined") return kabar("Info pesan tidak tersedia.");
+        var token = ++tokenInfo;
+        isiInfo.replaceChildren(el("p", "ap-ket", "Memuat..."));
+        if (!dlgInfo.open) dlgInfo.showModal();
+        try {
+            var data = await NgumpulAuth.api("channels/" + encodeURIComponent(aktif.cid) +
+                "/messages/" + encodeURIComponent(idPesan) + "/readers");
+            if (token !== tokenInfo) return;
+            var waktu = data.sentAt ? new Date(data.sentAt).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" }) : "";
+            isiInfo.replaceChildren();
+            if (waktu) isiInfo.appendChild(el("p", "ap-ket", "Terkirim " + waktu));
+            isiInfo.appendChild(bagianInfo("Sudah membaca", data.readers || [], "Belum ada yang membaca."));
+            isiInfo.appendChild(bagianInfo("Belum membaca", data.remaining || [], "Semua anggota sudah membaca."));
+        } catch (error) {
+            if (token !== tokenInfo) return;
+            var pesan = error && error.status === 403 ? "Hanya pengirim yang bisa melihat info pesan."
+                : error && error.status === 404 ? "Pesan tidak ditemukan atau sudah dihapus."
+                : "Gagal memuat info pesan. Coba lagi.";
+            isiInfo.replaceChildren(el("p", "ap-galat", pesan));
+        }
+    }
+
     /* ---------- teruskan pesan ---------- */
     function bisaTeruskan() {
         return typeof window.bukaDialogTeruskanPesan === "function";
@@ -382,6 +448,8 @@
             try { await window.NgumpulRuang.react(baris.dataset.message, "👍"); }
             catch (error) { kabar(error.message); }
         }));
+        if (bubble.classList.contains("kirim") && idHapus)
+            daftar.push(item("info", "Info pesan", function () { bukaInfoGrup(idHapus); }));
         if (bubble.classList.contains("kirim") && teks) daftar.push(item("edit", "Edit", function () { editGrup(bubble); }));
         if (hapusG) daftar.push(hapusG);
         return daftar;

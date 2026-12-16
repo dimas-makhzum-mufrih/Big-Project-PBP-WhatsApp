@@ -119,7 +119,11 @@
     // - sudah login : pilihan akun itu (ngumpul_tema_<id>), kalau belum ada pakai pilihan terakhir (ngumpul_tema)
     // - belum login : pilihan terakhir (ngumpul_tema), supaya halaman login ikut tema
     // - tema premium DIKUNCI untuk akun yang bukan premium, jatuh ke tema bawaan
+    // Percobaan sementara tema premium (tidak disimpan; hilang saat dimuat ulang)
+    var percobaan = null;
+
     function getTheme() {
+        if (percobaan && TEMA[percobaan]) return percobaan;
         var id = sesiId();
         var s = (id && baca(KEY_TEMA + "_" + id)) || baca(KEY_TEMA);
 
@@ -369,6 +373,7 @@
         var def = TEMA[id];
         if (!def) return false;
         if (def.premium && !isPremium()) return false;
+        percobaan = null;
 
         var akun = sesiId();
         if (akun) tulis(KEY_TEMA + "_" + akun, id); // pilihan milik akun ini
@@ -376,6 +381,24 @@
         transisiGanti();
         apply();
         pembuka(id);
+        return true;
+    }
+
+    // Memasang tema (termasuk premium) hanya di halaman ini, tanpa menyimpannya. Dipakai untuk pratinjau di iframe. Berhenti lewat selesaiCoba().
+    // tanpaPembuka=true dipakai halaman pratinjau (iframe) supaya tidak memutar animasi pembuka
+    function coba(id, tanpaPembuka) {
+        if (!TEMA[id]) return false;
+        percobaan = id;
+        if (!tanpaPembuka) transisiGanti();
+        apply();
+        if (!tanpaPembuka) pembuka(id);
+        return true;
+    }
+    function selesaiCoba() {
+        if (!percobaan) return false;
+        percobaan = null;
+        transisiGanti();
+        apply();
         return true;
     }
 
@@ -461,6 +484,9 @@
         isPremium: isPremium,
         getTheme: getTheme,
         setTheme: setTheme,
+        coba: coba,
+        selesaiCoba: selesaiCoba,
+        sedangCoba: function () { return percobaan; },
         toggleTheme: toggleTheme,
         getSkyMode: getSkyMode,
         setSkyMode: setSkyMode,

@@ -106,3 +106,13 @@ Dipindah dari `belum-aktif` dan dipasang ke tombol **+ > Papan gambar** di chat 
 - Daftar chat: kerangka (skeleton) saat memuat dan tampilan kosong yang lebih ramah.
 - Pesan galat 409 saat sematan penuh: "Sematan penuh. Lepas satu pesan yang disematkan dulu, atau buka Premium untuk 5 sematan." (`dm-data.js`).
 - Tidak ada perubahan backend atau endpoint.
+
+## Tambahan v3m
+- Menu aksi pesan grup: item "Info pesan" (hanya di pesan milik sendiri) memanggil `GET /api/channels/:channelId/messages/:messageId/readers` dan menampilkan daftar Sudah membaca / Belum membaca.
+- Papan gambar Pro (assets/js/pesan/papan-gambar.js): penstabil garis (halus dan tali dengan garis tali di kanvas), tekanan stylus, kuas kaligrafi dan airbrush, opasitas, simetri cermin, roda warna, pipet, riwayat warna, unduh HD transparan.
+- Izin Pro per papan: pemilik Premium membagikan alat Pro ke peserta lewat op `pro` (lihat docs/PAPAN_GAMBAR_API.md). Peserta tanpa Premium tetap melihat semua goresan Pro; hanya tombol alatnya yang terkunci.
+- Pratinjau tema premium: klik tema terkunci membuka lembar pratinjau (iframe pages/dashboard/tema-pratinjau.html) yang menampilkan contoh daftar chat dan percakapan dengan tema itu. Hanya melihat; tema akun dan tampilan aplikasi tidak berubah (js/setelan/tema-coba.js, css/setelan/tema-coba.css).
+- Pembatasan alat Pro dicek di sisi tampilan; penegakan penuh di server menyusul.
+
+
+- Papan gambar gratis: palet tetap 24 warna bergradasi, tanpa pemilih warna bebas. Roda warna, pipet, dan riwayat tetap Pro.

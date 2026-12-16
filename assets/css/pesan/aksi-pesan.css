@@ -371,3 +371,10 @@ html[data-theme="synthwave"] .reaction-badge.mine, html[data-theme="synthwave"] 
 .rx-detail-avatar { background: var(--warna-utama); color: var(--teks-kontras, #fff); }
 html[data-theme="gameboy"] .reaction-badge.mine { background: #8bac0f; color: #0f380f; box-shadow: inset 0 0 0 2px #0f380f; }
 html[data-theme="gameboy"] .rx-detail-avatar { background: #0f380f; color: #9bbc0f; }
+
+
+/* info pesan grup (dibaca oleh / belum membaca) */
+.ap-info-isi { max-height: min(60vh, 460px); overflow-y: auto; padding-bottom: 12px; }
+.ap-info-bagian + .ap-info-bagian { margin-top: 14px; }
+.ap-info-judul { margin: 0 0 4px; font-size: .86rem; font-weight: 700; color: var(--teks-redup); }
+.ap-info-isi .rx-detail-baris { padding-left: 0; padding-right: 0; }
