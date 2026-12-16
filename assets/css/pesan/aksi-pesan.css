@@ -1,0 +1,380 @@
+/* Menu aksi pesan, dialog edit & teruskan (aksi-pesan.js). Semua warna dari variabel tema. */
+.ap-ikon { width: 18px; height: 18px; flex: none; display: block; }
+
+/* ---------- pemicu (chevron di sudut gelembung) ---------- */
+.chat-bubble .ap-pemicu {
+    position: absolute; top: 3px; right: 3px; z-index: 2;
+    display: grid; place-items: center; width: 24px; height: 22px; padding: 0;
+    border: 0; border-radius: 8px; cursor: pointer; color: inherit;
+    background: color-mix(in srgb, var(--bg-putih) 70%, transparent);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .18);
+    opacity: 0; transform: translateY(-2px) scale(.92);
+    transition: opacity .14s, transform .14s;
+}
+.chat-bubble .ap-pemicu .ap-ikon { width: 16px; height: 16px; color: var(--teks-gelap); }
+.chat-bubble:hover .ap-pemicu,
+.chat-bubble .ap-pemicu:focus-visible,
+.chat-bubble .ap-pemicu[aria-expanded="true"],
+.chat-bubble.ap-bubble-aktif .ap-pemicu { opacity: 1; transform: none; }
+.chat-bubble .ap-pemicu:focus-visible { outline: 2px solid var(--warna-utama); outline-offset: 1px; }
+@media (hover: none) { .chat-bubble .ap-pemicu { opacity: .75; transform: none; } }
+.chat-bubble.ap-bubble-aktif { filter: brightness(.97); }
+
+/* tombol lama diganti menu: sematkan & teruskan tidak lagi melayang di samping gelembung */
+.chat-bubble .btn-pin-message { display: none !important; }
+.btn-forward-message, .btn-forward-message.aksi-pesan-terbuka { display: none !important; }
+/* penanda pesan tersemat di footer gelembung */
+.chat-bubble:has(.btn-pin-message.tersemat) .message-footer::before,
+.chat-bubble.ap-tersemat .message-footer::before {
+    content: ""; width: 12px; height: 12px; margin-right: auto; opacity: .6; background: currentColor;
+    -webkit-mask: var(--ap-mask-pin) center / contain no-repeat; mask: var(--ap-mask-pin) center / contain no-repeat;
+}
+:root {
+    --ap-mask-pin: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M12 17v5'/><path d='M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z'/></svg>");
+    --ap-mask-kirim: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><polyline points='15 17 20 12 15 7'/><path d='M4 18v-2a4 4 0 0 1 4-4h12'/></svg>");
+}
+.message-edited { opacity: .8; font-style: italic; }
+
+/* ---------- dropdown ---------- */
+.ap-menu, html .message-context-menu {
+    position: fixed; z-index: 5000; min-width: 190px; padding: 6px;
+    background: var(--bg-putih); color: var(--teks-gelap);
+    border: 1px solid var(--border-warna); border-radius: 14px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, .28), 0 2px 6px rgba(0, 0, 0, .12);
+    animation: ap-muncul .13s ease-out; transform-origin: top right;
+}
+.ap-menu[hidden], html .message-context-menu[hidden] { display: none; }
+.ap-menu.ap-sembunyi, .message-context-menu.ap-sembunyi { visibility: hidden; }
+@keyframes ap-muncul { from { opacity: 0; transform: translateY(-4px) scale(.97); } to { opacity: 1; transform: none; } }
+.ap-item, html .message-context-menu button {
+    display: flex; align-items: center; gap: 12px; width: 100%; min-height: 40px; padding: 8px 12px;
+    border: 0; border-radius: 9px; background: transparent; color: inherit; font: inherit; font-size: .92rem;
+    text-align: left; cursor: pointer;
+}
+.ap-item .ap-ikon, .message-context-menu .ap-ikon { color: var(--teks-redup); }
+.ap-item:hover, .ap-item:focus-visible, html .message-context-menu button:hover, html .message-context-menu button:focus-visible {
+    background: var(--warna-tipis); outline: none;
+}
+.ap-item:hover .ap-ikon, .ap-item:focus-visible .ap-ikon, .message-context-menu button:hover .ap-ikon { color: var(--warna-utama); }
+.ap-item.bahaya, .ap-item.bahaya .ap-ikon { color: #d64545; }
+.ap-item.redup { opacity: .55; }
+.message-context-menu button img { display: none; }
+
+.ap-toast {
+    position: fixed; z-index: 5200; left: 50%; bottom: 84px; transform: translate(-50%, 10px);
+    padding: 9px 16px; border-radius: 999px; font-size: .86rem; pointer-events: none; opacity: 0;
+    background: var(--teks-gelap); color: var(--bg-putih); box-shadow: 0 6px 20px rgba(0, 0, 0, .3);
+    transition: opacity .18s, transform .18s;
+}
+.ap-toast.tampil { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- dialog edit ---------- */
+.ap-dialog, .forward-message-dialog {
+    width: min(460px, calc(100vw - 24px)); max-height: min(86vh, 680px); padding: 0; overflow: hidden;
+    border: 1px solid var(--border-warna); border-radius: 18px; background: var(--bg-putih); color: var(--teks-gelap);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .38); font-family: inherit;
+}
+.ap-dialog::backdrop, .forward-message-dialog::backdrop { background: rgba(10, 12, 20, .5); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.ap-dialog[open], .forward-message-dialog[open] { animation: ap-dialog .18s ease-out; }
+@keyframes ap-dialog { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+.ap-form, .forward-message-form { display: flex; flex-direction: column; max-height: inherit; margin: 0; }
+.ap-kepala, .forward-message-header {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 14px 12px 20px;
+    border-bottom: 1px solid var(--border-warna);
+}
+.ap-kepala h2, .forward-message-header h2 { margin: 0; font-size: 1.08rem; font-weight: 700; }
+.ap-tutup, .forward-message-close {
+    display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%;
+    background: transparent; color: var(--teks-redup); cursor: pointer; font-size: 0;
+}
+.ap-tutup:hover, .forward-message-close:hover, .ap-tutup:focus-visible, .forward-message-close:focus-visible {
+    background: var(--bg-abu-input); color: var(--teks-gelap);
+}
+.ap-badan { padding: 16px 20px 6px; }
+.ap-badan textarea {
+    width: 100%; min-height: 110px; max-height: 40vh; resize: vertical; box-sizing: border-box; padding: 12px 14px;
+    border: 1px solid var(--border-warna); border-radius: 12px; background: var(--bg-abu-input); color: var(--teks-gelap);
+    font: inherit; line-height: 1.45;
+}
+.ap-badan textarea:focus { outline: 2px solid var(--warna-utama); outline-offset: 0; border-color: transparent; }
+.ap-ket { margin: 8px 2px 0; font-size: .76rem; color: var(--teks-redup); line-height: 1.4; }
+.ap-galat { min-height: 1.2em; margin: 6px 2px 0; font-size: .82rem; color: #d64545; font-weight: 600; }
+.ap-kaki, .forward-message-footer {
+    display: flex; justify-content: flex-end; gap: 10px; padding: 12px 20px 16px; border-top: 0;
+}
+.ap-kaki button, .forward-message-footer button {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 96px; min-height: 42px;
+    padding: 8px 18px; border-radius: 999px; font: inherit; font-weight: 600; font-size: .92rem; cursor: pointer;
+    border: 1px solid var(--border-warna); background: transparent; color: var(--teks-gelap);
+}
+.ap-kaki .ap-simpan, .forward-message-footer .forward-message-submit {
+    background: var(--warna-utama); border-color: var(--warna-utama); color: var(--teks-kontras);
+}
+.ap-kaki .ap-simpan:hover, .forward-message-footer .forward-message-submit:hover:not(:disabled) { background: var(--warna-utama-hover, var(--warna-utama)); filter: brightness(1.05); }
+.forward-message-footer .forward-message-submit:disabled { opacity: .45; }
+
+/* ---------- dialog teruskan ---------- */
+.forward-message-instruction { margin: 14px 20px 8px; font-size: .88rem; }
+.ap-cuplikan {
+    display: flex; align-items: flex-start; gap: 10px; margin: 0 20px 10px; padding: 9px 12px;
+    border-left: 3px solid var(--warna-utama); border-radius: 4px 10px 10px 4px;
+    background: var(--warna-tipis); color: var(--teks-gelap); font-size: .86rem; line-height: 1.4;
+}
+.ap-cuplikan .ap-ikon { width: 16px; height: 16px; margin-top: 2px; color: var(--warna-utama); }
+.ap-cuplikan span { min-width: 0; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.forward-message-search { margin: 0 20px 6px; }
+.forward-message-search input {
+    border-radius: 999px; padding: 10px 16px; min-height: 42px; border: 1px solid var(--border-warna);
+}
+.forward-message-search input:focus { outline: 2px solid var(--warna-utama); border-color: transparent; }
+.forward-contact-list { padding: 0 12px; }
+.forward-contact {
+    display: grid; grid-template-columns: 42px minmax(0, 1fr) 22px; gap: 12px; align-items: center;
+    min-height: 62px; padding: 6px 8px; border: 0; border-radius: 12px; cursor: pointer; transition: background .12s;
+}
+.forward-contact:hover { background: var(--bg-abu-input); }
+.forward-contact:has(input:checked) { background: var(--warna-tipis); }
+.forward-contact .ap-avatar {
+    grid-column: 1; grid-row: 1; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%;
+    font-weight: 700; color: #fff; background: hsl(var(--ap-hue, 210) 45% 46%);
+}
+.forward-contact .forward-contact-details { grid-column: 2; grid-row: 1; }
+.forward-contact input { grid-column: 3; grid-row: 1; width: 20px; height: 20px; margin: 0; accent-color: var(--warna-utama); }
+.forward-contact:not(:has(.ap-avatar)) { grid-template-columns: minmax(0, 1fr) 22px; }
+.forward-contact:not(:has(.ap-avatar)) .forward-contact-details { grid-column: 1; }
+.forward-contact:not(:has(.ap-avatar)) input { grid-column: 2; }
+.forward-group-note { margin: 6px 20px 4px; font-size: .76rem; }
+.forward-list-status { padding: 6px 20px; }
+.forward-message-footer .forward-message-submit::before {
+    content: ""; width: 17px; height: 17px; background: currentColor;
+    -webkit-mask: var(--ap-mask-kirim) center / contain no-repeat; mask: var(--ap-mask-kirim) center / contain no-repeat;
+}
+.forward-message-footer .forward-message-submit svg { display: none; }
+
+@media (max-width: 520px) {
+    .ap-dialog, .forward-message-dialog { margin: auto auto 0; width: 100vw; max-width: 100vw; border-radius: 18px 18px 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ap-menu, .ap-dialog[open], .forward-message-dialog[open], .message-context-menu { animation: none; }
+}
+
+/* bar sematan grup (meniru bar chat pribadi) */
+.ap-bar-grup[hidden] { display: none; }
+.ap-bar-grup .ap-ikon { width: 16px; height: 16px; }
+.ap-unpin {
+    display: grid; place-items: center; flex: none; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%;
+    background: transparent; color: var(--teks-redup); cursor: pointer;
+}
+.ap-unpin:hover { background: var(--bg-abu-input); color: var(--teks-gelap); }
+.ap-unpin:focus-visible { outline: 2px solid var(--warna-utama); outline-offset: 2px; }
+.ap-unpin .ap-ikon { width: 16px; height: 16px; }
+
+/* tombol Teruskan yang belum bisa dipakai: klik jatuh ke footer sehingga petunjuk muncul */
+.forward-message-footer .forward-message-submit:disabled { pointer-events: none; }
+.ap-kaki .ap-simpan.belum { opacity: .55; }
+.forward-list-status:not(:empty) { color: var(--teks-gelap); font-weight: 600; }
+
+/* =====================================================================
+   Hapus pesan: pesan yang dihapus, dialog pilihan, toast "Urungkan"
+   Semua warna lewat variabel tema, jadi ikut berganti otomatis.
+   ===================================================================== */
+.chat-bubble.pesan-dihapus {
+    font-style: italic; color: var(--teks-redup);
+    background: color-mix(in srgb, var(--bg-abu-input) 70%, transparent);
+    border: 1px dashed var(--border-warna); box-shadow: none; filter: none;
+}
+.chat-bubble.pesan-dihapus .timestamp { font-style: normal; }
+.pesan-dihapus-isi { display: inline-flex; align-items: center; gap: 7px; font-size: .9rem; }
+.ikon-pesan-dihapus { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; opacity: .8; }
+
+.toast-hapus-pesan {
+    position: fixed; z-index: 5300; left: 50%; bottom: 86px; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 16px; max-width: calc(100% - 32px); box-sizing: border-box;
+    padding: 10px 12px 10px 18px; border-radius: 999px; font-size: .88rem; white-space: nowrap;
+    background: var(--teks-gelap); color: var(--bg-putih); box-shadow: 0 8px 24px rgba(0, 0, 0, .3);
+    animation: hapus-toast-masuk .2s ease-out;
+}
+@keyframes hapus-toast-masuk { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+.toast-hapus-pesan[hidden] { display: none; }
+.toast-hapus-pesan button {
+    padding: 6px 12px; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--bg-putih) 18%, transparent);
+    color: inherit; font: inherit; font-weight: 700; cursor: pointer;
+}
+.toast-hapus-pesan button:hover { background: color-mix(in srgb, var(--bg-putih) 30%, transparent); }
+.toast-hapus-pesan button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.toast-hapus-pesan button[hidden] { display: none; }
+
+.dialog-hapus-pesan {
+    width: min(400px, calc(100vw - 24px)); border-radius: 18px; overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .38);
+}
+.dialog-hapus-pesan::backdrop { background: rgba(10, 12, 20, .5); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.dialog-hapus-pesan[open] { animation: ap-dialog .18s ease-out; }
+.dialog-hapus-pesan .detail-panel-content { padding: 22px 22px 18px; }
+.dialog-hapus-pesan h2 { margin: 0 0 12px; font-size: 1.12rem; }
+.hapus-pesan-cuplikan {
+    margin: 0 0 12px; padding: 9px 12px; border-left: 3px solid var(--warna-utama); border-radius: 4px 10px 10px 4px;
+    background: var(--bg-abu-input); color: var(--teks-gelap); font-size: .88rem; line-height: 1.4;
+    overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.hapus-pesan-cuplikan[hidden] { display: none; }
+.dialog-hapus-pesan .grup-form-aksi { flex-direction: column; align-items: stretch; margin-top: 14px; gap: 8px; }
+.dialog-hapus-pesan .grup-form-aksi button { width: 100%; padding: 11px 14px; border-radius: 12px; font-size: .92rem; }
+.dialog-hapus-pesan .hapus-pesan-bahaya { background: #d64545; color: #fff; }
+.dialog-hapus-pesan .hapus-pesan-bahaya:hover { background: #bf3535; }
+.dialog-hapus-pesan .hapus-pesan-batal { border-color: transparent; background: transparent; color: var(--teks-redup); }
+.dialog-hapus-pesan .hapus-pesan-batal:hover { background: var(--bg-abu-input); color: var(--teks-gelap); }
+.dialog-hapus-pesan [hidden] { display: none; }
+
+@media (max-width: 600px) {
+    .dialog-hapus-pesan { margin: auto auto 0; width: 100vw; max-width: 100vw; border-radius: 18px 18px 0 0; }
+    .toast-hapus-pesan { white-space: normal; border-radius: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .toast-hapus-pesan, .dialog-hapus-pesan[open] { animation: none; } }
+
+/html[data-theme="gameboy"] .dialog-hapus-pesan, html[data-theme="terminal"] .dialog-hapus-pesan,
+html[data-theme="gameboy"] .toast-hapus-pesan, html[data-theme="terminal"] .toast-hapus-pesan {
+    border: 2px solid var(--warna-utama); border-radius: 0; box-shadow: 4px 4px 0 var(--warna-utama);
+}
+html[data-theme="gameboy"] .dialog-hapus-pesan *, html[data-theme="terminal"] .dialog-hapus-pesan *,
+html[data-theme="gameboy"] .toast-hapus-pesan *, html[data-theme="terminal"] .toast-hapus-pesan * { border-radius: 0 !important; }
+html[data-theme="gameboy"] .chat-bubble.pesan-dihapus, html[data-theme="terminal"] .chat-bubble.pesan-dihapus { border-radius: 0; }
+html[data-theme="terminal"] .dialog-hapus-pesan, html[data-theme="terminal"] .toast-hapus-pesan { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+
+html[data-theme="synthwave"] .dialog-hapus-pesan { border-color: var(--warna-utama); box-shadow: 0 0 0 1px var(--warna-utama), 0 0 28px color-mix(in srgb, var(--warna-utama) 55%, transparent); }
+html[data-theme="synthwave"] .toast-hapus-pesan { box-shadow: 0 0 18px color-mix(in srgb, var(--warna-utama) 60%, transparent); }
+html .message-row .chat-bubble.pesan-dihapus { padding-right: 36px !important; min-width: 150px; }
+
+/* label "Draf:" di daftar chat */
+.card-draf { color: var(--warna-utama); font-weight: 700; }/* =====================================================================
+   PEMICU PANAH, DROPDOWN, REAKSI: gaya WhatsApp, warna mengikuti tema
+   ===================================================================== */
+/* panah tanpa kotak: hanya panah di atas pudaran warna gelembung */
+html .chat-bubble .ap-pemicu {
+    top: 0; right: 0; width: 44px; height: 30px; padding: 4px 6px 0 0; justify-content: end; align-items: start;
+    border-radius: 0 inherit 0 0; background: linear-gradient(to left, var(--ap-bg, var(--bg-putih)) 52%, transparent);
+    -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; transform: translateX(4px);
+}
+html .chat-bubble:hover .ap-pemicu, html .chat-bubble .ap-pemicu:focus-visible,
+html .chat-bubble .ap-pemicu[aria-expanded="true"], html .chat-bubble.ap-bubble-aktif .ap-pemicu { transform: none; }
+html .chat-bubble .ap-pemicu .ap-ikon { width: 18px; height: 18px; color: var(--teks-redup); transition: color .12s; }
+html .chat-bubble .ap-pemicu:hover .ap-ikon, html .chat-bubble .ap-pemicu[aria-expanded="true"] .ap-ikon { color: var(--teks-gelap); }
+html .chat-bubble .ap-pemicu:focus-visible { outline: 2px solid var(--warna-utama); outline-offset: -2px; border-radius: 8px; }
+html .chat-bubble.ap-bubble-aktif { filter: none; }
+
+/* dropdown: daftar rata penuh, tanpa kotak per item */
+html .ap-menu, html .message-context-menu {
+    min-width: 210px; padding: 6px 0; border-radius: 14px; overflow: hidden; transform-origin: top right;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, .26), 0 1px 3px rgba(0, 0, 0, .14);
+    animation: ap-muncul .16s cubic-bezier(.2, .8, .3, 1);
+}
+html .ap-item, html .message-context-menu button {
+    min-height: 44px; padding: 8px 22px 8px 18px; border-radius: 0; gap: 16px; font-size: .94rem;
+    transition: background-color .1s;
+}
+html .ap-item .ap-ikon { width: 19px; height: 19px; }
+html .ap-item:hover, html .ap-item:focus-visible, html .message-context-menu button:hover, html .message-context-menu button:focus-visible {
+    background: color-mix(in srgb, var(--warna-utama) 12%, transparent);
+}
+html .ap-item.bahaya { margin-top: 0; }
+html .ap-item.bahaya::before { content: ""; position: absolute; }
+html .ap-item + .ap-item.bahaya { position: relative; box-shadow: inset 0 1px 0 var(--border-warna); }
+
+/* popup pilih reaksi: pil melayang, emoji muncul bergantian */
+html .reaksi-popup-picker {
+    gap: 2px; padding: 6px 8px; border: 1px solid var(--border-warna); border-radius: 999px; background: var(--bg-putih);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .24), 0 1px 3px rgba(0, 0, 0, .12);
+}
+html .reaksi-popup-picker.rx-buka { animation: rx-popup .18s cubic-bezier(.2, .9, .3, 1.15); transform-origin: bottom center; }
+html .reaksi-popup-picker.rx-buka .reaksi-cepat { animation: rx-emoji .26s cubic-bezier(.2, .9, .3, 1.4) backwards; }
+html .reaksi-popup-picker.rx-buka .reaksi-cepat:nth-child(2) { animation-delay: .025s; }
+html .reaksi-popup-picker.rx-buka .reaksi-cepat:nth-child(3) { animation-delay: .05s; }
+html .reaksi-popup-picker.rx-buka .reaksi-cepat:nth-child(4) { animation-delay: .075s; }
+html .reaksi-popup-picker.rx-buka .reaksi-cepat:nth-child(5) { animation-delay: .1s; }
+html .reaksi-popup-picker.rx-buka .reaksi-cepat:nth-child(6) { animation-delay: .125s; }
+html .reaksi-popup-picker.rx-buka .reaksi-cepat:nth-child(7) { animation-delay: .15s; }
+@keyframes rx-popup { from { opacity: 0; transform: translateY(8px) scale(.92); } to { opacity: 1; transform: none; } }
+@keyframes rx-emoji { from { opacity: 0; transform: translateY(10px) scale(.4); } to { opacity: 1; transform: none; } }
+html .reaksi-popup-picker .reaksi-cepat { width: 40px; height: 40px; font-size: 24px; transition: transform .14s cubic-bezier(.2, .9, .3, 1.4), background-color .12s; }
+html .reaksi-popup-picker .reaksi-cepat:hover { background: transparent; transform: scale(1.3) translateY(-3px); }
+html .reaksi-popup-picker .reaksi-cepat.dipilih { background: color-mix(in srgb, var(--warna-utama) 20%, transparent); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--warna-utama) 55%, transparent); }
+html .reaksi-popup-picker .reaksi-lainnya { background: var(--bg-abu-input); color: var(--teks-redup); margin-left: 4px; }
+html .reaksi-popup-picker .reaksi-lainnya:hover { background: var(--warna-tipis); color: var(--warna-utama); transform: scale(1.08); }
+.rx-plus { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* tombol senyum di samping gelembung: warna dari tema */
+html .btn-react-trigger { width: 30px; height: 30px; }
+html .btn-react-trigger:hover { background: var(--warna-tipis); }
+html .ikon-reaksi-pesan .ikon-reaksi-latar { fill: var(--teks-redup); opacity: .85; }
+html .ikon-reaksi-pesan .ikon-reaksi-wajah { fill: var(--bg-putih); }
+html .btn-react-trigger:hover .ikon-reaksi-pesan .ikon-reaksi-latar { fill: var(--warna-utama); opacity: 1; }
+
+/* badge reaksi: pil kecil menempel di sudut bawah gelembung */
+html .message-content:has(.reaction-bar) { margin-bottom: 8px; }
+html .reaction-bar {
+    gap: 0; margin-top: -9px; padding: 0 3px; border: 1px solid var(--border-warna); border-radius: 999px;
+    background: var(--bg-putih); box-shadow: 0 1px 4px rgba(0, 0, 0, .16); z-index: 2; position: relative;
+    margin-left: 10px; margin-right: 10px;
+}
+html .message-row.kirim .reaction-bar { margin-left: auto; }
+html .reaction-badge {
+    display: inline-flex; align-items: center; gap: 3px; min-width: 0; height: 22px; padding: 0 5px; border-radius: 999px;
+    font-size: .74rem; line-height: 1; color: var(--teks-redup); transition: background-color .12s, transform .12s;
+}
+html .reaction-badge .reaction-emoji { font-size: 15px; line-height: 1; }
+html .reaction-badge .reaction-count { font-weight: 700; font-variant-numeric: tabular-nums; }
+html .reaction-badge:hover { background: var(--bg-abu-input); }
+html .reaction-badge.mine { background: color-mix(in srgb, var(--warna-utama) 18%, transparent); color: var(--warna-utama); }
+html .reaction-badge:active { transform: scale(.92); }
+
+/* rincian reaksi */
+.rx-detail {
+    position: fixed; z-index: 5100; width: min(300px, calc(100vw - 16px)); max-height: 56vh; display: flex; flex-direction: column;
+    background: var(--bg-putih); color: var(--teks-gelap); border: 1px solid var(--border-warna); border-radius: 16px; overflow: hidden;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, .3); animation: ap-muncul .15s ease-out;
+}
+.rx-detail-judul { padding: 12px 16px 8px; font-weight: 700; font-size: .92rem; border-bottom: 1px solid var(--border-warna); }
+.rx-detail-daftar { overflow-y: auto; padding: 4px 0; }
+.rx-detail-baris {
+    display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 16px; border: 0; background: transparent;
+    color: inherit; font: inherit; text-align: left;
+}
+button.rx-detail-baris { cursor: pointer; }
+button.rx-detail-baris:hover, button.rx-detail-baris:focus-visible { background: color-mix(in srgb, var(--warna-utama) 12%, transparent); outline: none; }
+.rx-detail-avatar { width: 36px; height: 36px; flex: none; display: grid; place-items: center; overflow: hidden; border-radius: 50%; font-weight: 700; font-size: .9rem; }
+.rx-detail-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.rx-detail-teks { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.rx-detail-teks strong { font-size: .9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rx-detail-teks small { color: var(--teks-redup); font-size: .74rem; }
+.rx-detail-emoji { font-size: 22px; line-height: 1; }
+
+/html[data-theme="gameboy"] .reaksi-popup-picker, html[data-theme="gameboy"] .reaction-bar, html[data-theme="gameboy"] .rx-detail, html[data-theme="gameboy"] .reaksi-popup-picker *, html[data-theme="gameboy"] .reaction-badge, html[data-theme="gameboy"] .rx-detail * { border-radius: 0 !important; }
+html[data-theme="gameboy"] .reaksi-popup-picker, html[data-theme="gameboy"] .reaction-bar, html[data-theme="gameboy"] .rx-detail { border: 3px solid #0f380f; box-shadow: 3px 3px 0 #0f380f; background: #9bbc0f; color: #0f380f; }
+html[data-theme="gameboy"] .reaction-badge { color: #0f380f; }
+html[data-theme="gameboy"] .reaction-badge.mine, html[data-theme="gameboy"] .reaksi-popup-picker .reaksi-cepat.dipilih { background: #0f380f; color: #9bbc0f; box-shadow: none; }
+html[data-theme="gameboy"] .reaksi-popup-picker .reaksi-lainnya { background: #8bac0f; color: #0f380f; }
+
+html[data-theme="terminal"] .reaksi-popup-picker, html[data-theme="terminal"] .reaction-bar, html[data-theme="terminal"] .rx-detail, html[data-theme="terminal"] .reaksi-popup-picker *, html[data-theme="terminal"] .reaction-badge, html[data-theme="terminal"] .rx-detail * { border-radius: 2px !important; }
+html[data-theme="terminal"] .reaksi-popup-picker, html[data-theme="terminal"] .reaction-bar, html[data-theme="terminal"] .rx-detail { background: #0a120a; border: 1px solid #1f9d3f; box-shadow: 0 0 10px rgba(51, 255, 102, .25); color: #33ff66; font-family: "Courier New", monospace; }
+html[data-theme="terminal"] .reaction-badge { color: #33ff66; }
+html[data-theme="terminal"] .reaction-badge.mine, html[data-theme="terminal"] .reaksi-popup-picker .reaksi-cepat.dipilih { background: rgba(51, 255, 102, .18); box-shadow: inset 0 0 0 1px #33ff66; color: #33ff66; }
+
+html[data-theme="synthwave"] .reaksi-popup-picker, html[data-theme="synthwave"] .reaction-bar, html[data-theme="synthwave"] .rx-detail { border-color: rgba(255, 79, 216, .55); box-shadow: 0 0 16px rgba(255, 79, 216, .3), 0 6px 20px rgba(0, 0, 0, .4); }
+html[data-theme="synthwave"] .reaction-badge.mine, html[data-theme="synthwave"] .reaksi-popup-picker .reaksi-cepat.dipilih { background: rgba(255, 79, 216, .22); box-shadow: inset 0 0 0 1px #ff4fd8; color: #ff9ae9; }
+
+@media (prefers-reduced-motion: reduce) {
+    html .reaksi-popup-picker.rx-buka, html .reaksi-popup-picker.rx-buka .reaksi-cepat, .rx-detail, html .ap-menu { animation: none; }
+}
+
+/* penyempurnaan lanjutan */
+.rx-detail-avatar { background: var(--warna-utama); color: var(--teks-kontras, #fff); }
+html[data-theme="gameboy"] .reaction-badge.mine { background: #8bac0f; color: #0f380f; box-shadow: inset 0 0 0 2px #0f380f; }
+html[data-theme="gameboy"] .rx-detail-avatar { background: #0f380f; color: #9bbc0f; }
+
+
+/* info pesan grup (dibaca oleh / belum membaca) */
+.ap-info-isi { max-height: min(60vh, 460px); overflow-y: auto; padding-bottom: 12px; }
+.ap-info-bagian + .ap-info-bagian { margin-top: 14px; }
+.ap-info-judul { margin: 0 0 4px; font-size: .86rem; font-weight: 700; color: var(--teks-redup); }
+.ap-info-isi .rx-detail-baris { padding-left: 0; padding-right: 0; }

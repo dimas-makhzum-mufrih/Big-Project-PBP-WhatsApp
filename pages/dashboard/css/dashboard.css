@@ -132,7 +132,7 @@ input {
 .dropdown-option .ikon {
     width: 18px;
     height: 18px;
-    color: var(--warna-utama)
+    color: var(--aksen-teks)
 }
 
 .dropdown-sekat {
@@ -181,7 +181,7 @@ input {
 }
 
 .tab.aktif {
-    color: var(--warna-utama);
+    color: var(--aksen-teks);
     border-color: var(--warna-utama);
     font-weight: 600
 }
@@ -324,7 +324,7 @@ input {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 50%
+    border-radius: inherit;
 }
 
 .card-meta {
@@ -402,3 +402,84 @@ input {
 
 /* Menu titik tiga harus selalu di atas tab (tema dengan backdrop-filter membuat stacking context di header) */
 .header-kiri { position: relative; z-index: 30 }
+
+/* ===== Polish akhir ===== */
+/* Item menu ⋮ berbentuk <button>: samakan dengan item biasa (tidak abu-abu bawaan browser) */
+button.dropdown-option {
+    width: 100%;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: .95rem;
+    text-align: left;
+    cursor: pointer
+}
+
+button.dropdown-option:hover,
+button.dropdown-option:focus-visible {
+    background: var(--warna-tipis);
+    outline: 0
+}
+
+.dropdown-option {
+    transition: background .15s
+}
+
+/* Daftar chat lebih lega dan halus */
+.chat-card {
+    transition: background .15s, transform .15s, box-shadow .15s
+}
+
+.search-bar-input {
+    transition: border-color .15s, box-shadow .15s
+}
+
+/* Ikon Font Awesome: isi penuh, bukan garis */
+.ikon.fa,
+.ikon-fa {
+    fill: currentColor;
+    stroke: none
+}
+
+/* Ikon Font Awesome: isi penuh, bukan garis */
+.ikon.fa,
+.ikon-fa {
+    fill: currentColor;
+    stroke: none
+}
+
+/* ---------- Tombol bulat seragam (bentuk sama di semua tema; warna tetap ikut tema) ---------- */
+:root { --bulat: 40px; --bulat-ikon: 18px; }
+.message-search-toggle,
+.active-chat-header .grup-tombol-sekunder,
+.grup-chat-header .grup-tombol-sekunder,
+.ruang-actions .ruang-icon,
+.ruang-header .ruang-icon,
+.ruang-group-header .ruang-icon,
+.ruang-composer > .ruang-icon,
+.btn-lampir, .btn-mic,
+.active-chat-footer .btn-plus,
+.active-chat-footer .btn-emoji,
+.active-chat-footer .btn-format {
+    box-sizing: border-box;
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: var(--bulat);
+    height: var(--bulat);
+    min-width: var(--bulat);
+    min-height: var(--bulat);
+    aspect-ratio: 1 / 1;
+    padding: 0;
+    border-radius: 50%;
+}
+.ruang-group-header .ruang-icon { --bulat: 34px; }
+.message-search-toggle .ikon, .message-search-toggle .search-field-icon,
+.ruang-actions .ruang-icon .ikon, .ruang-composer > .ruang-icon .ikon,
+.active-chat-header .grup-tombol-sekunder .ikon {
+    width: var(--bulat-ikon);
+    height: var(--bulat-ikon);
+}
+.active-chat-header, .ruang-actions { gap: 6px; }
+/* ikon Font Awesome rata tengah & tidak tertarik garis */
+svg.ikon > use[href^="#i-"] { transform-box: fill-box; }

@@ -51,15 +51,23 @@ function adaGambar(v) { return typeof v === 'string' && /^(https?:\/\/|data:imag
         if (nilai && valEl[field]) valEl[field].textContent = nilai;
     });
 
-    // Nama diketik -> draft ikut diperbarui
-    if (inputNama) inputNama.addEventListener('input', simpanDraft);
+    // Nama diketik -> draft ikut diperbarui, penghitung huruf ikut berubah
+    const hitungNama = document.getElementById('hitung-nama');
+    const segarkanHitung = () => {
+        if (!inputNama || !hitungNama) return;
+        const n = inputNama.value.length;
+        hitungNama.textContent = n + '/' + (inputNama.maxLength || 60);
+        hitungNama.classList.toggle('hampir', n >= (inputNama.maxLength || 60) - 8);
+    };
+    if (inputNama) inputNama.addEventListener('input', () => { simpanDraft(); segarkanHitung(); });
+    segarkanHitung();
 
     // ===== Tombol kembali ke Panel Pengaturan (draft dibuang) =====
     const btnBack = document.getElementById('btn-back-dashboard');
     if (btnBack) {
         btnBack.addEventListener('click', () => {
             hapusDraft();
-            window.location.href = '../dashboard/dashboard.html#settings';
+            window.location.replace('../dashboard/dashboard.html#settings');
         });
     }
 
@@ -79,15 +87,66 @@ function adaGambar(v) { return typeof v === 'string' && /^(https?:\/\/|data:imag
     const imgAvatarOutput = document.getElementById('img-avatar-output');
     const avatarDefaultIcon = document.querySelector('.avatar-default-icon');
 
+    const avatarContainer = document.getElementById('avatar-preview-container');
+    let bannerSaatIni = '';
     function tampilkanAvatar(dataUrl) {
         if (!adaGambar(dataUrl) || !imgAvatarOutput) return;
         imgAvatarOutput.src = dataUrl;
         imgAvatarOutput.style.display = 'block';
         if (avatarDefaultIcon) avatarDefaultIcon.style.display = 'none';
+        jadikanBisaDibuka(avatarContainer, () => imgAvatarOutput.src, 'Foto profil');
     }
     function tampilkanBanner(dataUrl) {
         if (!adaGambar(dataUrl) || !bannerContainer) return;
         bannerContainer.style.backgroundImage = 'url(' + JSON.stringify(dataUrl) + ')';
+        bannerSaatIni = dataUrl;
+        jadikanBisaDibuka(bannerContainer, () => bannerSaatIni, 'Banner');
+    }
+
+    // --- Penampil foto: ketuk foto profil atau banner untuk melihatnya penuh ---
+    function bukaFoto(src, judul) {
+        if (!adaGambar(src)) return;
+        const dialog = document.createElement('dialog');
+        dialog.className = 'foto-profil-viewer';
+        dialog.setAttribute('aria-label', judul);
+        const kepala = document.createElement('header');
+        const teks = document.createElement('strong');
+        teks.textContent = judul;
+        const tutup = document.createElement('button');
+        tutup.type = 'button';
+        tutup.className = 'foto-profil-tutup';
+        tutup.setAttribute('aria-label', 'Tutup');
+        tutup.textContent = '×';
+        kepala.append(teks, tutup);
+        const panggung = document.createElement('div');
+        panggung.className = 'foto-profil-panggung';
+        const img = document.createElement('img');
+        img.alt = judul;
+        img.src = src;
+        panggung.append(img);
+        dialog.append(kepala, panggung);
+        img.addEventListener('click', () => dialog.classList.toggle('zoom'));
+        panggung.addEventListener('click', e => { if (e.target === panggung) dialog.close(); });
+        tutup.addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+        dialog.addEventListener('close', () => dialog.remove());
+        document.body.append(dialog);
+        dialog.showModal();
+        tutup.focus({ preventScroll: true });
+    }
+    function jadikanBisaDibuka(node, ambilSrc, judul) {
+        if (!node) return;
+        node.classList.add('foto-bisa-dibuka');
+        node.setAttribute('role', 'button');
+        node.tabIndex = 0;
+        node.setAttribute('aria-label', 'Lihat ' + judul.toLowerCase());
+        // tombol kamera dan "Ganti banner" tetap membuka pemilih berkas, bukan penampil
+        node.onclick = e => { if (!e.target.closest('label, input, button')) bukaFoto(ambilSrc(), judul); };
+        node.onkeydown = e => {
+            if (e.target !== node || (e.key !== 'Enter' && e.key !== ' ')) return;
+            e.preventDefault();
+            bukaFoto(ambilSrc(), judul);
+        };
     }
 
     // muat gambar yang pernah tersimpan
@@ -105,10 +164,13 @@ function adaGambar(v) { return typeof v === 'string' && /^(https?:\/\/|data:imag
     const btnBatalCrop = document.getElementById('crop-batal');
     const btnTerapkanCrop = document.getElementById('crop-terapkan');
 
-    // bentuk: 'lingkaran' (foto profil 1:1) atau 'persegi' (banner 4:1, sama dengan kotak 640x160)
+    // bentuk: 'lingkaran' (foto profil 1:1) atau 'persegi' (banner 16:9, seperti banner profil WhatsApp).
+    // Di layar ponsel hanya strip tengah (sekitar 2,13:1) yang tampil, dan foto profil menutup tengah bawah.
+    // Karena itu bingkai banner memakai panduan area aman (lihat gambar()).
+    const RASIO_STRIP = 2.13;
     const MODE = {
         avatar: { bentuk: 'lingkaran', rasio: 1, keluar: [400, 400], judul: 'Potong foto profil', kunci: 'avatar' },
-        banner: { bentuk: 'persegi', rasio: 4, keluar: [1280, 320], judul: 'Potong banner', kunci: 'banner' }
+        banner: { bentuk: 'persegi', rasio: 16 / 9, keluar: [1280, 720], judul: 'Potong banner', kunci: 'banner', panduan: true }
     };
 
     const c = {            // state cropper
@@ -150,6 +212,41 @@ function adaGambar(v) { return typeof v === 'string' && /^(https?:\/\/|data:imag
         ctx.lineWidth = 2;
         ctx.strokeStyle = '#fff';
         ctx.stroke();
+
+        if (c.mode.panduan) gambarPanduanBanner();
+    }
+
+    // Panduan area aman banner: pita atas dan bawah akan terpotong di ponsel, setengah lingkaran di tengah bawah
+    // adalah tempat foto profil.
+    function gambarPanduanBanner() {
+        const { fx, fy, fw, fh } = c;
+        const tinggiStrip = fw / RASIO_STRIP;
+        const sisa = Math.max(0, (fh - tinggiStrip) / 2);
+        ctx.save();
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.32)';
+        ctx.fillRect(fx, fy, fw, sisa);
+        ctx.fillRect(fx, fy + fh - sisa, fw, sisa);
+        ctx.setLineDash([6, 5]);
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+        ctx.beginPath();
+        ctx.moveTo(fx, fy + sisa); ctx.lineTo(fx + fw, fy + sisa);
+        ctx.moveTo(fx, fy + fh - sisa); ctx.lineTo(fx + fw, fy + fh - sisa);
+        ctx.stroke();
+        const r = fw * 0.108; // foto profil 84 px pada kartu 390 px
+        const cx = fx + fw / 2, cy = fy + fh - sisa;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, Math.PI, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+        ctx.font = '600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.textBaseline = 'top';
+        ctx.fillText('Tampil di HP', fx + 8, fy + sisa + 6);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText('Foto profil', cx, cy - 6);
+        ctx.restore();
     }
 
     function ubahZoom(zoomBaru) {
@@ -176,7 +273,7 @@ function adaGambar(v) { return typeof v === 'string' && /^(https?:\/\/|data:imag
         } else {
             c.fw = c.W - 32;
             c.fh = Math.round(c.fw / c.mode.rasio);
-            c.H = Math.round(c.W * 0.55);
+            c.H = c.fh + 32;
         }
         c.fx = Math.round((c.W - c.fw) / 2);
         c.fy = Math.round((c.H - c.fh) / 2);
@@ -207,7 +304,7 @@ function adaGambar(v) { return typeof v === 'string' && /^(https?:\/\/|data:imag
             judulCrop.textContent = c.mode.judul;
             petunjukCrop.textContent = c.mode.bentuk === 'lingkaran'
                 ? 'Geser gambar agar wajah berada di dalam lingkaran, lalu atur zoom.'
-                : 'Geser gambar agar bagian terbaik berada di dalam bingkai banner, lalu atur zoom.';
+                : 'Rasio 16:9 (ideal 1920 × 1080). Bagian yang terang di antara garis putus-putus yang tampil di HP. Hindari menaruh teks di bawah foto profil.';
             overlay.hidden = false;
             document.body.style.overflow = 'hidden';
             siapkanStage();
@@ -240,8 +337,12 @@ function adaGambar(v) { return typeof v === 'string' && /^(https?:\/\/|data:imag
         const sx = (c.fx - c.ox) / s, sy = (c.fy - c.oy) / s; // area gambar asli di dalam frame
         octx.drawImage(c.img, sx, sy, c.fw / s, c.fh / s, 0, 0, ow, oh);
         const type = c.mode.kunci;
-        let data = out.toDataURL('image/jpeg', 0.86);
-        if (data.length > 700000) data = out.toDataURL('image/jpeg', 0.65);
+        // server menerima paling besar 512 KB setelah dekode: turunkan kualitas bertahap sampai muat
+        let data = '';
+        for (const mutu of [0.86, 0.76, 0.66, 0.56, 0.46]) {
+            data = out.toDataURL('image/jpeg', mutu);
+            if (data.length * 0.75 < 500000) break;
+        }
         btnTerapkanCrop.disabled = btnBatalCrop.disabled = true;
         try {
             const { url } = await NgumpulAuth.api('profile/media', { method: 'POST', body: { type, data } });
@@ -401,6 +502,7 @@ function adaGambar(v) { return typeof v === 'string' && /^(https?:\/\/|data:imag
         simpanProfil(user.id, saved);
         if (touched) return;
         inputNama.value = saved.nama;
+        segarkanHitung();
         valEl.username.textContent = saved.username || usernameKosong;
         valEl.bio.textContent = saved.bio || bioKosong;
     }).catch(error => tampilkanToast('Profil gagal dimuat', error.message));
@@ -422,6 +524,14 @@ function adaGambar(v) { return typeof v === 'string' && /^(https?:\/\/|data:imag
             valEl.username.textContent = '@' + profile.username;
             simpanProfil(user.id, { nama: profile.displayName || user.nama,
                 username: valEl.username.textContent, bio: profile.bio || '' });
+            // Samakan nama akun (data login) dengan nama tampilan.
+            if (profile.displayName) {
+                try {
+                    await NgumpulAuth.api('auth/update-user', { method: 'POST', body: { name: profile.displayName } });
+                } catch (error) {
+                    console.warn('Nama akun belum ikut diperbarui:', error);
+                }
+            }
             hapusDraft();
             tampilkanToast();
         } catch (error) {

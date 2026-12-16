@@ -1,11 +1,11 @@
 import re
 from pal import T,block
-names=list(T)+['goldenhour','pastelparty']
+names=list(T)+['goldenhour']
 out=["""/* =====================================================================
    NGUMPUL - TEMA BERGAYA (palet + bentuk + hiasan + gerak)
    Dimuat otomatis oleh theme.js hanya saat tema bergaya dipakai.
    Tema: gameboy, terminal, synthwave, nebula, supernova, stardust,
-         lavender, sunflower, lotus, goldenhour (+ gaya Pastel Party).
+         lavender, sunflower, lotus, goldenhour.
    Tingkat hiasan (atribut html[data-hiasan]): penuh | ringan | polos
    ===================================================================== */
 """]

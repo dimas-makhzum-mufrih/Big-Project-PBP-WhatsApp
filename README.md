@@ -5,19 +5,18 @@ Aplikasi chat berbasis web, nanti di-convert ke mobile dan desktop.
 
 ## Struktur Folder
 
-| Folder / File        | Fungsi                                                              |
-| -------------------- | ------------------------------------------------------------------- |
-| `assets/css/`        | File tampilan (style)                                               |
-| `assets/js/`         | File JavaScript (logika di sisi browser)                            |
-| `assets/img/`        | Gambar bawaan aplikasi (logo, ikon, dll)                            |
-| `pages/`             | Halaman aplikasi: login, chat, status, profil                       |
-| `pages/dashboard/kontak.html`, `kontak.css`, `kontak.js`, `kontak-data.js` | Tampilan, alur, dan penyimpanan fitur kontak |
-| `assets/js/negara-data.js` | Daftar kode negara bersama untuk registrasi dan kontak |
-| `config/`            | Pengaturan, misal koneksi database. **Jangan commit password asli** |
-| `uploads/`           | Gambar yang dikirim user. Isinya **tidak ikut di-upload** ke GitHub |
-| `.gitignore`         | Daftar file yang tidak ikut ke GitHub (hanya leader yang edit)      |
-| `README.md`          | Halaman depan repo ini (hanya leader yang edit)                     |
-| `PANDUAN_ANGGOTA.md` | Panduan Git & aturan kerja tim. **Wajib dibaca**                    |
+| Folder / File | Fungsi |
+| ------------- | ------ |
+| `index.html` | Landing, daftar, masuk |
+| `assets/js/` | JavaScript bersama, dikelompokkan: `inti/` (auth, sesi), `tema/`, `pesan/` (aksi, balas, format, emoji), `panggilan/`, `halaman-awal/`, `notifikasi/`, `belum-aktif/` |
+| `assets/css/` | Gaya bersama: `inti/`, `tema/`, `pesan/`, `belum-aktif/` |
+| `assets/img/`, `assets/vendor/` | Gambar bawaan; pustaka pihak ketiga (LiveKit, QR) |
+| `pages/auth`, `profile`, `account`, `arsip-berbintang` | Halaman masuk/OTP, profil, akun, arsip dan pesan berbintang |
+| `pages/dashboard/` | Aplikasi utama. `js/` dan `css/` dibagi per fitur: `chat/`, `teman/`, `grup/`, `panggilan/`, `setelan/` |
+| `gen/` | Pembuat CSS tema (`python gen/build_baru.py` menulis `assets/css/tema/tema-baru.css`) |
+| `docs/` | `PETA_KODE.md`, `arsitektur.drawio` (peta visual), dan panduan tim |
+| `ENDPOINT.md` | Daftar endpoint server |
+| `Dockerfile`, `nginx.conf` | Build dan penyajian. Ubah daftar jalur di Dockerfile bila file dipindah |
 
 > Struktur ini bisa berubah menyesuaikan stack yang dipakai. Kalau ada perubahan, leader yang update tabel ini.
 
@@ -39,3 +38,6 @@ Aplikasi chat berbasis web, nanti di-convert ke mobile dan desktop.
 
 [[Demo Ngobrol] https://youtu.be/2HXMDIzdVOc?si=JHfcA0j_2R3co4Zo](https://youtu.be/2HXMDIzdVOc?si=JHfcA0j_2R3co4Zo)
 Klik link untuk menonton.
+
+## Lisensi ikon
+Sebagian ikon (sematkan, dokumen, foto, lokasi, polling, perisai, mahkota, kuas) memakai Font Awesome Free (CC BY 4.0, https://fontawesome.com/license/free), disematkan sebagai simbol SVG di `pages/dashboard/dashboard.html` dan `pages/account/account.html`.
