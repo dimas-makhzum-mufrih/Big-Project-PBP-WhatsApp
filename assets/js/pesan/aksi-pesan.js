@@ -85,6 +85,7 @@
     }
 
     function salinTeks(teks) {
+        if (!teks) return;
         function cadangan() {
             var t = el("textarea");
             t.value = teks; t.style.cssText = "position:fixed;opacity:0;top:0;left:0";
@@ -261,7 +262,7 @@
             av.appendChild(im);
         } else av.textContent = String(orang.name || orang.username || "?").trim().charAt(0).toUpperCase();
         var t = el("span", "rx-detail-teks");
-        t.appendChild(el("strong", "", orang.name || orang.username || "Pengguna"));
+        t.appendChild(el("strong", "", (window.NgumpulTeman && orang.userId && NgumpulTeman.alias(orang.userId)) || orang.name || orang.displayName || orang.username || "Anggota"));
         if (orang.username) t.appendChild(el("small", "", "@" + orang.username));
         r.append(av, t);
         return r;
@@ -435,7 +436,7 @@
         if (window.NgumpulBalas && komposer && !komposer.hidden) {
             daftar.push(item("balas", "Balas", function () { window.NgumpulBalas.mulaiGrup(baris); }));
         }
-        if (teks) daftar.push(item("salin", "Salin", function () { salinTeks(teks); }));
+        if (teks) daftar.push(item("salin", "Salin", function () { if (!bubble.classList.contains("pesan-dihapus")) salinTeks(teks); }));
         {
             var idG = baris.dataset.message;
             var tersematG = baris.dataset.pinned === "true";
@@ -450,7 +451,7 @@
         }));
         if (bubble.classList.contains("kirim") && idHapus)
             daftar.push(item("info", "Info pesan", function () { bukaInfoGrup(idHapus); }));
-        if (bubble.classList.contains("kirim") && teks) daftar.push(item("edit", "Edit", function () { editGrup(bubble); }));
+        if (bubble.classList.contains("kirim") && teks) daftar.push(item("edit", "Edit", function () { if (!bubble.classList.contains("pesan-dihapus")) editGrup(bubble); }));
         if (hapusG) daftar.push(hapusG);
         return daftar;
     }

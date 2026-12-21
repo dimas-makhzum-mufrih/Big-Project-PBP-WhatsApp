@@ -698,5 +698,5 @@
 .premium-tombol { padding: 13px; border: 0; border-radius: 14px; background: var(--warna-utama); color: var(--teks-kontras, #fff); font: inherit; font-weight: 600; cursor: pointer; }
 .premium-tombol:hover { filter: brightness(1.07); }
 .premium-tombol-sekunder { background: transparent; color: var(--teks-gelap); border: 1px solid var(--border-warna); }
-html[data-theme="pastelparty"] .premium-hero, html[data-theme="pastelparty"] .premium-tabel, html[data-theme="pastelparty"] .premium-tombol { border: 3px solid var(--tinta, #3b2d4f); box-shadow: 4px 4px 0 var(--tinta, #3b2d4f); }
+html:is([data-theme="pastelparty"], [data-theme="pastelpartydark"], [data-theme="winterpastel"], [data-theme="winterpastelnight"]) .premium-hero, html:is([data-theme="pastelparty"], [data-theme="pastelpartydark"], [data-theme="winterpastel"], [data-theme="winterpastelnight"]) .premium-tabel, html:is([data-theme="pastelparty"], [data-theme="pastelpartydark"], [data-theme="winterpastel"], [data-theme="winterpastelnight"]) .premium-tombol { border: 3px solid var(--tinta, #3b2d4f); box-shadow: 4px 4px 0 var(--tinta, #3b2d4f); }
 html[data-theme="gameboy"] .premium-hero, html[data-theme="gameboy"] .premium-tabel, html[data-theme="gameboy"] .premium-tombol, html[data-theme="gameboy"] .premium-mahkota { border-radius: 0; }

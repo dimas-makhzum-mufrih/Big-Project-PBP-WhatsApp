@@ -80,7 +80,8 @@
         if (id === sayaId()) return 'Kamu';
         try { if (window.NgumpulGrupDasar && NgumpulGrupDasar.nama) { var n = NgumpulGrupDasar.nama(id); if (n) return n; } } catch (e) { }
         try { var p = getProfilChat(id); if (p && p.nama) return p.nama; } catch (e) { }
-        return 'Pengguna';
+        try { if (window.NgumpulTeman) { var a = NgumpulTeman.alias(id); if (a) return a; NgumpulTeman.muatProfilRingan(id); var r = NgumpulTeman.profilDari(id); if (r && (r.displayName || r.username)) return r.displayName || r.username; } } catch (e) { }
+        return 'Anggota';
     }
     function warnaOrang(id) {
         var h = 0, s = String(id);

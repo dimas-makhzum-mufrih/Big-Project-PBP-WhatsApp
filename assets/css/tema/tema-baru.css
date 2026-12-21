@@ -394,3 +394,13 @@ html[data-theme="keplerazure"]:not([data-hiasan="polos"]) .chat-card.aktif { box
     html[data-theme="keplerazure"] .header-kiri, html[data-theme="keplerazure"] .active-chat-header, html[data-theme="keplerazure"] .ruang-header,
     html[data-theme="keplerazure"] .active-chat-footer, html[data-theme="keplerazure"] .ruang-composer { animation: none; }
 }
+
+/* ---------- Salju turun (latar hidup) ---------- */
+.latar-hidup[data-jenis="saljuturun"] { overflow: hidden; }
+.latar-hidup[data-jenis="saljuturun"] .saljuh { position: absolute; top: -12px; left: var(--x); width: var(--s); height: var(--s); border-radius: 50%; background: #fff; opacity: var(--o, .85); box-shadow: 0 0 6px 1px rgba(190, 220, 255, .8); will-change: transform; }
+html[data-theme="winterpastel"][data-hiasan="penuh"] .latar-hidup .saljuh, html[data-theme="winterpastelnight"][data-hiasan="penuh"] .latar-hidup .saljuh { animation: wp-salju calc(var(--t, 12s) * var(--kec, 1)) linear infinite; animation-delay: var(--d, 0s); }
+html[data-theme="winterpastel"][data-hiasan="ringan"] .latar-hidup .saljuh, html[data-theme="winterpastelnight"][data-hiasan="ringan"] .latar-hidup .saljuh { top: var(--y, 30%); }
+html[data-theme="winterpastel"] .latar-hidup .saljuh { background: #fff; box-shadow: 0 0 7px 2px rgba(110, 160, 225, .55); }
+html[data-theme="winterpastelnight"] .latar-hidup .saljuh { box-shadow: 0 0 8px 2px rgba(190, 225, 255, .75); }
+@keyframes wp-salju { 0% { transform: translate(0, 0); } 25% { transform: translate(calc(var(--dx, 30px) * .5), 28vh); } 50% { transform: translate(calc(var(--dx, 30px) * -.4), 56vh); } 75% { transform: translate(calc(var(--dx, 30px) * .6), 84vh); } 100% { transform: translate(0, 112vh); } }
+@media (prefers-reduced-motion: reduce) { .latar-hidup[data-jenis="saljuturun"] .saljuh { animation: none !important; } }

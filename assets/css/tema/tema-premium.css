@@ -463,6 +463,30 @@ html[data-tone="dark"] {
     --pv-acc: #e8892b;
 }
 
+.pv-winterpastel {
+    --pv-bg: linear-gradient(135deg, #e3f0ff 0%, #f7fbff 55%, #d8f0f7 100%);
+    --pv-border: #b9d4f2;
+    --pv-line: #bfdcff;
+    --pv-acc: #4a8fe0;
+}
+.pv-winterpastelnight {
+    --pv-bg: linear-gradient(135deg, #1f2f5c 0%, #16213f 60%, #1f4a7a 100%);
+    --pv-border: #36508a;
+    --pv-line: #27498a;
+    --pv-acc: #ffd66b;
+}
+.pv-cocoa {
+    --pv-bg: #f6ebe1;
+    --pv-border: #e6d2c1;
+    --pv-line: #ecd0b8;
+    --pv-acc: #b9805a;
+}
+.pv-pastelpartydark {
+    --pv-bg: linear-gradient(135deg, #3a2760 0%, #2a2150 55%, #233a66 100%);
+    --pv-border: #4a3a78;
+    --pv-line: #5b4299;
+    --pv-acc: #ff9fc8;
+}
 .pv-pastelparty {
     --pv-bg: linear-gradient(135deg, #fff0f7 0%, #f1e8ff 55%, #e4f2ff 100%);
     --pv-border: #eadff5;
@@ -971,3 +995,8 @@ html[data-objek="sembunyi"] .latar-hidup .bara { display: none; }
 .pv-liquidglass { --pv-bg: radial-gradient(circle at 20% 25%,#8aa4ff,transparent 55%), radial-gradient(circle at 80% 30%,#ff9ad5,transparent 55%), radial-gradient(circle at 60% 90%,#86e6d2,transparent 55%), #eef2ff; --pv-border: #d5ddf5; --pv-line: rgba(255,255,255,.8); --pv-acc: #6b8bff; }
 .pv-keplerazure { --pv-bg: radial-gradient(circle at 75% 35%,#fff 0 6%,#3d8bff 7% 14%,transparent 15%), linear-gradient(150deg,#040b1a,#0f2f6a); --pv-border: #14305a; --pv-line: #1747a8; --pv-acc: #8fc0ff; }
 .pv-boomerang { --pv-bg: radial-gradient(ellipse 30% 55% at 28% 50%,rgba(214,244,255,.85),transparent 70%), radial-gradient(ellipse 30% 55% at 72% 50%,rgba(214,244,255,.85),transparent 70%), #061424; --pv-border: #174263; --pv-line: #1a6a96; --pv-acc: #d6f4ff; }
+
+.tema-pack[data-pack="pastel"] {
+    --pack-a: #ffc4da;
+    --pack-b: #9cc4f2;
+}

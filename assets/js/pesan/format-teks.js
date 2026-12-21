@@ -2,7 +2,7 @@
  *
  * Gaya WhatsApp / Discord
  *   *tebal*  **tebal**   _miring_   __garis bawah__   ~coret~  ~~coret~~
- *   ||spoiler||          `kode`     ```blok kode```   "> " di awal baris = baris kode
+ *   ||beku||             `kode`     ```blok kode```   "> " di awal baris = baris kode
  * Warna & gaya ala Ngumpul (kurung kurawal + NOMOR, tanpa kata bahasa apa pun, jadi netral untuk semua bahasa):
  *   {12: teks}          nomor 1-64 = urutan kotak di papan warna (kiri ke kanan, atas ke bawah)
  *                       1-16 normal | 17-32 terang | 33-48 lembut (pastel) | 49-64 gelap   -> 16 x 4 = 64 warna
@@ -85,6 +85,7 @@
             }
             if (c === "`" && (m = /^`[^`\n]+`/.exec(teks.slice(i)))) { dorong(); out.push({ t: "kode", v: m[0].slice(1, -1) }); i += m[0].length; continue; }
             if (c === "}") { dorong(); out.push({ t: "wtutup" }); i++; continue; }
+            if (c === "@" && !/[\p{L}\p{N}_@]/u.test(teks[i - 1] || "") && (tm = /^@[a-z0-9_]{3,24}/i.exec(teks.slice(i)))) { buf += tm[0]; i += tm[0].length; continue; }
             if (c === "h" && (tm = RE_URL.exec(teks.slice(i)))) {
                 var u = tm[0].replace(/[.,;:!?)\]]+$/, "");
                 dorong(); out.push({ t: "tautan", v: u }); i += u.length; continue;
@@ -198,7 +199,9 @@
                     e.className = "fx-spoiler";
                     e.tabIndex = 0;
                     e.setAttribute("role", "button");
-                    e.setAttribute("aria-label", "Spoiler, tekan untuk menampilkan");
+                    e.setAttribute("aria-label", "Teks beku, tekan untuk memecahkan es");
+                    e.dataset.kunciBeku = kunciBeku + "#" + (nomorBeku++);
+                    if (SUDAH_PECAH.has(e.dataset.kunciBeku)) { e.classList.add("buka"); e.removeAttribute("role"); e.removeAttribute("tabindex"); }
                 }
                 renderAnak(a.anak, e, g);
                 induk.appendChild(e);
@@ -210,7 +213,70 @@
         renderAnak(pohon(token(teks)), induk, g);
     }
 
+    // ---------- daftar (list) ----------
+    var RE_BUTIR = /^\s{0,3}([-•]|\d{1,3}[.)])\s+(.*)$/;
+    function sebutan(frag) {
+        // tandai @username (hanya di luar blok/baris kode)
+        var saya = "";
+        try { saya = String(userAktif && userAktif.username || "").toLowerCase(); } catch (e) { }
+        var jalan = document.createTreeWalker(frag, NodeFilter.SHOW_TEXT, {
+            acceptNode: function (n) {
+                if (!/@[a-z0-9_]{3,24}/i.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+                for (var p = n.parentNode; p && p !== frag; p = p.parentNode) {
+                    if (p.nodeType === 1 && (p.tagName === "CODE" || p.tagName === "PRE" || p.tagName === "A" || (p.classList && p.classList.contains("fx-baris-kode")))) return NodeFilter.FILTER_REJECT;
+                }
+                return NodeFilter.FILTER_ACCEPT;
+            }
+        });
+        var daftar = [], n;
+        while ((n = jalan.nextNode())) daftar.push(n);
+        daftar.forEach(function (node) {
+            var teks = node.nodeValue, re = /(^|[^a-z0-9_@])@([a-z0-9_]{3,24})/gi, m, akhir = 0, adaUbah = false;
+            var out = document.createDocumentFragment();
+            while ((m = re.exec(teks))) {
+                var mulai = m.index + m[1].length;
+                if (mulai > akhir) out.appendChild(document.createTextNode(teks.slice(akhir, mulai)));
+                var s = el("span", "fx-mention" + (saya && m[2].toLowerCase() === saya ? " fx-mention-saya" : ""), "@" + m[2]);
+                s.dataset.username = m[2].toLowerCase();
+                out.appendChild(s);
+                akhir = mulai + 1 + m[2].length; adaUbah = true;
+            }
+            if (!adaUbah) return;
+            if (akhir < teks.length) out.appendChild(document.createTextNode(teks.slice(akhir)));
+            node.parentNode.replaceChild(out, node);
+        });
+    }
+
+    // Teks beku yang sudah dipecahkan diingat selama sesi, supaya tidak membeku lagi saat daftar pesan dirender ulang.
+    var SUDAH_PECAH = new Set(), kunciBeku = "", nomorBeku = 0;
+    function hashKecil(s) { var h = 5381, i; for (i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+    function pecahkan(s) {
+        if (s.classList.contains("buka") || s.classList.contains("pecah")) return;
+        var kunci = s.dataset.kunciBeku;
+        if (kunci) SUDAH_PECAH.add(kunci);
+        var kurangGerak = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (kurangGerak) { s.classList.add("buka"); return; }
+        var potongan = [
+            "polygon(0 0, 55% 0, 35% 45%, 0 60%)", "polygon(55% 0, 100% 0, 100% 40%, 62% 52%, 35% 45%)",
+            "polygon(0 60%, 35% 45%, 62% 52%, 48% 100%, 0 100%)", "polygon(62% 52%, 100% 40%, 100% 100%, 48% 100%)"
+        ];
+        var vektor = [[-26, -22, -24], [24, -26, 20], [-22, 24, -16], [26, 22, 28]];
+        s.classList.add("pecah");
+        potongan.forEach(function (clip, i) {
+            var p = el("i", "fx-pecahan");
+            p.style.clipPath = clip; p.style.setProperty("--tx", vektor[i][0] + "px"); p.style.setProperty("--ty", vektor[i][1] + "px"); p.style.setProperty("--r", vektor[i][2] + "deg");
+            p.setAttribute("aria-hidden", "true");
+            s.appendChild(p);
+        });
+        setTimeout(function () {
+            s.classList.add("buka"); s.classList.remove("pecah");
+            s.removeAttribute("role"); s.removeAttribute("tabindex");
+            Array.prototype.forEach.call(s.querySelectorAll(".fx-pecahan"), function (n) { n.remove(); });
+        }, 640);
+    }
+
     function render(teks) {
+        kunciBeku = hashKecil(String(teks == null ? "" : teks)); nomorBeku = 0;
         var frag = document.createDocumentFragment();
         var g = dasarGaya();
         teks = String(teks == null ? "" : teks);
@@ -231,8 +297,23 @@
             function tutupKutip() {
                 if (kutip.length) { var p = el("div", "fx-baris-kode", kutip.join("\n")); frag.appendChild(p); kutip = []; }
             }
+            var daftar = null;
+            function tutupDaftar() { if (daftar) { frag.appendChild(daftar.el); daftar = null; } }
             baris.forEach(function (b, i) {
                 var adaNext = i < baris.length - 1;
+                var bt = RE_BUTIR.exec(b);
+                if (bt && !/^>\s/.test(b)) {
+                    sisa(); tutupKutip();
+                    var urut = /\d/.test(bt[1]);
+                    if (daftar && daftar.urut !== urut) tutupDaftar();
+                    if (!daftar) {
+                        daftar = { urut: urut, el: el(urut ? "ol" : "ul", "fx-daftar") };
+                        if (urut) { var no = parseInt(bt[1], 10); if (no > 1) daftar.el.start = no; }
+                    }
+                    var li = el("li"); inline(bt[2], li, g); daftar.el.appendChild(li);
+                    return;
+                }
+                tutupDaftar();
                 if (/^>\s/.test(b)) { sisa(); kutip.push(b.replace(/^>\s/, "")); }
                 else {
                     var sebelum = kutip.length;
@@ -243,8 +324,9 @@
                 }
                 if (!adaNext) { /* akhir */ }
             });
-            tutupKutip(); sisa();
+            tutupDaftar(); tutupKutip(); sisa();
         });
+        sebutan(frag);
         return frag;
     }
 
@@ -258,7 +340,28 @@
     var SUMBER = new WeakMap();
 
     function sudahDiformat(node) { return node.firstElementChild && node.firstElementChild.classList.contains("fx-isi"); }
-    function perluFormat(teks) { return /[*_~|`{]|^>\s|\n>\s|https?:\/\//.test(teks); }
+    function perluFormat(teks) { return /[*_~|`{@]|^>\s|\n>\s|(^|\n)\s{0,3}([-•]|\d{1,3}[.)])\s|https?:\/\//.test(teks); }
+
+    // Pratinjau tautan ringkas: kartu kecil berisi domain dan jalur (tanpa mengambil halaman, jadi aman dan offline).
+    function kartuTautan(node, bungkus) {
+        var a = bungkus.querySelector("a[href]");
+        if (!a || node.closest(".card-preview, #pinned-message-text")) return;
+        var u;
+        try { u = new URL(a.href); } catch (e) { return; }
+        if (u.protocol !== "http:" && u.protocol !== "https:") return;
+        var host = u.hostname.replace(/^www\./, "");
+        var k = el("a", "fx-tautan-kartu");
+        k.href = u.href; k.target = "_blank"; k.rel = "noopener noreferrer";
+        k.setAttribute("aria-label", "Buka tautan " + host);
+        var ikon = el("span", "fx-tautan-ikon", host.charAt(0).toUpperCase());
+        var teks = el("span", "fx-tautan-teks");
+        teks.appendChild(el("strong", "", host));
+        var jalur = (u.pathname === "/" ? "" : u.pathname) + (u.search || "");
+        if (jalur) teks.appendChild(el("small", "", decodeURIComponentAman(jalur)));
+        k.append(ikon, teks);
+        node.appendChild(k);
+    }
+    function decodeURIComponentAman(s) { try { return decodeURIComponent(s); } catch (e) { return s; } }
 
     function terapkan(node, sumber) {
         if (node.querySelector("mark")) return;          // pencarian pesan sedang menyorot: biarkan
@@ -269,6 +372,7 @@
         SUMBER.set(node, sumber);
         node.replaceChildren(bungkus);
         node.classList.add("fx-ada");
+        kartuTautan(node, bungkus);
     }
 
     function periksaGelembung(bubble) {
@@ -321,14 +425,15 @@
         });
     });
 
-    // spoiler: klik / Enter menampilkan
+    // teks beku: klik / Enter memecahkan es
     document.addEventListener("click", function (e) {
         var s = e.target.closest && e.target.closest(".fx-spoiler");
-        if (s) { e.preventDefault(); s.classList.toggle("buka"); }
-    });
+        // fase tangkap + stopPropagation: klik pada es yang masih beku tidak boleh membuka menu pesan di bawahnya
+        if (s && !s.classList.contains("buka")) { e.preventDefault(); e.stopPropagation(); pecahkan(s); }
+    }, true);
     document.addEventListener("keydown", function (e) {
         if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("fx-spoiler")) {
-            e.preventDefault(); e.target.classList.toggle("buka");
+            e.preventDefault(); pecahkan(e.target);
         }
     });
 
@@ -547,7 +652,7 @@
         papan.setAttribute("aria-label", "Format teks");
         var gaya = el("div", "fx-papan-gaya");
         [["B", "Tebal (Ctrl+B)", "b", "fx-btn-b"], ["I", "Miring (Ctrl+I)", "i", "fx-btn-i"], ["U", "Garis bawah (Ctrl+U)", "u", "fx-btn-u"],
-         ["S", "Coret (Ctrl+Shift+X)", "s", "fx-btn-s"], ["Spoiler", "Sembunyikan teks", "sp", "fx-btn-sp"],
+         ["S", "Coret (Ctrl+Shift+X)", "s", "fx-btn-s"], ["Beku", "Bekukan teks (pecah dengan klik)", "sp", "fx-btn-sp"],
          ["</>", "Kode", "k", "fx-btn-k"], ["Blok", "Baris kode (awali dengan >)", "blok", ""],
          ["Glitch", "Teks glitch: huruf berganti-ganti acak", "#?", "fx-btn-g"], ["Pelangi", "Teks pelangi bergerak", "#%", "fx-btn-p"]
         ].forEach(function (d) {

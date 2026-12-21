@@ -254,3 +254,14 @@ a.dm-content { color: inherit; font-weight: 600; text-decoration: underline; }
     border-color: transparent;
     background: var(--bg-abu-input)
 }
+
+/* Status mengetik di header (semua tema) */
+#panel-chat-aktif .active-header-info .dm-typing { margin: 0; padding: 0; font-size: .8rem; color: var(--teks-redup); font-style: italic; }
+#panel-chat-aktif .active-header-info:has(.dm-typing:not([hidden])) #username-header-kanan,
+#panel-chat-aktif .active-header-info:has(.dm-typing:not([hidden])) #dm-presence { display: none; }
+
+/* filter riwayat notifikasi */
+.notif-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+.notif-chip { padding: 7px 14px; border: 1px solid var(--border-warna); border-radius: 999px; background: var(--bg-putih); color: var(--teks-gelap); font: inherit; font-size: .85rem; cursor: pointer; }
+.notif-chip:hover { background: var(--warna-tipis); }
+.notif-chip.aktif { background: var(--warna-utama); border-color: var(--warna-utama); color: var(--teks-di-utama, #fff); font-weight: 600; }

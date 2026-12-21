@@ -164,8 +164,11 @@ function identitasPengguna(id, remote) {
         NgumpulTeman.get(id)?.username || member?.username || (sendiri ? userAktif.username : '');
     const bio = remote ? remote.bio : sendiri ? bacaSemuaProfil()[id]?.bio : '';
     const displayName = remote ? remote.displayName : NgumpulTeman.get(id)?.displayName || member?.displayName;
+    const panggilan = sendiri ? '' : NgumpulTeman.alias(id);
+    const namaAsli = displayName || (sendiri ? userAktif.nama : username || sender.nama);
     return {
-        nama: displayName || (sendiri ? userAktif.nama : username || sender.nama),
+        nama: panggilan || namaAsli,
+        panggilan, namaAsli,
         username: username ? '@' + username : '',
         bio: bio?.trim() || 'Belum ada deskripsi',
         foto: remote ? remote.avatar : ambilFotoProfilChat(id),
@@ -389,10 +392,11 @@ function panggil(id, video) { NgumpulPanggilanDM.start(id, video); }
 function perkayaInfoKontak(dialog, id, remote) {
     const profil = identitasPengguna(id, remote);
     const isi = dialog.querySelector('.detail-panel-content');
-    isi.querySelectorAll('.info-tambahan, .info-banner, .info-username, .info-aksi-baris').forEach(n => n.remove());
+    isi.querySelectorAll('.info-tambahan, .info-banner, .info-username, .info-nama-asli, .info-aksi-baris').forEach(n => n.remove());
     const identitas = isi.querySelector('.detail-identity');
     const banner = elInfo('div', 'info-banner');
     tampilkanBanner(banner, profil.banner);
+    banner.hidden = false; // selalu tampil: gradasi tema bila belum ada banner
     isi.insertBefore(banner, identitas);
     document.getElementById('nama-info-kontak').textContent = profil.nama;
     document.getElementById('bio-info-kontak').textContent = profil.bio;
@@ -402,7 +406,45 @@ function perkayaInfoKontak(dialog, id, remote) {
     jadikanFotoBisaDibuka(banner, fotoBanner(banner), 'Banner ' + profil.nama);
     identitas.appendChild(elInfo('p', 'info-username', profil.username));
     const diri = userAktif && userAktif.id === id;
+    if (profil.panggilan) identitas.appendChild(elInfo('p', 'info-nama-asli', 'Nama asli: ' + profil.namaAsli));
     const tutup = () => dialog.close();
+    if (!diri) {
+        const barisBaru = elInfo('div', 'info-aksi-baris info-nama-aksi');
+        if (!NgumpulTeman.get(id) && profil.username) {
+            const tambah = elInfo('button', 'info-tombol-teman', 'Tambah teman');
+            tambah.type = 'button';
+            tambah.addEventListener('click', async () => {
+                tambah.disabled = true;
+                try {
+                    await NgumpulAuth.api('friends/requests', { method: 'POST', body: { username: profil.username.replace(/^@/, '') } });
+                    tambah.textContent = 'Permintaan terkirim';
+                } catch (error) {
+                    tambah.disabled = false;
+                    tambah.textContent = /already|sudah/i.test(String(error?.message || '')) ? 'Sudah diminta' : 'Gagal, coba lagi';
+                }
+            });
+            barisBaru.append(tambah);
+        }
+        const ubah = elInfo('button', 'info-tombol-panggilan', profil.panggilan ? 'Ubah nama panggilan' : 'Nama panggilan');
+        ubah.type = 'button';
+        ubah.addEventListener('click', () => {
+            const form = elInfo('form', 'info-form-panggilan');
+            const input = elInfo('input', 'info-input-panggilan');
+            input.maxLength = 40; input.value = profil.panggilan || ''; input.placeholder = profil.namaAsli;
+            input.setAttribute('aria-label', 'Nama panggilan (hanya terlihat olehmu)');
+            const simpan = elInfo('button', 'info-tombol-teman', 'Simpan'); simpan.type = 'submit';
+            const hint = elInfo('small', 'info-hint-panggilan', 'Hanya terlihat olehmu. Kosongkan untuk kembali ke nama asli.');
+            form.append(input, simpan, hint);
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                NgumpulTeman.aturAlias(id, input.value);
+                if (dialog.open && dialog.dataset.akunId === id) perkayaInfoKontak(dialog, id);
+            });
+            barisBaru.replaceChildren(form); input.focus();
+        });
+        barisBaru.append(ubah);
+        identitas.after(barisBaru);
+    }
     if (!diri && NgumpulTeman.get(id)) {
         const aksi = [
             ['i-chat', 'Chat', () => { tutup(); document.dispatchEvent(new CustomEvent('ngumpul:buka-chat', { detail: { idLawan: id } })); }],
@@ -415,18 +457,19 @@ function perkayaInfoKontak(dialog, id, remote) {
     bangunInfoWa(isi, id, { remote, induk: dialog, tutup, masihAktif: () => dialog.open && dialog.dataset.akunId === id });
     if (!diri && typeof penggunaDiblokir === 'function' && typeof ubahBlokir === 'function') {
         const blokir = penggunaDiblokir(userAktif.id, id);
-        const b = elInfo('button', 'info-blokir info-tambahan', (blokir ? 'Buka blokir ' : 'Blokir ') + profil.nama);
+        const bahaya = elInfo('div', 'info-tambahan info-bahaya');
+        const b = elInfo('button', 'info-blokir', (blokir ? 'Buka blokir' : 'Blokir'));
         b.type = 'button';
         b.addEventListener('click', async () => {
             b.disabled = true;
             await ubahBlokir(id, !penggunaDiblokir(userAktif.id, id));
             if (dialog.open && dialog.dataset.akunId === id) perkayaInfoKontak(dialog, id);
         });
-        isi.append(b);
-        const report = elInfo('button', 'info-blokir info-tambahan', 'Laporkan ' + profil.nama);
+        const report = elInfo('button', 'info-blokir', 'Laporkan');
         report.type = 'button';
         report.onclick = () => laporkanPengguna(id, profil.nama);
-        isi.append(report);
+        bahaya.append(b, report);
+        isi.append(bahaya);
     }
 }
 

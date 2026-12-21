@@ -993,3 +993,7 @@ html[data-theme="dark"] .message-status.dibaca {
 
 /* Username tampil di panel info, bukan di judul header (seperti WhatsApp dan Discord) */
 #username-header-kanan { display: none; }
+
+/* kolom ketik chat pribadi berbentuk textarea yang tumbuh */
+textarea.chat-input-field#input-teks-kirim { resize: none; min-height: 44px; max-height: 140px; line-height: 20px; overflow-y: hidden; scrollbar-width: thin; }
+.chat-bubble > span { white-space: pre-wrap; overflow-wrap: anywhere; }

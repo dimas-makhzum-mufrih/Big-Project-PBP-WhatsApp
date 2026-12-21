@@ -351,6 +351,7 @@
                         <h3 id="nama-header-kanan">Nama pengguna</h3>
                         <p id="username-header-kanan">Username</p>
                         <p id="dm-presence" hidden></p>
+                        <p id="dm-typing" class="dm-typing" role="status" hidden></p>
                     </button>
                     <button class="message-search-toggle" id="btn-suara-dm" type="button" aria-label="Telepon suara">
                         <svg class="ikon" aria-hidden="true"><use href="#i-phone" /></svg>
@@ -409,7 +410,6 @@
                     <p id="status-dm" role="status"></p>
                     <button id="muat-ulang-dm" type="button" class="dm-button" hidden>Muat ulang</button>
                 </div>
-                <p id="dm-typing" class="dm-typing" role="status" hidden></p>
                 <div class="messages-container" id="box-list-pesan"></div>
 
                 <!-- Overlay Drag & Drop Gambar -->
@@ -548,8 +548,8 @@
                         <div class="emoji-grid" id="emoji-grid"></div>
                     </div>
                     
-                    <input class="chat-input-field" id="input-teks-kirim" type="text" placeholder="Ketik pesan..."
-                        autocomplete="off">
+                    <textarea class="chat-input-field" id="input-teks-kirim" rows="1" maxlength="4000" placeholder="Ketik pesan..."
+                        autocomplete="off" enterkeyhint="enter"></textarea>
                         
                     <button class="btn-mic" id="btn-mic" type="button" data-fitur="mic"
                         aria-label="Pesan suara (segera hadir)" title="Pesan suara (segera hadir)"><svg class="ikon"
@@ -1059,7 +1059,7 @@
                             <summary class="tema-pack-kepala">
                                 <span class="tema-pack-judul">
                                     <b>Dessert</b>
-                                    <small>Manis, dari matcha sampai red velvet &middot; 6 tema</small>
+                                    <small>Manis, dari matcha sampai cokelat panas &middot; 7 tema</small>
                                 </span>
                                 <span class="badge-plus">Plus</span>
                                 <span class="tema-pack-chevron" aria-hidden="true"><svg class="ikon"><use href="#i-chevron-down" /></svg></span>
@@ -1116,6 +1116,15 @@
                                     <span class="theme-option-info">
                                         <b>Red Velvet</b>
                                         <small>Merah beludru dengan krim keju</small>
+                                    </span>
+                                    <span class="theme-lock" aria-hidden="true"><svg class="ikon"><use href="#i-lock" /></svg></span>
+                                    <span class="theme-check">✓</span>
+                                </button>
+                                <button type="button" class="theme-option premium kompak" data-set-theme="cocoa" aria-pressed="false">
+                                    <span class="theme-preview pv pv-cocoa"><span></span><span></span><span></span></span>
+                                    <span class="theme-option-info">
+                                        <b>Cocoa</b>
+                                        <small>Cokelat panas dengan marshmallow</small>
                                     </span>
                                     <span class="theme-lock" aria-hidden="true"><svg class="ikon"><use href="#i-lock" /></svg></span>
                                     <span class="theme-check">✓</span>
@@ -1205,18 +1214,18 @@
                                 </div>
                             </div>
                         </details>
-                        <details class="tema-pack" data-pack="single">
+                        <details class="tema-pack" data-pack="pastel">
                             <summary class="tema-pack-kepala">
                                 <span class="tema-pack-judul">
-                                    <b>Single</b>
-                                    <small>Tema mandiri &middot; 5 tema</small>
+                                    <b>Pastel</b>
+                                    <small>Lembut dan ceria, siang sampai malam bersalju &middot; 4 tema</small>
                                 </span>
                                 <span class="badge-plus">Plus</span>
                                 <span class="tema-pack-chevron" aria-hidden="true"><svg class="ikon"><use href="#i-chevron-down" /></svg></span>
                             </summary>
                             <div class="tema-pack-isi">
                                 <div class="tema-daftar-satu">
-                                <button type="button" class="theme-option premium" data-set-theme="pastelparty" aria-pressed="false">
+                                <button type="button" class="theme-option premium kompak" data-set-theme="pastelparty" aria-pressed="false">
                                     <span class="theme-preview pv pv-pastelparty"><span></span><span></span><span></span></span>
                                     <span class="theme-option-info">
                                         <b>Pastel Party</b>
@@ -1225,6 +1234,47 @@
                                     <span class="theme-lock" aria-hidden="true"><svg class="ikon"><use href="#i-lock" /></svg></span>
                                     <span class="theme-check">✓</span>
                                 </button>
+                                <button type="button" class="theme-option premium kompak" data-set-theme="pastelpartydark" aria-pressed="false">
+                                    <span class="theme-preview pv pv-pastelpartydark"><span></span><span></span><span></span></span>
+                                    <span class="theme-option-info">
+                                        <b>Pastel Party Dark</b>
+                                        <small>Versi malam: ungu malam, garis lavender</small>
+                                    </span>
+                                    <span class="theme-lock" aria-hidden="true"><svg class="ikon"><use href="#i-lock" /></svg></span>
+                                    <span class="theme-check">✓</span>
+                                </button>
+                                <button type="button" class="theme-option premium kompak" data-set-theme="winterpastel" aria-pressed="false">
+                                    <span class="theme-preview pv pv-winterpastel"><span></span><span></span><span></span></span>
+                                    <span class="theme-option-info">
+                                        <b>Winter Pastel</b>
+                                        <small>Biru es pastel, atap bersalju, salju turun</small>
+                                    </span>
+                                    <span class="theme-lock" aria-hidden="true"><svg class="ikon"><use href="#i-lock" /></svg></span>
+                                    <span class="theme-check">✓</span>
+                                </button>
+                                <button type="button" class="theme-option premium kompak" data-set-theme="winterpastelnight" aria-pressed="false">
+                                    <span class="theme-preview pv pv-winterpastelnight"><span></span><span></span><span></span></span>
+                                    <span class="theme-option-info">
+                                        <b>Winter Pastel Night</b>
+                                        <small>Malam natal: lampu berkelip, garis bercahaya</small>
+                                    </span>
+                                    <span class="theme-lock" aria-hidden="true"><svg class="ikon"><use href="#i-lock" /></svg></span>
+                                    <span class="theme-check">✓</span>
+                                </button>
+                                </div>
+                            </div>
+                        </details>
+                        <details class="tema-pack" data-pack="single">
+                            <summary class="tema-pack-kepala">
+                                <span class="tema-pack-judul">
+                                    <b>Single</b>
+                                    <small>Tema mandiri &middot; 4 tema</small>
+                                </span>
+                                <span class="badge-plus">Plus</span>
+                                <span class="tema-pack-chevron" aria-hidden="true"><svg class="ikon"><use href="#i-chevron-down" /></svg></span>
+                            </summary>
+                            <div class="tema-pack-isi">
+                                <div class="tema-daftar-satu">
                                 <button type="button" class="theme-option premium" data-set-theme="moonriver" aria-pressed="false">
                                     <span class="theme-preview pv pv-moonriver"><span></span><span></span><span></span></span>
                                     <span class="theme-option-info">
@@ -1598,30 +1648,30 @@
     <script type="text/plain" data-setelah-login="../../assets/js/inti/storage.js"></script>
     <script type="text/plain" data-setelah-login="../../assets/js/pesan/data-emoji.js"></script>
     <script type="text/plain" data-setelah-login="../../assets/js/pesan/data-emoji-pencarian.js"></script>
-    <script type="text/plain" data-setelah-login="js/teman/profil-avatar.js?v=3"></script>
-    <script type="text/plain" data-setelah-login="js/teman/teman-data.js?v=3"></script>
-    <script type="text/plain" data-setelah-login="js/chat/dm-data.js?v=2"></script>
-    <script type="text/plain" data-setelah-login="js/chat/chat-data.js?v=3"></script>
+    <script type="text/plain" data-setelah-login="js/teman/profil-avatar.js?v=4"></script>
+    <script type="text/plain" data-setelah-login="js/teman/teman-data.js?v=4"></script>
+    <script type="text/plain" data-setelah-login="js/chat/dm-data.js?v=4"></script>
+    <script type="text/plain" data-setelah-login="js/chat/chat-data.js?v=4"></script>
     <script type="text/plain" data-setelah-login="js/chat/kamera-dialog.js"></script>
-    <script type="text/plain" data-setelah-login="js/chat/dm-ui.js?v=2"></script>
-    <script type="text/plain" data-setelah-login="js/chat/chat-tampil.js?v=3"></script>
-    <script type="text/plain" data-setelah-login="js/chat/chat-footer.js?v=2"></script>
-    <script type="text/plain" data-setelah-login="js/chat/chat-gambar.js?v=2"></script>
+    <script type="text/plain" data-setelah-login="js/chat/dm-ui.js?v=4"></script>
+    <script type="text/plain" data-setelah-login="js/chat/chat-tampil.js?v=4"></script>
+    <script type="text/plain" data-setelah-login="js/chat/chat-footer.js?v=4"></script>
+    <script type="text/plain" data-setelah-login="js/chat/chat-gambar.js?v=4"></script>
     <script type="text/plain" data-setelah-login="js/chat/lightbox.js"></script>
     <script type="text/plain" data-setelah-login="js/chat/chat-edit.js"></script>
-    <script type="text/plain" data-setelah-login="js/chat/chat-aksi.js?v=3"></script>
+    <script type="text/plain" data-setelah-login="js/chat/chat-aksi.js?v=4"></script>
     <script type="text/plain" data-setelah-login="js/chat/chat-teruskan.js"></script>
     <script type="text/plain" data-setelah-login="js/navigasi/setelan-nav.js"></script>
     <script type="text/plain" data-setelah-login="js/setelan/setelan.js"></script>
     <script type="text/plain" data-setelah-login="js/teman/teman.js?v=5"></script>
-    <script type="text/plain" data-setelah-login="js/teman/info-kontak.js?v=3"></script>
-    <script type="text/plain" data-setelah-login="js/grup/grup-data.js?v=2"></script>
+    <script type="text/plain" data-setelah-login="js/teman/info-kontak.js?v=4"></script>
+    <script type="text/plain" data-setelah-login="js/grup/grup-data.js?v=4"></script>
     <script type="text/plain" data-setelah-login="js/grup/grup-lampiran.js"></script>
     <script type="text/plain" data-setelah-login="js/grup/grup-aksi-cepat.js"></script>
-    <script type="text/plain" data-setelah-login="js/grup/grup-dasar.js?v=3"></script>
+    <script type="text/plain" data-setelah-login="js/grup/grup-dasar.js?v=4"></script>
     <script type="text/plain" data-setelah-login="js/grup/grup-media.js"></script>
-    <script type="text/plain" data-setelah-login="../../assets/js/panggilan/livekit.js?v=2"></script>
-    <script type="text/plain" data-setelah-login="js/grup/grup-panggilan.js?v=2"></script>
+    <script type="text/plain" data-setelah-login="../../assets/js/panggilan/livekit.js?v=4"></script>
+    <script type="text/plain" data-setelah-login="js/grup/grup-panggilan.js?v=4"></script>
     <script type="text/plain" data-setelah-login="js/grup/grup.js?v=4"></script>
     <script type="text/plain" data-setelah-login="../../assets/js/notifikasi/notifikasi.js"></script>
     <script type="text/plain" data-setelah-login="js/chat/lompat-bawah.js"></script>
@@ -1635,20 +1685,21 @@
     <script type="text/plain" data-setelah-login="js/setelan/tema-coba.js"></script>
     <script type="text/plain" data-setelah-login="js/setelan/penyimpanan-statistik.js"></script>
     <script type="text/plain" data-setelah-login="../../assets/js/tema/tema-efek.js"></script>
-    <script type="text/plain" data-setelah-login="../../assets/js/pesan/format-teks.js?v=2"></script>
+    <script type="text/plain" data-setelah-login="../../assets/js/pesan/format-teks.js?v=4"></script>
+    <script type="text/plain" data-setelah-login="../../assets/js/pesan/surat-akhir.js"></script>
     <script type="text/plain" data-setelah-login="../../assets/js/pesan/aksi-pesan.js"></script>
     <script type="text/plain" data-setelah-login="../../assets/js/pesan/emoji-ui.js"></script>
     <script type="text/plain" data-setelah-login="../../assets/js/pesan/balas-pesan.js"></script>
     <script type="text/plain" data-setelah-login="../../assets/js/pesan/radial.js"></script>
-    <script type="text/plain" data-setelah-login="../../assets/js/pesan/papan-gambar.js?v=2"></script>
-    <script type="text/plain" data-setelah-login="js/panggilan/dm-call.js?v=2"></script>
+    <script type="text/plain" data-setelah-login="../../assets/js/pesan/papan-gambar.js?v=4"></script>
+    <script type="text/plain" data-setelah-login="js/panggilan/dm-call.js?v=4"></script>
     <script type="text/plain" data-setelah-login="js/navigasi/navigasi.js"></script>
     <div id="status-sesi">
         <p role="status">Memeriksa sesi…</p>
         <button type="button" hidden>Coba lagi</button>
     </div>
-    <script src="../../assets/js/inti/auth.js?v=2"></script>
-    <script src="../../assets/js/inti/auth-page.js?v=2"></script>
+    <script src="../../assets/js/inti/auth.js?v=4"></script>
+    <script src="../../assets/js/inti/auth-page.js?v=4"></script>
 </body>
 
 </html>

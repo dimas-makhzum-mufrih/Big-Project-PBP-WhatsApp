@@ -252,6 +252,7 @@ window.NgumpulGrupData = (() => {
       await api("channels/" + enc(cid) + "/read-state", { method: "PUT", body: { messageId: latest.id } });
       cached.delete("unread:" + g.id);
       document.dispatchEvent(new Event("ngumpul:notifikasi-berubah"));
+      document.dispatchEvent(new CustomEvent("ngumpul:channel-dibaca", { detail: { serverId: g.id, channelId: cid } }));
       return true;
     } finally {
       room.acknowledging = null;

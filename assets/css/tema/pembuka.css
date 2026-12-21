@@ -15,7 +15,7 @@ html.tema-ganti, html.tema-ganti *, html.tema-ganti *::before, html.tema-ganti *
 @keyframes pb-mekar { 0% { opacity: 0; transform: scale(.2) } 35% { opacity: 1 } 100% { opacity: 0; transform: scale(2.4) } }
 
 /* ---- Pastel Party: ombak dan gelembung naik dipasang di pastel-party.css (html::before/::after) ---- */
-html[data-theme="pastelparty"] .tema-pembuka { display: none }
+html:is([data-theme="pastelparty"], [data-theme="pastelpartydark"], [data-theme="winterpastel"], [data-theme="winterpastelnight"]) .tema-pembuka { display: none }
 
 /* ---- Kepler Azure: garis pindai hologram menyapu layar ---- */
 html[data-theme="keplerazure"] .tema-pembuka > i:nth-child(1) { background: repeating-linear-gradient(0deg, rgba(110, 231, 255, .10) 0 1px, transparent 1px 4px); animation: pb-holo 1s ease-out both }

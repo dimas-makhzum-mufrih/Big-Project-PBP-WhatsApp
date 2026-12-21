@@ -315,6 +315,22 @@ if (btnLampir && panelLampiran) {
 
 // draf disimpan tiap ketikan; daftar chat diperbarui dengan jeda supaya tidak berat
 let timerDrafDaftarChat = null;
+// Kolom ketik chat pribadi: textarea yang tumbuh otomatis (Shift+Enter / Enter di layar sentuh = baris baru)
+if (inputTeksKirim) {
+    const sesuaikanTinggi = () => {
+        inputTeksKirim.style.height = 'auto';
+        inputTeksKirim.style.height = Math.min(inputTeksKirim.scrollHeight, 140) + 'px';
+        inputTeksKirim.style.overflowY = inputTeksKirim.scrollHeight > 140 ? 'auto' : 'hidden';
+    };
+    const deskriptor = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value');
+    Object.defineProperty(inputTeksKirim, 'value', {
+        configurable: true,
+        get() { return deskriptor.get.call(this); },
+        set(nilai) { deskriptor.set.call(this, nilai); requestAnimationFrame(sesuaikanTinggi); }
+    });
+    inputTeksKirim.addEventListener('input', sesuaikanTinggi);
+    requestAnimationFrame(sesuaikanTinggi);
+}
 if (inputTeksKirim) inputTeksKirim.addEventListener('input', () => {
     perbaruiTombolKirim();
     if (!chatAktifId) return;
@@ -342,6 +358,13 @@ async function kirimPesanAktif() {
     const text = teksAwal.trim();
     const replyToMessageId = idBalasanAktif;
     if (!text) return;
+    if (window.NgumpulSurat && NgumpulSurat.cocok(text)) {
+        inputTeksKirim.value = '';
+        simpanDrafChat(peer, '', null);
+        perbaruiTombolKirim();
+        NgumpulSurat.buka();
+        return;
+    }
     mengirimTeksDM = true;
     btnKirimPesan.disabled = true;
     setStatusDM(peer, 'Mengirim pesan…');

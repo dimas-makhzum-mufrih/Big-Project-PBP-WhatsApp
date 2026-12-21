@@ -245,7 +245,29 @@ window.NgumpulPreferensi = (() => {
         const more = tombolDM('Muat lagi', () => load(false));
         const all = tombolDM('Tandai semua dibaca', () => mutate(all, 'notifications/read-all', 'POST'));
         const clear = tombolDM('Hapus notifikasi yang sudah dibaca', () => mutate(clear, 'notifications/read', 'DELETE'));
-        const dialog = halamanSetelan('Riwayat notifikasi', buatFormDM(all, clear, status, list, more));
+        // filter: Semua / Mention saya / Belum dibaca
+        let filter = 'semua';
+        const baris = el('div');
+        baris.className = 'notif-filter';
+        baris.setAttribute('role', 'group');
+        baris.setAttribute('aria-label', 'Filter notifikasi');
+        for (const [kunci, label] of [['semua', 'Semua'], ['mention', 'Mention saya'], ['belum', 'Belum dibaca']]) {
+            const chip = el('button', label);
+            chip.type = 'button';
+            chip.className = 'notif-chip' + (kunci === filter ? ' aktif' : '');
+            chip.setAttribute('aria-pressed', kunci === filter ? 'true' : 'false');
+            chip.addEventListener('click', () => {
+                filter = kunci;
+                for (const c of baris.children) {
+                    const on = c === chip;
+                    c.classList.toggle('aktif', on);
+                    c.setAttribute('aria-pressed', on ? 'true' : 'false');
+                }
+                load(true);
+            });
+            baris.append(chip);
+        }
+        const dialog = halamanSetelan('Riwayat notifikasi', buatFormDM(baris, all, clear, status, list, more));
         async function mutate(button, path, method, open) {
             button.disabled = true;
             try {
@@ -261,13 +283,16 @@ window.NgumpulPreferensi = (() => {
             loading = more.disabled = true;
             status.textContent = 'Memuat…';
             try {
-                const q = new URLSearchParams({ limit: '20' });
+                const q = new URLSearchParams({ limit: filter === 'mention' ? '50' : '20' });
+                if (filter === 'belum') q.set('unread', 'true');
                 if (!reset && cursor) q.set('before', cursor);
-                const { notifications, nextCursor } = await api('notifications?' + q);
+                const { notifications: semua, nextCursor } = await api('notifications?' + q);
+                const notifications = filter === 'mention' ? semua.filter(n => n.kind === 'mention') : semua;
                 if (reset) list.replaceChildren();
                 cursor = nextCursor;
                 more.hidden = !cursor;
-                status.textContent = list.childElementCount || notifications.length ? '' : 'Belum ada notifikasi.';
+                status.textContent = list.childElementCount || notifications.length ? '' :
+                    filter === 'mention' ? 'Belum ada yang menyebutmu.' : 'Belum ada notifikasi.';
                 for (const item of notifications) {
                     const row = el('article');
                     row.className = 'settings-notification-item';
