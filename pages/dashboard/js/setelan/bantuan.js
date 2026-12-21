@@ -44,7 +44,7 @@ window.NgumpulBantuan = (() => {
             ] },
             { judul: 'Memformat teks', langkah: [
                 'Pilih teks di kotak pesan.', 'Pakai Ctrl+B (tebal), Ctrl+I (miring), Ctrl+U (garis bawah), atau panel format.',
-                'Teks ||spoiler|| tampil tersembunyi sampai pembaca mengkliknya.'
+                'Teks ||beku|| tertutup es sampai pembaca mengkliknya, lalu esnya retak dan pecah.'
             ] },
             { judul: 'Mencari pesan', langkah: [
                 'Buka tab Chat.', 'Tekan menu titik tiga di bagian atas daftar obrolan.', 'Pilih "Cari semua pesan" lalu ketik kata kunci.',

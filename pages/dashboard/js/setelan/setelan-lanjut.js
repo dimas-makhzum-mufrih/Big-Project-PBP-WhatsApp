@@ -8,7 +8,8 @@
   if (typeof userAktif === 'undefined' || !userAktif) return;
   const $ = (id) => document.getElementById(id);
   const KUNCI = 'ngumpul_set_' + userAktif.id;
-  const AWAL = { enterKirim: true, bacaTanda: true, dnd: false, sembunyiPreview: false, kurangiGerak: false };
+  const layarSentuh = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+  const AWAL = { enterKirim: !layarSentuh, bacaTanda: true, dnd: false, sembunyiPreview: false, kurangiGerak: false };
   const baca = () => { try { const o = JSON.parse(localStorage.getItem(KUNCI)); return Object.assign({}, AWAL, o && typeof o === 'object' ? o : {}); } catch (_) { return Object.assign({}, AWAL); } };
   const get = (k) => baca()[k];
   function set(k, v) { const o = baca(); o[k] = v; try { localStorage.setItem(KUNCI, JSON.stringify(o)); } catch (_) { } terapkan(); }

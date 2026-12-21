@@ -367,7 +367,16 @@
     await renderSidebar();
     await renderList();
   }
+  function tandaiChannelAktif(id) {
+    sidebar.querySelectorAll(".ruang-channel-row").forEach((row) => {
+      const aktif = row.dataset.channelId === id;
+      row.classList.toggle("aktif", aktif);
+      row.setAttribute("aria-current", aktif ? "page" : "false");
+    });
+  }
   async function selectChannel(id, joinVoice = false) {
+    tandaiChannelAktif(id);
+    root.classList.add("ruang-memuat");
     closeMessageMenu();
     const version = ++channelSelection,
       groupId = gid;
@@ -379,6 +388,7 @@
     group = selectedGroup;
     const c = group.ruang.channels.find((c) => c.id === id);
     if (!c) {
+      root.classList.remove("ruang-memuat");
       cid = null;
       hideMiddle();
       return;
@@ -402,7 +412,11 @@
     $("ruang-search").hidden = true;
     $("ruang-cari-pesan").value = "";
     $("ruang-emoji").hidden = true;
-    await refresh(true);
+    try {
+      await refresh(true);
+    } finally {
+      if (version === channelSelection) root.classList.remove("ruang-memuat");
+    }
     if (version !== channelSelection || groupId !== gid) return;
     if (c.jenis === "teks" && !group.keluar) await D.read(group, c.id, true);
     await renderSidebar();
@@ -623,6 +637,7 @@
           "ruang-channel-row" + (cid === c.id ? " aktif" : ""),
         );
         row.setAttribute("aria-current", cid === c.id ? "page" : "false");
+        row.dataset.channelId = c.id;
         row.replaceChildren(
           c.jenis === "teks" ? el("span", "ruang-hash", "#") : icon("speaker"),
           el("span", "ruang-channel-name", c.nama),
@@ -3221,9 +3236,19 @@
   window.NgumpulRuang = api;
   $("dialog-undangan-grup").close();
   const draftsReady = D.loadDrafts().catch(() => {});
-  const typingStatus = el("div", "ruang-status", "");
+  let jadwalNama = null;
+  document.addEventListener("ngumpul:alias-berubah", () => {
+    clearTimeout(jadwalNama);
+    jadwalNama = setTimeout(() => {
+      if (!gid || !cid || root.hidden) return;
+      renderedHistory = "";
+      refresh(false).catch(() => {});
+    }, 250);
+  });
+  const typingStatus = el("p", "ruang-ketik-header", "");
   typingStatus.setAttribute("role", "status");
-  $("ruang-composer").before(typingStatus);
+  typingStatus.hidden = true;
+  $("ruang-subjudul").after(typingStatus);
   const showTyping = () => {
     const users = cid && !root.hidden ? D.typingMembers(cid).map(B.nama) : [];
     typingStatus.textContent = users.length ? users.join(", ") + " sedang mengetik…" : "";

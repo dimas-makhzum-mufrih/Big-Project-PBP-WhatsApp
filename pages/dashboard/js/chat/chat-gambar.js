@@ -280,7 +280,7 @@ if (btnBatalPreview) {
 if (inputCaptionGambar) {
     inputCaptionGambar.addEventListener('input', simpanCaptionSaatIni);
     inputCaptionGambar.addEventListener('keydown', e => {
-        if (e.key === 'Enter' && !e.shiftKey) {
+        if (e.key === 'Enter' && !e.shiftKey && !(window.matchMedia && window.matchMedia('(pointer: coarse)').matches)) {
             e.preventDefault();
             kirimSemuaGambarAntrean();
         }

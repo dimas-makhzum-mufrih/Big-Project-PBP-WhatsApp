@@ -684,7 +684,24 @@
         });
     }
 
-    var PEMBANGUN = { nebula: nebula, stardust: stardust, lavender: lavender, sunflower: bunMatahari, lotus: lotus, hujan: hujan, laut: laut, api: api, exoplanet: exoplanet, lubanghitam: lubangHitam, kunang: kunangKunang, orbit: orbit, boomerang: boomerang };
+    // ---- Winter Pastel (dan Night): salju turun pelan di area chat ----
+    function saljuTurun(host, W, H) {
+        var jml = Math.max(18, Math.round(W * H / 14000 * rapat())), i, e;
+        for (i = 0; i < jml; i++) {
+            e = el("i", "saljuh");
+            e.style.setProperty("--x", acak(0, 100).toFixed(1) + "%");
+            e.style.setProperty("--y", acak(4, 92).toFixed(0) + "%");
+            e.style.setProperty("--s", acak(3, 8).toFixed(1) + "px");
+            e.style.setProperty("--o", acak(0.45, 0.95).toFixed(2));
+            e.style.setProperty("--t", acak(9, 20).toFixed(1) + "s");
+            e.style.setProperty("--d", (-acak(0, 20)).toFixed(1) + "s");
+            e.style.setProperty("--dx", acak(-50, 50).toFixed(0) + "px");
+            host.appendChild(e);
+        }
+        return null;
+    }
+
+    var PEMBANGUN = { saljuturun: saljuTurun, nebula: nebula, stardust: stardust, lavender: lavender, sunflower: bunMatahari, lotus: lotus, hujan: hujan, laut: laut, api: api, exoplanet: exoplanet, lubanghitam: lubangHitam, kunang: kunangKunang, orbit: orbit, boomerang: boomerang };
 
     function hentikan() {
         if (latar) {

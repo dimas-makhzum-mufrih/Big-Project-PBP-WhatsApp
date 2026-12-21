@@ -42,8 +42,16 @@
     };
     const kosong = (teks) => el('p', 'grup-kosong', teks);
     const dataAnggota = (id) => window.NgumpulGrupData.member(id);
-    const namaAkun = (id) => dataAnggota(id)?.displayName || getProfil(id).nama ||
-        dataAnggota(id)?.username || getUserById(id)?.nama || 'Anggota';
+    const namaAkun = (id) => {
+        const panggilan = NgumpulTeman.alias(id);
+        if (panggilan) return panggilan;
+        const m = dataAnggota(id), r = NgumpulTeman.profilDari(id);
+        const nama = m?.displayName || getProfil(id).nama || m?.username || getUserById(id)?.nama ||
+            r?.displayName || r?.username;
+        if (nama) return nama;
+        NgumpulTeman.muatProfilRingan(id);
+        return 'Anggota';
+    };
     const admin = (g) => !g.keluar && g.adminIds.includes(userAktif.id);
     const kode = () => (window.crypto?.randomUUID ? crypto.randomUUID() : buatId() + buatId());
     function ikon(id) {

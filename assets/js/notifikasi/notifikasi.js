@@ -434,6 +434,13 @@
       perbaruiBadgeChat();
       jadwalkanPemeriksaan();
     });
+    document.addEventListener("ngumpul:channel-dibaca", ({ detail }) => {
+      const target = "grup:" + detail.serverId + ":" + detail.channelId;
+      tutupNotifikasi(target);
+      [...grupItems.entries()].forEach(([k, v]) => {
+        if (v.target === target) grupItems.delete(k);
+      });
+    });
     NgumpulDM.events.addEventListener("user-event", ({ detail }) => {
       const item = detail.notification;
       if (detail.type !== "notification" || !item?.serverId || !item?.channelId ||

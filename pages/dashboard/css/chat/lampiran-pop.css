@@ -60,19 +60,20 @@
 }
 
 /* ===== Pastel Party: gelembung naik bergelombang dan tepi bergelombang ===== */
-html[data-theme="pastelparty"] .lampiran-pop {
+html:is([data-theme="pastelparty"], [data-theme="pastelpartydark"], [data-theme="winterpastel"], [data-theme="winterpastelnight"]) .lampiran-pop {
     border: 2.5px solid var(--tinta);
     border-radius: 26px;
     background: linear-gradient(180deg, #fff6fb, #f1f6ff);
     box-shadow: 4px 4px 0 var(--tinta)
 }
+html[data-theme="pastelpartydark"] .lampiran-pop { background: linear-gradient(180deg, #2d2347, #232a52) }
 
-html[data-theme="pastelparty"] .lampiran-pop .lampiran-item {
+html:is([data-theme="pastelparty"], [data-theme="pastelpartydark"], [data-theme="winterpastel"], [data-theme="winterpastelnight"]) .lampiran-pop .lampiran-item {
     animation: pp-gelembung .6s cubic-bezier(.25, 1.6, .5, 1) both;
     animation-delay: calc(var(--i, 0) * 70ms + 40ms)
 }
 
-html[data-theme="pastelparty"] .lampiran-pop .lampiran-ikon {
+html:is([data-theme="pastelparty"], [data-theme="pastelpartydark"], [data-theme="winterpastel"], [data-theme="winterpastelnight"]) .lampiran-pop .lampiran-ikon {
     border: 2.5px solid var(--tinta);
     box-shadow: 2px 2px 0 var(--tinta);
     animation: pp-goyang 3.2s ease-in-out infinite;
@@ -191,3 +192,4 @@ html[data-hiasan="polos"] .lampiran-pop .lampiran-ikon { animation: none !import
 /* Menutup selalu mulus di semua tema (animasi masuk tiap tema tidak boleh menahan penutupan) */
 html[data-theme] .lampiran-pop.keluar { animation: lampiran-pop-keluar .16s ease-in both !important; clip-path: none }
 html[data-theme="keplerazure"] .lampiran-pop.keluar { animation: holo-keluar .16s ease-in both !important }
+html[data-theme="winterpastelnight"] .lampiran-pop { background: linear-gradient(180deg, #1d2a4d, #18244a) }

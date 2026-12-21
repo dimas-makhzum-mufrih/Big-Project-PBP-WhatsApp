@@ -1,0 +1,297 @@
+/* =====================================================================
+   WINTER PASTEL NIGHT (zona: tema)
+   Versi malam Winter Pastel: biru malam, garis bercahaya warna-warni,
+   lampu natal berkelip di bawah header, salju turun.
+   ===================================================================== */
+
+
+html[data-theme="winterpastelnight"] { font-family: ui-rounded, "Nunito", "Varela Round", "Segoe UI", system-ui, -apple-system, sans-serif; }
+html[data-theme="winterpastelnight"] body { font-family: inherit; }
+
+/* ---------- rel samping ---------- */
+html[data-theme="winterpastelnight"] .rail-nav { background: var(--rail-bg); border-right: 2px solid var(--tinta, #8f7fb8); }
+html[data-theme="winterpastelnight"] .rail-nav .tab:hover, html[data-theme="winterpastelnight"] .rail-btn:hover { background: rgba(143, 211, 255, .16); }
+html[data-theme="winterpastelnight"] .rail-nav .tab.aktif, html[data-theme="winterpastelnight"] .rail-setelan[aria-pressed="true"] {
+    background: #fff; color: var(--aksen-teks); box-shadow: 2px 2px 0 var(--tinta, #8f7fb8); border-radius: 14px;
+}
+
+/* ---------- aturan pop lembut (dari konsep lama) ---------- */
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) { --tinta: #8fd3ff; --tinta-teks: #eaf3ff; }
+html[data-theme="winterpastelnight"] { font-family: ui-rounded, "Nunito", "Varela Round", "Segoe UI", system-ui, sans-serif; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .active-chat-room::after {
+    content: ""; inset: 0; z-index: -1;
+    background:
+        radial-gradient(circle 5px at 8% 14%, #ffc4da 98%, transparent), radial-gradient(circle 4px at 22% 86%, #bfe1ff 98%, transparent),
+        radial-gradient(circle 6px at 92% 22%, #dccbff 98%, transparent), radial-gradient(circle 4px at 80% 90%, #c2efdc 98%, transparent),
+        radial-gradient(circle 3px at 50% 6%, #ffe48a 98%, transparent), radial-gradient(circle 5px at 4% 56%, #ffe48a 98%, transparent);
+    opacity: .9;
+}
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-bubble {
+    border: 1.5px solid var(--tinta) !important; border-radius: 20px; padding: 9px 14px 6px;
+    box-shadow: 0 0 12px rgba(143, 211, 255, .55) !important;
+}
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-bubble.kirim { border-bottom-right-radius: 4px; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-bubble.terima { border-bottom-left-radius: 4px; background: #fff; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-bubble.kirim[data-tingkat="1"] { background: #ffc4da; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-bubble.kirim[data-tingkat="2"] { background: #bfe1ff; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-bubble.kirim[data-tingkat="3"] { background: #dccbff; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-bubble.kirim[data-tingkat="4"] { background: #c2efdc; }
+html[data-theme="winterpastelnight"][data-hiasan="penuh"] .message-row.pesan-baru .chat-bubble { animation: pop-masuk .42s cubic-bezier(.3, 1.7, .5, 1); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-card {
+    --pp: #ffc4da; width: calc(100% - 20px); margin: 10px 10px 4px; padding: 10px 14px;
+    border: 1.5px solid var(--tinta); border-radius: 18px; background: var(--pp) !important;
+    box-shadow: 0 0 12px rgba(143, 211, 255, .55); transition: transform .18s cubic-bezier(.3, 1.6, .5, 1), box-shadow .18s;
+}
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-card:nth-child(4n+2) { --pp: #bfe1ff; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-card:nth-child(4n+3) { --pp: #dccbff; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-card:nth-child(4n+4) { --pp: #c2efdc; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-card:hover { transform: translate(-1px, -2px) rotate(-.5deg); box-shadow: 0 0 12px rgba(143, 211, 255, .55); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-card.aktif { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--tinta); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-card .card-title, html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-card .card-preview, html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-card small { color: var(--tinta-teks, #eaf3ff) !important; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .circle-avatar { border: 1.5px solid var(--tinta); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .header-kiri, html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .active-chat-header {
+    background: #ffe3ef; border-bottom: 1.5px solid var(--tinta);
+}
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .active-chat-footer { background: #e6f2ff; border-top: 1.5px solid var(--tinta); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .tab.aktif { border-image: none; border-color: var(--tinta); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-input-field, html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .search-bar-input {
+    border: 1.5px solid var(--tinta); border-radius: 999px; background: #fff; box-shadow: 0 0 12px rgba(143, 211, 255, .55);
+}
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .send-action-btn, html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .btn-mic { border: 1.5px solid var(--tinta); border-radius: 999px; box-shadow: 0 0 12px rgba(143, 211, 255, .55); color: var(--tinta-teks, #eaf3ff); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .active-chat-header, html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .ruang-header { position: relative; border-bottom: 0 !important; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .active-chat-header::after, html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .ruang-header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -14px; height: 16px; z-index: 2; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 16'%3E%3Cpath d='M0 0V8C10 15 22 15 32 8S54 1 64 8V0Z' fill='%231f2f5c'/%3E%3Cpath d='M0 8C10 15 22 15 32 8S54 1 64 8' fill='none' stroke='%238fd3ff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/64px 16px repeat-x; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .active-chat-footer, html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .ruang-composer { position: relative; border-top: 0 !important; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .active-chat-footer::before, html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .ruang-composer::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 16px; z-index: 2; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 16'%3E%3Cpath d='M0 16V8C10 15 22 15 32 8S54 1 64 8V16Z' fill='%2318244a'/%3E%3Cpath d='M0 8C10 15 22 15 32 8S54 1 64 8' fill='none' stroke='%238fd3ff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/64px 16px repeat-x; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .active-chat-room::before, html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .ruang-channel::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 3l4.6 11.2L36 15.4l-8.8 7.7L30 35 20 28.6 10 35l2.8-11.9L4 15.4l11.4-1.2z' fill='%23ffe48a' stroke='%238fd3ff' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E") 3% 14%/30px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 35S5 26 5 14.5C5 9 9 6 13 6c3 0 5.5 1.6 7 4.2C21.5 7.6 24 6 27 6c4 0 8 3 8 8.5C35 26 20 35 20 35z' fill='%23ffc4da' stroke='%238fd3ff' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E") 95% 12%/32px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg stroke='%238fd3ff' stroke-width='9' stroke-linecap='round'%3E%3Cpath d='M20 6v28M8 13l24 14M32 13L8 27'/%3E%3C/g%3E%3Cg stroke='%23bfe1ff' stroke-width='4.5' stroke-linecap='round'%3E%3Cpath d='M20 6v28M8 13l24 14M32 13L8 27'/%3E%3C/g%3E%3C/svg%3E") 94% 62%/30px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 3l4.6 11.2L36 15.4l-8.8 7.7L30 35 20 28.6 10 35l2.8-11.9L4 15.4l11.4-1.2z' fill='%23c2efdc' stroke='%238fd3ff' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E") 5% 70%/26px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 35S5 26 5 14.5C5 9 9 6 13 6c3 0 5.5 1.6 7 4.2C21.5 7.6 24 6 27 6c4 0 8 3 8 8.5C35 26 20 35 20 35z' fill='%23dccbff' stroke='%238fd3ff' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E") 90% 90%/28px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg stroke='%238fd3ff' stroke-width='9' stroke-linecap='round'%3E%3Cpath d='M20 6v28M8 13l24 14M32 13L8 27'/%3E%3C/g%3E%3Cg stroke='%23ffc4da' stroke-width='4.5' stroke-linecap='round'%3E%3Cpath d='M20 6v28M8 13l24 14M32 13L8 27'/%3E%3C/g%3E%3C/svg%3E") 8% 94%/24px no-repeat; }
+html[data-theme="winterpastelnight"][data-hiasan="penuh"] .active-chat-room::before, html[data-theme="winterpastelnight"][data-hiasan="penuh"] .ruang-channel::before { animation: melayang-pp 5s ease-in-out infinite alternate; }
+@keyframes melayang-pp { from { transform: translateY(0) rotate(0); } to { transform: translateY(-8px) rotate(3deg); } }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-card { border-radius: 22px; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-card:nth-child(odd):not(.aktif):not(:hover) { transform: rotate(-.4deg); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-card:nth-child(even):not(.aktif):not(:hover) { transform: rotate(.4deg); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-card.aktif .card-title::after { content: " *"; color: #d6457f; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .welcome-screen h2::after { content: "*"; color: #d6457f; margin-left: 4px; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .tab.aktif { color: #d6457f; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-bubble { border-radius: 22px; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"])::after {
+    content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 120vh; z-index: 2147483000; pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 30' preserveAspectRatio='none'%3E%3Cpath d='M0 15C20 0 40 0 60 15S100 30 120 15V30H0Z' fill='%232a3d78'/%3E%3Cpath d='M0 15C20 0 40 0 60 15S100 30 120 15' fill='none' stroke='%238fd3ff' stroke-width='2.6'/%3E%3C/svg%3E") 0 0/240px 40px repeat-x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 30' preserveAspectRatio='none'%3E%3Cpath d='M0 0H120V15C100 30 80 30 60 15S20 0 0 15Z' fill='%231f4a7a'/%3E%3Cpath d='M0 15C20 0 40 0 60 15S100 30 120 15' fill='none' stroke='%238fd3ff' stroke-width='2.6'/%3E%3C/svg%3E") 0 100%/240px 40px repeat-x, linear-gradient(180deg, #ffd9ea 0%, #e6d8ff 55%, #cfe6ff 100%) 0 39px/100% calc(100% - 39px - 20px) no-repeat;
+    transform: translateY(100%); opacity: .8; animation: pp-ombak-naik 2.1s linear both;
+}
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"])::before {
+    content: ""; position: fixed; inset: 0; z-index: 2147483001; pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='16' fill='%23ffc4da' fill-opacity='.75' stroke='%238fd3ff' stroke-width='2.4'/%3E%3Cpath d='M12 15a9 9 0 0 1 7-5' stroke='%23fff' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") 12% 110%/46px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='16' fill='%23bfe1ff' fill-opacity='.75' stroke='%238fd3ff' stroke-width='2.4'/%3E%3Cpath d='M12 15a9 9 0 0 1 7-5' stroke='%23fff' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") 30% 110%/34px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='16' fill='%23dccbff' fill-opacity='.75' stroke='%238fd3ff' stroke-width='2.4'/%3E%3Cpath d='M12 15a9 9 0 0 1 7-5' stroke='%23fff' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") 52% 110%/52px no-repeat,
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='16' fill='%23c2efdc' fill-opacity='.75' stroke='%238fd3ff' stroke-width='2.4'/%3E%3Cpath d='M12 15a9 9 0 0 1 7-5' stroke='%23fff' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") 70% 110%/38px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='16' fill='%23ffe48a' fill-opacity='.75' stroke='%238fd3ff' stroke-width='2.4'/%3E%3Cpath d='M12 15a9 9 0 0 1 7-5' stroke='%23fff' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") 88% 110%/44px no-repeat;
+    animation: pp-gelembung-naik 2.4s ease-out both;
+}
+/* Ombak naik menutupi seluruh layar sampai tepi bawah (translateY 44px supaya ombak bawahnya di luar layar), sebentar bertahan, lalu terangkat keluar lewat atas.
+   Dulu puncaknya -5% sehingga sekitar 6% layar bawah tidak tertutup dan terlihat terpotong. */
+@keyframes pp-ombak-naik {
+    0% { transform: translateY(100%); opacity: .94; animation-timing-function: cubic-bezier(.4, .1, .3, 1); }
+    44% { transform: translateY(44px); opacity: .94; }
+    54% { transform: translateY(44px); opacity: .94; animation-timing-function: cubic-bezier(.55, 0, .45, 1); }
+    96% { transform: translateY(-112%); opacity: .94; }
+    100% { transform: translateY(-112%); opacity: 0; }
+}
+@keyframes pp-gelembung-naik { 0% { transform: translateY(0); opacity: 1; } 80% { opacity: 1; } 100% { transform: translateY(-125vh); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { html[data-theme="winterpastelnight"]::before, html[data-theme="winterpastelnight"]::after { display: none; } }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .ruang-channel::after{
+    content: ""; inset: 0; z-index: -1;
+    background:
+        radial-gradient(circle 5px at 8% 14%, #ffc4da 98%, transparent), radial-gradient(circle 4px at 22% 86%, #bfe1ff 98%, transparent),
+        radial-gradient(circle 6px at 92% 22%, #dccbff 98%, transparent), radial-gradient(circle 4px at 80% 90%, #c2efdc 98%, transparent),
+        radial-gradient(circle 3px at 50% 6%, #ffe48a 98%, transparent), radial-gradient(circle 5px at 4% 56%, #ffe48a 98%, transparent);
+    opacity: .9;
+}
+html[data-theme="winterpastelnight"][data-hiasan="penuh"] .grup-pesan-baris.pesan-baru .chat-bubble{ animation: pop-masuk .42s cubic-bezier(.3, 1.7, .5, 1); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .ruang-header{
+    background: #ffe3ef; border-bottom: 3px solid var(--tinta);
+}
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .ruang-composer{ background: #e6f2ff; border-top: 3px solid var(--tinta); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .ruang-composer textarea{
+    border: 1.5px solid var(--tinta); border-radius: 999px; background: #fff; box-shadow: 0 0 8px rgba(143, 211, 255, .55);
+}
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .ruang-composer .ruang-send,
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .ruang-composer .ruang-send{ border: 1.5px solid var(--tinta); border-radius: 999px; box-shadow: 0 0 8px rgba(143, 211, 255, .55); color: var(--tinta-teks, #eaf3ff); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .ruang-call::after{
+    content: ""; inset: 0; z-index: -1;
+    background:
+        radial-gradient(circle 5px at 8% 14%, #ffc4da 98%, transparent), radial-gradient(circle 4px at 22% 86%, #bfe1ff 98%, transparent),
+        radial-gradient(circle 6px at 92% 22%, #dccbff 98%, transparent), radial-gradient(circle 4px at 80% 90%, #c2efdc 98%, transparent),
+        radial-gradient(circle 3px at 50% 6%, #ffe48a 98%, transparent), radial-gradient(circle 5px at 4% 56%, #ffe48a 98%, transparent);
+    opacity: .9;
+}
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .ruang-channel-row.aktif { border: 1.5px solid var(--tinta); border-radius: 999px; box-shadow: 0 0 8px rgba(143, 211, 255, .55); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .grup-intro { border: 1.5px solid var(--tinta); border-radius: 26px; box-shadow: 0 0 20px rgba(143, 211, 255, .55); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .ruang-icon { border: 2px solid var(--tinta); box-shadow: 0 0 8px rgba(143, 211, 255, .55); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .grup-date-divider time { border: 2px solid var(--tinta); border-radius: 999px; box-shadow: 0 0 8px rgba(143, 211, 255, .55); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .grup-intro-actions button { border: 2px solid var(--tinta); border-radius: 999px; box-shadow: 0 0 8px rgba(143, 211, 255, .55); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .eu-picker,
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .eu-grup,
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .ap-menu {
+    border: 1.5px solid var(--tinta, #eaf3ff);
+    box-shadow: 4px 4px 0 var(--tinta, #eaf3ff);
+    border-radius: 20px;
+}
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .eu-picker .emoji-cari-input,
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .eu-grup .eu-cari { border: 2px solid var(--tinta, #eaf3ff); background: #fff; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .eu-tabs .emoji-tab.aktif { background: #ffc4da; color: var(--tinta, #eaf3ff); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .eu-tabs .emoji-tab.aktif::after { background: var(--tinta, #eaf3ff); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .dialog-hapus-pesan {
+    border: 1.5px solid var(--tinta, #eaf3ff); box-shadow: 5px 5px 0 var(--tinta, #eaf3ff); border-radius: 22px;
+}
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .toast-hapus-pesan {
+    border: 1.5px solid var(--tinta, #eaf3ff); box-shadow: 3px 3px 0 var(--tinta, #eaf3ff);
+    background: #fff; color: var(--tinta, #eaf3ff);
+}
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .toast-hapus-pesan button { background: #ffc4da; color: var(--tinta, #eaf3ff); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .dialog-hapus-pesan .grup-form-aksi button:not(.hapus-pesan-batal) { border: 2px solid var(--tinta, #eaf3ff); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .hapus-pesan-cuplikan { border-left-color: var(--tinta, #eaf3ff); background: #fff4fa; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .card-draf { color: #d6457f; }
+html[data-theme="winterpastelnight"] .reaksi-popup-picker, html[data-theme="winterpastelnight"] .rx-detail { border: 2px solid var(--tinta, #8fd3ff); box-shadow: 3px 3px 0 var(--tinta, #8fd3ff); }
+html[data-theme="winterpastelnight"] .reaction-bar { border: 2px solid var(--tinta, #8fd3ff); box-shadow: 2px 2px 0 var(--tinta, #8fd3ff); }
+html[data-theme="winterpastelnight"] .reaksi-popup-picker .reaksi-cepat.dipilih { background: #ffe9b0; box-shadow: inset 0 0 0 2px #d6457f; }
+html[data-theme="winterpastelnight"] .reaction-badge.mine { background: #ffe9b0; color: #b3326a; }
+html[data-theme="winterpastelnight"] .ap-menu, html[data-theme="winterpastelnight"] .message-context-menu { border-width: 2px; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .message-quoted-message { border-left-width: 5px; border-radius: 10px; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .reply-composer-quote {
+    border: 2px solid var(--tinta, #eaf3ff); border-left-width: 6px; border-radius: 12px;
+}
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .ba-pita { border: 2px solid var(--tinta, #eaf3ff); box-shadow: 2px 2px 0 var(--tinta, #eaf3ff); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .contact-card,
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .info-aksi,
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .info-grup-item { border: 1.5px solid var(--tinta); box-shadow: 0 0 12px rgba(143, 211, 255, .55); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .info-banner { border: 1.5px solid var(--tinta); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .info-stat-item { border: 2px solid var(--tinta); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .info-tambahan { border-color: var(--tinta); }
+html[data-theme="winterpastelnight"] .premium-hero, html[data-theme="winterpastelnight"] .premium-tabel, html[data-theme="winterpastelnight"] .premium-tombol { border: 1.5px solid var(--tinta, #8fd3ff); box-shadow: 0 0 12px rgba(143, 211, 255, .55); }
+
+
+/* ---------- Bentuk chat: ekor bubble, stiker, kartu lincah ---------- */
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-bubble { position: relative; padding: 10px 16px 8px; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-card { transition: transform .25s cubic-bezier(.3, 1.6, .5, 1), box-shadow .2s; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-card:hover { transform: translate(-1px, -2px) rotate(-.6deg); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-card:active { transform: scale(.98); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .circle-avatar { border: 1.5px solid var(--tinta); box-shadow: 0 0 8px rgba(143, 211, 255, .55); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-input-field { border: 2px solid var(--tinta); border-radius: 22px; box-shadow: 0 0 8px rgba(143, 211, 255, .55); background: #fff; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-input-field:focus { box-shadow: 0 0 12px rgba(143, 211, 255, .55), 0 0 0 4px rgba(143, 211, 255, .3); outline: 0; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .btn-lampir,
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .message-search-toggle { background: #fff; border: 2px solid var(--tinta); box-shadow: 0 0 8px rgba(143, 211, 255, .55); color: var(--tinta-teks); transition: transform .2s cubic-bezier(.3, 1.7, .5, 1); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .btn-lampir:hover,
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .message-search-toggle:hover { transform: translateY(-2px) rotate(-4deg); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .btn-lampir:active,
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .message-search-toggle:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--tinta); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .send-action-btn,
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .btn-mic { background: linear-gradient(135deg, #ffb3d1, #c9b6ff); color: #fff; border: 2px solid var(--tinta); box-shadow: 0 0 8px rgba(143, 211, 255, .55); }
+
+/* ---------- Animasi hover tambahan ---------- */
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .ruang-channel-row,
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .rail-btn,
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .rail-nav .tab,
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .ruang-icon { transition: transform .22s cubic-bezier(.3, 1.6, .5, 1), background .2s, box-shadow .2s; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .ruang-channel-row:hover { transform: translateX(4px) rotate(-.4deg); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .rail-btn:hover,
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .rail-nav .tab:hover { transform: translateY(-2px) scale(1.06); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .ruang-icon:hover { transform: translateY(-2px) rotate(-5deg); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-bubble { transition: transform .2s cubic-bezier(.3, 1.6, .5, 1); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-bubble:hover { transform: translateY(-1px) scale(1.01); }
+@media (prefers-reduced-motion: reduce), (hover: none) {
+  html[data-theme="winterpastelnight"] .ruang-channel-row:hover, html[data-theme="winterpastelnight"] .chat-bubble:hover,
+  html[data-theme="winterpastelnight"] .rail-btn:hover, html[data-theme="winterpastelnight"] .ruang-icon:hover { transform: none; }
+}
+
+
+/* ---------- Timpaan warna malam ---------- */
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-bubble.terima { background: #1d2a4d; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-bubble.kirim[data-tingkat="1"] { background: #27498a; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-bubble.kirim[data-tingkat="2"] { background: #2a5a9c; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-bubble.kirim[data-tingkat="3"] { background: #3a62c0; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-bubble.kirim[data-tingkat="4"] { background: #1f6f78; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-bubble.kirim { --teks-bubble: #f2f8ff; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-card { --pp: #2a4a86; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-card:nth-child(4n+2) { --pp: #2a5a9c; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-card:nth-child(4n+3) { --pp: #35569e; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-card:nth-child(4n+4) { --pp: #1f6a74; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .header-kiri,
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .active-chat-header,
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .ruang-header { background: #1f2f5c; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .active-chat-footer,
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .ruang-composer { background: #18244a; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-input-field,
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .search-bar-input,
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .ruang-composer textarea,
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .eu-picker .emoji-cari-input,
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .eu-grup .eu-cari { background: #0c1329; color: #eaf3ff; }
+html[data-theme="winterpastelnight"] .rail-nav .tab.aktif, html[data-theme="winterpastelnight"] .rail-setelan[aria-pressed="true"] { background: #1f2f5c; color: #ffe9b0; }
+html[data-theme="winterpastelnight"] .rail-nav .tab:hover, html[data-theme="winterpastelnight"] .rail-btn:hover { background: rgba(143, 211, 255, .22); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .tab.aktif,
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .card-draf,
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-card.aktif .card-title::after,
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .welcome-screen h2::after { color: #ffd66b; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .toast-hapus-pesan { background: #1d2a4d; color: #eaf3ff; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .toast-hapus-pesan button,
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .eu-tabs .emoji-tab.aktif { background: #27498a; color: #fff; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .hapus-pesan-cuplikan { background: #1d2a4d; }
+html[data-theme="winterpastelnight"] .reaksi-popup-picker .reaksi-cepat.dipilih, html[data-theme="winterpastelnight"] .reaction-badge.mine { background: #3a3a6a; color: #ffe9b0; box-shadow: none; }
+/* titik pesta di latar jadi lebih redup */
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .active-chat-room::after,
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .ruang-channel::after,
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .ruang-call::after { opacity: .45; }
+
+/* ---------- Animasi hover tambahan ---------- */
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .ruang-channel-row,
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .rail-btn,
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .rail-nav .tab,
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .ruang-icon { transition: transform .22s cubic-bezier(.3, 1.6, .5, 1), background .2s, box-shadow .2s; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .ruang-channel-row:hover { transform: translateX(4px) rotate(-.4deg); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .rail-btn:hover,
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .rail-nav .tab:hover { transform: translateY(-2px) scale(1.06); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .ruang-icon:hover { transform: translateY(-2px) rotate(-5deg); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-bubble { transition: transform .2s cubic-bezier(.3, 1.6, .5, 1); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-bubble:hover { transform: translateY(-1px) scale(1.01); }
+@media (prefers-reduced-motion: reduce), (hover: none) {
+  html[data-theme="winterpastelnight"] .ruang-channel-row:hover, html[data-theme="winterpastelnight"] .chat-bubble:hover,
+  html[data-theme="winterpastelnight"] .rail-btn:hover, html[data-theme="winterpastelnight"] .ruang-icon:hover { transform: none; }
+}
+
+/* tombol bulat (lampir, cari, emoji) ikut gelap */
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .btn-lampir,
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .message-search-toggle,
+html[data-theme="winterpastelnight"] .lompat-bawah { background: #1d2a4d; color: #eaf3ff; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .send-action-btn,
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .btn-mic { background: linear-gradient(135deg, #3a8bd6, #3a62c0); color: #fff; }
+
+/* ---------- Khas Winter Pastel Night ---------- */
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) { --tinta: #8fd3ff; --tinta-teks: #eaf3ff; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .active-chat-header::before, html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .ruang-header::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 20px; z-index: 3; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 20'%3E%3Cpath d='M0 0H80V7C72 7 70 15 62 13C54 11 52 5 44 7C36 9 34 18 26 15C18 12 16 6 8 8C4 9 2 7 0 7Z' fill='%23e4f1ff' stroke='%239fc8f0' stroke-width='1.2'/%3E%3Ccircle cx='20' cy='5' r='1.3' fill='%23ffffff'/%3E%3Ccircle cx='58' cy='4' r='1.3' fill='%23ffffff'/%3E%3C/svg%3E") 0 0/80px 20px repeat-x; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .active-chat-header::after, html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .ruang-header::after { bottom: -28px; height: 30px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 30'%3E%3Cpath d='M0 3Q22.5 20 45 3Q67.5 20 90 3' fill='none' stroke='%236b7da6' stroke-width='1.4'/%3E%3Cg%3E%3Crect x='9.4' y='8.4' width='3.2' height='3' rx='.8' fill='%2353638a'/%3E%3Ccircle cx='11' cy='15.4' r='7' fill='%23ff6b7d' opacity='.28'%3E%3Canimate attributeName='opacity' values='.12;.45;.12' dur='1.40s' begin='0.0s' repeatCount='indefinite'/%3E%3C/circle%3E%3Cellipse cx='11' cy='15.0' rx='2.9' ry='4.2' fill='%23ff6b7d'%3E%3Canimate attributeName='opacity' values='1;.45;1' dur='1.40s' begin='0.0s' repeatCount='indefinite'/%3E%3C/ellipse%3E%3C/g%3E%3Cg%3E%3Crect x='20.9' y='10.5' width='3.2' height='3' rx='.8' fill='%2353638a'/%3E%3Ccircle cx='22.5' cy='17.5' r='7' fill='%23ffd66b' opacity='.28'%3E%3Canimate attributeName='opacity' values='.12;.45;.12' dur='1.65s' begin='0.3s' repeatCount='indefinite'/%3E%3C/circle%3E%3Cellipse cx='22.5' cy='17.1' rx='2.9' ry='4.2' fill='%23ffd66b'%3E%3Canimate attributeName='opacity' values='1;.45;1' dur='1.65s' begin='0.3s' repeatCount='indefinite'/%3E%3C/ellipse%3E%3C/g%3E%3Cg%3E%3Crect x='32.4' y='8.4' width='3.2' height='3' rx='.8' fill='%2353638a'/%3E%3Ccircle cx='34' cy='15.4' r='7' fill='%236be0ff' opacity='.28'%3E%3Canimate attributeName='opacity' values='.12;.45;.12' dur='1.90s' begin='0.6s' repeatCount='indefinite'/%3E%3C/circle%3E%3Cellipse cx='34' cy='15.0' rx='2.9' ry='4.2' fill='%236be0ff'%3E%3Canimate attributeName='opacity' values='1;.45;1' dur='1.90s' begin='0.6s' repeatCount='indefinite'/%3E%3C/ellipse%3E%3C/g%3E%3Cg%3E%3Crect x='54.4' y='8.4' width='3.2' height='3' rx='.8' fill='%2353638a'/%3E%3Ccircle cx='56' cy='15.4' r='7' fill='%238cff9e' opacity='.28'%3E%3Canimate attributeName='opacity' values='.12;.45;.12' dur='2.15s' begin='0.9s' repeatCount='indefinite'/%3E%3C/circle%3E%3Cellipse cx='56' cy='15.0' rx='2.9' ry='4.2' fill='%238cff9e'%3E%3Canimate attributeName='opacity' values='1;.45;1' dur='2.15s' begin='0.9s' repeatCount='indefinite'/%3E%3C/ellipse%3E%3C/g%3E%3Cg%3E%3Crect x='65.9' y='10.5' width='3.2' height='3' rx='.8' fill='%2353638a'/%3E%3Ccircle cx='67.5' cy='17.5' r='7' fill='%23ff9be8' opacity='.28'%3E%3Canimate attributeName='opacity' values='.12;.45;.12' dur='2.40s' begin='1.2s' repeatCount='indefinite'/%3E%3C/circle%3E%3Cellipse cx='67.5' cy='17.1' rx='2.9' ry='4.2' fill='%23ff9be8'%3E%3Canimate attributeName='opacity' values='1;.45;1' dur='2.40s' begin='1.2s' repeatCount='indefinite'/%3E%3C/ellipse%3E%3C/g%3E%3Cg%3E%3Crect x='77.4' y='8.4' width='3.2' height='3' rx='.8' fill='%2353638a'/%3E%3Ccircle cx='79' cy='15.4' r='7' fill='%23ffd66b' opacity='.28'%3E%3Canimate attributeName='opacity' values='.12;.45;.12' dur='2.65s' begin='1.5s' repeatCount='indefinite'/%3E%3C/circle%3E%3Cellipse cx='79' cy='15.0' rx='2.9' ry='4.2' fill='%23ffd66b'%3E%3Canimate attributeName='opacity' values='1;.45;1' dur='2.65s' begin='1.5s' repeatCount='indefinite'/%3E%3C/ellipse%3E%3C/g%3E%3C/svg%3E") 0 0/90px 30px repeat-x; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .active-chat-footer::before, html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .ruang-composer::before { top: -15px; height: 16px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 16'%3E%3Cpath d='M0 16V9C8 3 16 3 24 9S40 14 48 8S60 4 64 9V16Z' fill='%23cfe5ff' stroke='%238fbfe8' stroke-width='1.2'/%3E%3C/svg%3E") 0 0/64px 16px repeat-x; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .active-chat-header, html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .ruang-header { border-bottom: 0 !important; box-shadow: 0 6px 22px rgba(80, 150, 230, .25); }
+/* garis bercahaya: tiap kartu/bubble punya warna cahaya sendiri */
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-bubble.kirim { border-color: #ffd66b !important; box-shadow: 0 0 12px rgba(255, 214, 107, .45) !important; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-bubble.terima { border-color: #6be0ff !important; box-shadow: 0 0 12px rgba(107, 224, 255, .4) !important; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-card:nth-child(4n+1) { border-color: #ff8fa6; box-shadow: 0 0 10px rgba(255, 143, 166, .4); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-card:nth-child(4n+2) { border-color: #6be0ff; box-shadow: 0 0 10px rgba(107, 224, 255, .4); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-card:nth-child(4n+3) { border-color: #ffd66b; box-shadow: 0 0 10px rgba(255, 214, 107, .4); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-card:nth-child(4n+4) { border-color: #8cff9e; box-shadow: 0 0 10px rgba(140, 255, 158, .35); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-input-field:focus { box-shadow: 0 0 14px rgba(143, 211, 255, .7); }
+
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .ruang-channel-row,
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .rail-btn,
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .rail-nav .tab,
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .ruang-icon { transition: transform .22s cubic-bezier(.3, 1.6, .5, 1), background .2s, box-shadow .2s; }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .ruang-channel-row:hover { transform: translateX(4px) rotate(-.4deg); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .rail-btn:hover,
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .rail-nav .tab:hover { transform: translateY(-2px) scale(1.06); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .ruang-icon:hover { transform: translateY(-2px) rotate(-5deg); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-bubble { transition: transform .2s cubic-bezier(.3, 1.6, .5, 1); }
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .chat-bubble:hover { transform: translateY(-1px) scale(1.01); }
+@media (prefers-reduced-motion: reduce), (hover: none) {
+  html[data-theme="winterpastelnight"] .ruang-channel-row:hover, html[data-theme="winterpastelnight"] .chat-bubble:hover,
+  html[data-theme="winterpastelnight"] .rail-btn:hover, html[data-theme="winterpastelnight"] .ruang-icon:hover { transform: none; }
+}
+
+
+/* dekorasi latar: kepingan salju (menggantikan bintang/hati Pastel Party) */
+html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .active-chat-room::before, html[data-theme="winterpastelnight"]:not([data-hiasan="polos"]) .ruang-channel::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cpath d='M18.0 34.0L42.0 34.0M24.0 23.6L36.0 44.4M36.0 23.6L24.0 44.4' stroke='%238fd3ff' stroke-width='1.8' stroke-linecap='round' fill='none'/%3E%3Cpath d='M114.0 22.0L130.0 22.0M118.0 15.1L126.0 28.9M126.0 15.1L118.0 28.9' stroke='%238fd3ff' stroke-width='1.5' stroke-linecap='round' fill='none'/%3E%3Cpath d='M136.0 98.0L164.0 98.0M143.0 85.9L157.0 110.1M157.0 85.9L143.0 110.1' stroke='%238fd3ff' stroke-width='1.8' stroke-linecap='round' fill='none'/%3E%3Cpath d='M57.0 120.0L75.0 120.0M61.5 112.2L70.5 127.8M70.5 112.2L61.5 127.8' stroke='%238fd3ff' stroke-width='1.5' stroke-linecap='round' fill='none'/%3E%3Cpath d='M13.0 150.0L27.0 150.0M16.5 143.9L23.5 156.1M23.5 143.9L16.5 156.1' stroke='%238fd3ff' stroke-width='1.4' stroke-linecap='round' fill='none'/%3E%3Cpath d='M94.0 168.0L106.0 168.0M97.0 162.8L103.0 173.2M103.0 162.8L97.0 173.2' stroke='%238fd3ff' stroke-width='1.2' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='78' cy='50' r='2.2' fill='%23cfe8ff'/%3E%3Ccircle cx='168' cy='48' r='1.8' fill='%23cfe8ff'/%3E%3Ccircle cx='104' cy='92' r='2' fill='%23cfe8ff'/%3E%3Ccircle cx='40' cy='92' r='1.8' fill='%23cfe8ff'/%3E%3Ccircle cx='140' cy='150' r='2.2' fill='%23cfe8ff'/%3E%3Ccircle cx='60' cy='170' r='1.6' fill='%23cfe8ff'/%3E%3C/svg%3E") 0 0/180px 180px repeat; opacity: 0.35; }
+
+html[data-theme="winterpastelnight"] .grup-pesan-pengirim { filter: brightness(2.3) saturate(.85); }

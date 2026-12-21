@@ -1357,6 +1357,183 @@ html[data-theme="pastelparty"] {
     --rail-bg: #fff3fa;
 }
 
+/* ---------- Cocoa: cokelat panas dan marshmallow ---------- */
+html[data-theme="cocoa"] {
+    --bg: #f6ebe1;
+    --kotak: #fffaf5;
+    --teks: #3a2418;
+    --abu: #8a6a58;
+    --garis: #e6d2c1;
+
+    --hijau: #b9805a;
+    --hijau-tua: #9c6644;
+    --warna-utama: #b9805a;
+    --warna-utama-hover: #9c6644;
+    --warna-tipis: #f0dccb;
+    --aksen-teks: #7a4a2c;
+
+    --bg-putih: #fffaf5;
+    --bg-abu-terang: #f6ebe1;
+    --bg-abu-input: #efdfd1;
+
+    --teks-gelap: #3a2418;
+    --teks-redup: #8a6a58;
+    --teks-di-utama: #fff8f1;
+    --teks-kontras: #fff8f1;
+    --teks-header: #fff8f1;
+    --header-bg: #b9805a;
+
+    --bub-kirim: #ecd0b8;
+    --bub-terima: #fffaf5;
+    --teks-bubble: #3a2418;
+
+    --border-warna: #e6d2c1;
+    --bg-chat: #f2e3d4;
+    --notif-bg: #3a2418;
+    --overlay: rgba(58, 36, 24, 0.5);
+}
+
+/* ---------- Winter Pastel: biru es pastel ---------- */
+html[data-theme="winterpastel"] {
+    --bg: #f3f8ff;
+    --kotak: #ffffff;
+    --teks: #1f3555;
+    --abu: #6b86a8;
+    --garis: #d3e3f6;
+
+    --hijau: #9cc4f2;
+    --hijau-tua: #7aa9e2;
+    --warna-utama: #9cc4f2;
+    --warna-utama-hover: #7aa9e2;
+    --warna-tipis: #dcebfb;
+    --aksen-teks: #2f6bb8;
+
+    --bg-putih: #ffffff;
+    --bg-abu-terang: #f3f8ff;
+    --bg-abu-input: #e6f0fc;
+
+    --teks-gelap: #1f3555;
+    --teks-redup: #6b86a8;
+    --teks-di-utama: #12294a;
+    --teks-kontras: #12294a;
+    --teks-header: #12294a;
+    --header-bg: #9cc4f2;
+
+    --bub-kirim: #d3e6fb;
+    --bub-terima: #ffffff;
+    --teks-bubble: #1f3555;
+
+    --border-warna: #d3e3f6;
+    --bg-chat: #f7fbff;
+    --notif-bg: #1f3555;
+    --overlay: rgba(31, 53, 85, 0.45);
+
+    --grad-header: linear-gradient(110deg, #bfdcff 0%, #cdd8ff 55%, #d8f0f7 100%);
+    --grad-latar: linear-gradient(180deg, #f3f8ff, #eaf3ff);
+    --bg-chat-gambar: linear-gradient(rgba(120, 170, 230, 0.16) 1px, transparent 1px), linear-gradient(90deg, rgba(120, 170, 230, 0.16) 1px, transparent 1px), linear-gradient(#f7fbff, #f7fbff);
+    --bg-chat-ukuran: 24px 24px, 24px 24px, auto;
+}
+
+/* ---------- Winter Pastel Night: malam bersalju, lampu natal ---------- */
+html[data-theme="winterpastelnight"] {
+    --bg: #0e1730;
+    --kotak: #16213f;
+    --teks: #eaf3ff;
+    --abu: #93a9cf;
+    --garis: #263760;
+
+    --hijau: #8fd3ff;
+    --hijau-tua: #66bdf2;
+    --warna-utama: #8fd3ff;
+    --warna-utama-hover: #66bdf2;
+    --warna-tipis: #22335c;
+    --aksen-teks: #b6e4ff;
+
+    --bg-putih: #16213f;
+    --bg-abu-terang: #0e1730;
+    --bg-abu-input: #0c1329;
+
+    --teks-gelap: #eaf3ff;
+    --teks-redup: #93a9cf;
+    --teks-di-utama: #0a1428;
+    --teks-kontras: #eaf3ff;
+    --teks-header: #eaf3ff;
+    --header-bg: #1f2f5c;
+
+    --bub-kirim: #27498a;
+    --bub-terima: #1d2a4d;
+    --teks-bubble: #eaf3ff;
+
+    --border-warna: #263760;
+    --bg-chat: #0e1730;
+    --notif-bg: #1f2f5c;
+    --overlay: rgba(4, 8, 20, 0.68);
+
+    --grad-header: linear-gradient(110deg, #1f2f5c 0%, #2a3d78 55%, #1f4a7a 100%);
+    --grad-latar: linear-gradient(180deg, #0e1730, #131f40);
+    --bg-chat-gambar: linear-gradient(rgba(143, 211, 255, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(143, 211, 255, 0.07) 1px, transparent 1px), linear-gradient(#0e1730, #0e1730);
+    --bg-chat-ukuran: 24px 24px, 24px 24px, auto;
+
+    --merah: #ff8aa0;
+    --merah-tipis: #402038;
+    --bg-hover-merah: #402038;
+    --bayangan-dropdown: 0 10px 30px rgba(0, 0, 0, 0.5);
+    --bayangan-card: 0 1px 3px rgba(0, 0, 0, 0.4);
+    --bayangan-profil: 0 4px 14px rgba(0, 0, 0, 0.45);
+    --bayangan-hover-profil: 0 6px 16px rgba(0, 0, 0, 0.5);
+    --rail-bg: #121d3a;
+}
+
+/* ---------- Pastel Party Dark: ungu malam ---------- */
+html[data-theme="pastelpartydark"] {
+    --bg: #1b1430;
+    --kotak: #261d40;
+    --teks: #f1e9ff;
+    --abu: #b3a3d1;
+    --garis: #3a2d5c;
+
+    --hijau: #b58be6;
+    --hijau-tua: #9a6fd6;
+    --warna-utama: #b58be6;
+    --warna-utama-hover: #9a6fd6;
+    --warna-tipis: #3a2d5c;
+    --aksen-teks: #d9c2ff;
+
+    --bg-putih: #261d40;
+    --bg-abu-terang: #1b1430;
+    --bg-abu-input: #1a1330;
+
+    --teks-gelap: #f1e9ff;
+    --teks-redup: #b3a3d1;
+    --teks-di-utama: #1b1430;
+    --teks-kontras: #f1e9ff;
+    --teks-header: #f1e9ff;
+    --header-bg: #3a2760;
+
+    --bub-kirim: #5b4299;
+    --bub-terima: #2d2347;
+    --teks-bubble: #f1e9ff;
+
+    --border-warna: #3a2d5c;
+    --bg-chat: #1b1430;
+    --notif-bg: #3a2760;
+    --overlay: rgba(10, 6, 24, 0.65);
+
+    --grad-header: linear-gradient(110deg, #6a2f58 0%, #4a3590 55%, #2d4a7c 100%);
+    --grad-latar: linear-gradient(180deg, #1b1430, #221a3d);
+    --bg-chat-gambar: linear-gradient(rgba(255, 150, 190, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(130, 190, 250, 0.08) 1px, transparent 1px), linear-gradient(rgba(180, 150, 240, 0.14) 1px, transparent 1px), linear-gradient(90deg, rgba(180, 150, 240, 0.14) 1px, transparent 1px), linear-gradient(#1b1430, #1b1430);
+    --bg-chat-ukuran: 24px 24px, 24px 24px, 96px 96px, 96px 96px, auto;
+
+    --merah: #ff7a92;
+    --merah-tipis: #4a2338;
+    --bg-hover-merah: #4a2338;
+    --bayangan-dropdown: 0 10px 30px rgba(0, 0, 0, 0.45);
+    --bayangan-card: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --bayangan-profil: 0 4px 14px rgba(0, 0, 0, 0.4);
+    --bayangan-hover-profil: 0 6px 16px rgba(0, 0, 0, 0.45);
+    --rail-bg: #221a3d;
+}
+
 /* ---------- Aurora: latar bergerak (diatur lewat data-gerak di <html>) ---------- */
 @keyframes aurora-geser {
     0%   { background-position: 0% 0%; }

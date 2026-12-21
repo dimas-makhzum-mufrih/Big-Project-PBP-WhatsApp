@@ -3324,3 +3324,8 @@ html[data-theme="dark"] .grup-info-panel .grup-admin-badge {
 .grup-aksi-utama:hover { background: var(--warna-utama-hover, #155e75); }
 .grup-aksi-kedua { border: 1px solid var(--warna-utama, #0891b2); background: transparent; color: var(--warna-utama, #0891b2); }
 .grup-aksi-kedua:hover { background: color-mix(in srgb, var(--warna-utama, #0891b2) 12%, transparent); }
+
+/* Status mengetik di header grup (semua tema) */
+.ruang-ketik-header { margin: 0; font-size: .8rem; color: var(--teks-redup, inherit); font-style: italic; }
+.ruang-heading:has(.ruang-ketik-header:not([hidden])) #ruang-subjudul { display: none; }
+.ruang-channel.ruang-memuat .ruang-messages { opacity: .45; transition: opacity .15s; pointer-events: none; }

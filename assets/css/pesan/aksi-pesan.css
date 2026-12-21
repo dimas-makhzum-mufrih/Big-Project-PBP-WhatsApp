@@ -378,3 +378,20 @@ html[data-theme="gameboy"] .rx-detail-avatar { background: #0f380f; color: #9bbc
 .ap-info-bagian + .ap-info-bagian { margin-top: 14px; }
 .ap-info-judul { margin: 0 0 4px; font-size: .86rem; font-weight: 700; color: var(--teks-redup); }
 .ap-info-isi .rx-detail-baris { padding-left: 0; padding-right: 0; }
+
+/* Pesan yang sudah dihapus tidak bisa diseleksi/disalin */
+.chat-bubble.pesan-dihapus { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+
+/* pemicu menu ditaruh di sudut luar gelembung supaya tidak menutupi teks */
+.chat-bubble .ap-pemicu { top: -9px; right: -7px; width: 22px; height: 22px; border-radius: 50%; box-shadow: 0 1px 4px rgba(0, 0, 0, .25); }
+.chat-bubble .ap-pemicu .ap-ikon { width: 14px; height: 14px; }
+@media (max-width: 700px), (hover: none) { .chat-bubble .ap-pemicu { top: -6px; right: -4px; } }
+/* ditaruh di samping gelembung (sisi dalam), bukan di atas teks */
+.chat-bubble.kirim .ap-pemicu { top: 50%; right: auto; left: -28px; transform: translateY(-50%) scale(.92); }
+.chat-bubble.terima .ap-pemicu { top: 50%; left: auto; right: -28px; transform: translateY(-50%) scale(.92); }
+.chat-bubble.kirim:hover .ap-pemicu, .chat-bubble.terima:hover .ap-pemicu,
+.chat-bubble .ap-pemicu:focus-visible, .chat-bubble .ap-pemicu[aria-expanded="true"], .chat-bubble.ap-bubble-aktif .ap-pemicu { transform: translateY(-50%); }
+/* kotak sentuh 28px tanpa celah ke gelembung; lingkaran terlihat 22px */
+.chat-bubble.kirim .ap-pemicu, .chat-bubble.terima .ap-pemicu { width: 28px; height: 28px; padding: 3px; border-radius: 50%; background-clip: content-box; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; background-color: transparent; }
+.chat-bubble.kirim .ap-pemicu::before, .chat-bubble.terima .ap-pemicu::before { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: color-mix(in srgb, var(--bg-putih) 85%, transparent); box-shadow: 0 1px 4px rgba(0, 0, 0, .25); z-index: -1; }
+.chat-bubble .ap-pemicu .ap-ikon { position: relative; }
