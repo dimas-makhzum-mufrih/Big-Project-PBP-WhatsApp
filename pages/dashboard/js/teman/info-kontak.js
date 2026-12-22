@@ -103,7 +103,14 @@ function bukaGaleriInfo(induk, id, tutup, tabAwal) {
         tab.querySelectorAll('button').forEach(b => b.classList.toggle('aktif', b.dataset.tab === nama));
         isi.replaceChildren();
         if (nama === 'media') {
-            if (!foto.length) { isi.appendChild(elInfo('p', 'info-kosong', 'Belum ada foto yang dibagikan.')); return; }
+            if (window.NgumpulSurat && NgumpulSurat.selesai()) {
+                const sr = elInfo('button', 'info-surat-item');
+                sr.type = 'button';
+                sr.innerHTML = '<b>\u2709 Surat credits</b><small>Winter Letter \u00b7 ketuk untuk membuka lagi</small>';
+                sr.addEventListener('click', () => { tutup(); NgumpulSurat.buka(null); });
+                isi.appendChild(sr);
+            }
+            if (!foto.length) { if (!isi.children.length) isi.appendChild(elInfo('p', 'info-kosong', 'Belum ada foto yang dibagikan.')); return; }
             const grid = elInfo('div', 'info-foto info-foto-besar');
             foto.slice().reverse().forEach(p => {
                 const sel = elInfo('button', 'info-foto-item');
@@ -447,9 +454,9 @@ function perkayaInfoKontak(dialog, id, remote) {
     }
     if (!diri && NgumpulTeman.get(id)) {
         const aksi = [
-            ['i-chat', 'Chat', () => { tutup(); document.dispatchEvent(new CustomEvent('ngumpul:buka-chat', { detail: { idLawan: id } })); }],
-            ['i-phone', 'Suara', () => { tutup(); panggil(id, false); }],
-            ['i-video', 'Video', () => { tutup(); panggil(id, true); }]
+            ['i-tile-chat', 'Chat', () => { tutup(); document.dispatchEvent(new CustomEvent('ngumpul:buka-chat', { detail: { idLawan: id } })); }],
+            ['i-tile-phone', 'Suara', () => { tutup(); panggil(id, false); }],
+            ['i-tile-video', 'Video', () => { tutup(); panggil(id, true); }]
         ];
         const baris = barisAksiCepat(aksi);
         identitas.after(baris);
@@ -495,8 +502,8 @@ function perkayaPanelInfoPengguna(id) {
         isi.querySelectorAll('.info-tambahan, .info-aksi-baris').forEach(n => n.remove());
         const akhir = isi.querySelector('.contact-info-actions');
         akhir.before(barisAksiCepat([
-            ['i-phone', 'Suara', () => panggil(id, false)],
-            ['i-video', 'Video', () => panggil(id, true)],
+            ['i-tile-phone', 'Suara', () => panggil(id, false)],
+            ['i-tile-video', 'Video', () => panggil(id, true)],
             ['i-search-garis', 'Cari', () => { tutup(); aturPencarianPesanTerbuka(true, true, true); }]
         ]));
         bangunInfoWa(isi, id, { induk: panel, tutup, masihAktif, remote });

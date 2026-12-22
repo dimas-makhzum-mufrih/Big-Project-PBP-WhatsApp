@@ -183,3 +183,29 @@ html:is([data-theme="pastelparty"], [data-theme="pastelpartydark"], [data-theme=
 #dialog-info-kontak .info-daftar-baris { align-items: baseline; }
 #dialog-info-kontak .info-bahaya { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0; border: 0; background: none; }
 #dialog-info-kontak .info-bahaya .info-blokir { width: auto; margin: 0; padding: 11px 8px; font-size: .86rem; }
+
+/* ===== Info profil v2: kepala terpusat, ubin aksi berikon bulat, kartu lebih lega ===== */
+#dialog-info-kontak { --ip-aksen: var(--warna-utama, #0891b2); }
+#dialog-info-kontak .detail-panel-content { padding-bottom: 36px; }
+#dialog-info-kontak .info-aksi-baris { margin: 18px 18px 0; gap: 12px; }
+#dialog-info-kontak .info-aksi { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 6px 12px; border: 1px solid var(--border-warna); border-radius: 18px; background: var(--bg-putih); box-shadow: 0 6px 16px -12px rgba(0,0,0,.3); transition: transform .18s, box-shadow .18s; font-weight: 600; }
+#dialog-info-kontak .info-aksi:hover { transform: translateY(-2px); box-shadow: 0 12px 22px -12px rgba(0,0,0,.35); }
+#dialog-info-kontak .info-aksi > svg:first-child, #dialog-info-kontak .info-aksi > i:first-child, #dialog-info-kontak .info-aksi > .info-aksi-ikon { box-sizing: content-box; width: 20px; height: 20px; padding: 10px; border-radius: 50%; background: color-mix(in srgb, var(--ip-aksen) 14%, transparent); }
+#dialog-info-kontak .info-nama-aksi { display: flex; justify-content: center; margin: 12px 18px 0; }
+#dialog-info-kontak .info-nama-aksi button { flex: 0 0 auto; border: 1px dashed color-mix(in srgb, var(--ip-aksen) 50%, transparent); border-radius: 999px; padding: 8px 18px; background: transparent; color: var(--ip-aksen); font-weight: 600; font-size: .86rem; }
+#dialog-info-kontak .info-nama-aksi button:hover { background: color-mix(in srgb, var(--ip-aksen) 10%, transparent); }
+#dialog-info-kontak .info-nama-aksi .info-form-panggilan { flex: 1; }
+#dialog-info-kontak .detail-section, #dialog-info-kontak .info-tambahan { margin: 14px 18px 0; padding: 16px 18px; border: 1px solid var(--border-warna); border-radius: 20px; box-shadow: 0 8px 20px -16px rgba(0,0,0,.35); }
+#dialog-info-kontak .detail-section > h3, #dialog-info-kontak .info-tambahan > h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; }
+#dialog-info-kontak .detail-section > h3::before, #dialog-info-kontak .info-tambahan > h3::before { content: ""; width: 4px; height: 14px; border-radius: 4px; background: var(--ip-aksen); }
+#dialog-info-kontak .info-tanpa-judul { padding: 8px 10px; }
+#dialog-info-kontak .detail-description { line-height: 1.5; color: var(--teks-redup); margin: 0; }
+#dialog-info-kontak .info-set > *, #dialog-info-kontak .info-daftar-baris { border-radius: 12px; transition: background .15s; }
+#dialog-info-kontak .info-set > button:hover { background: color-mix(in srgb, var(--ip-aksen) 8%, transparent); }
+#dialog-info-kontak .info-bahaya { margin: 18px 18px 0; gap: 12px; }
+#dialog-info-kontak .info-bahaya .info-blokir { border-radius: 14px; border: 1px solid rgba(220, 53, 69, .45); background: rgba(220, 53, 69, .06); color: #d6293a; font-weight: 600; padding: 12px 8px; }
+#dialog-info-kontak .info-bahaya .info-blokir:hover { background: rgba(220, 53, 69, .14); }
+#dialog-info-kontak .info-tambahan.info-tanpa-judul > h3 { display: none; }
+
+.info-surat-item { display:flex; flex-direction:column; gap:2px; width:100%; text-align:left; padding:12px 14px; margin-bottom:12px; border:1px solid #f3b8d2; border-radius:14px; background:linear-gradient(135deg,#fff6fb,#f3e8ff); color:#6b3f5a; cursor:pointer; font:inherit; }
+.info-surat-item small { opacity:.75; }
