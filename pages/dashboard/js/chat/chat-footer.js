@@ -362,7 +362,7 @@ async function kirimPesanAktif() {
         inputTeksKirim.value = '';
         simpanDrafChat(peer, '', null);
         perbaruiTombolKirim();
-        NgumpulSurat.buka();
+        NgumpulSurat.kirim();
         return;
     }
     mengirimTeksDM = true;

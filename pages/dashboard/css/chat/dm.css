@@ -78,7 +78,8 @@ a.dm-content { color: inherit; font-weight: 600; text-decoration: underline; }
     #panel-chat-aktif .active-chat-header { gap: 4px; padding-inline: 8px; }
     #panel-chat-aktif .message-search-toggle { width: 44px; height: 44px; }
     #btn-kembali-chat-pribadi { min-width: 44px; min-height: 44px; }
-    #panel-chat-aktif #avatar-header-kanan { width: 36px; height: 36px; }
+    #panel-chat-aktif #avatar-header-kanan { width: 40px !important; height: 40px !important; min-width: 40px; flex: none; aspect-ratio: 1 / 1; border-radius: 50%; }
+    #panel-chat-aktif .chat-contact-trigger { width: auto; padding: 0 2px; }
 }
 
 @media (max-width: 350px) {

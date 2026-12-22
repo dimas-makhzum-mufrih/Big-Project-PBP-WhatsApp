@@ -595,6 +595,24 @@
         var hasil = baris.map(function (x) { return semua ? x.replace(/^>\s/, "") : (/^>\s/.test(x) ? x : "> " + x); }).join("\n");
         setTeks(input, v.slice(0, mulai) + hasil + v.slice(akhir), mulai, mulai + hasil.length);
     }
+    // daftar: awali tiap baris terpilih dengan "- " atau "1. " (tekan lagi untuk melepas)
+    function alihDaftar(input, jenis) {
+        var v = input.value, a = input.selectionStart, b = input.selectionEnd;
+        var mulai = v.lastIndexOf("\n", a - 1) + 1, akhir = v.indexOf("\n", b);
+        if (akhir < 0) akhir = v.length;
+        var baris = v.slice(mulai, akhir).split("\n");
+        var re = jenis === "num" ? /^\s{0,3}\d{1,3}[.)]\s+/ : /^\s{0,3}[-\u2022]\s+/;
+        var lepas = baris.every(function (x) { return !x.trim() || re.test(x); }) && baris.some(function (x) { return re.test(x); });
+        var n = 0;
+        var hasil = baris.map(function (x) {
+            if (lepas) return x.replace(re, "");
+            if (!x.trim()) return x;
+            x = x.replace(/^\s{0,3}([-\u2022]|\d{1,3}[.)])\s+/, "");
+            n++;
+            return (jenis === "num" ? n + ". " : "- ") + x;
+        }).join("\n");
+        setTeks(input, v.slice(0, mulai) + hasil + v.slice(akhir), mulai, mulai + hasil.length);
+    }
     function sisipkan(input, awal, akhir) {   // dipertahankan untuk kompatibilitas
         var a = input.selectionStart, b = input.selectionEnd, v = input.value, pilih = v.slice(a, b);
         if (akhir == null) setTeks(input, v.slice(0, a) + awal + v.slice(b), a + awal.length, a + awal.length);
@@ -654,15 +672,17 @@
         [["B", "Tebal (Ctrl+B)", "b", "fx-btn-b"], ["I", "Miring (Ctrl+I)", "i", "fx-btn-i"], ["U", "Garis bawah (Ctrl+U)", "u", "fx-btn-u"],
          ["S", "Coret (Ctrl+Shift+X)", "s", "fx-btn-s"], ["Beku", "Bekukan teks (pecah dengan klik)", "sp", "fx-btn-sp"],
          ["</>", "Kode", "k", "fx-btn-k"], ["Blok", "Baris kode (awali dengan >)", "blok", ""],
+         ["\u2022 Daftar", "Daftar berpoin (tiap baris diawali -)", "daftar", ""], ["1. Daftar", "Daftar bernomor (1. 2. 3.)", "num", ""],
          ["Glitch", "Teks glitch: huruf berganti-ganti acak", "#?", "fx-btn-g"], ["Pelangi", "Teks pelangi bergerak", "#%", "fx-btn-p"]
         ].forEach(function (d) {
             var b = el("button", "fx-btn " + d[3], d[0]);
             b.type = "button"; b.title = d[1]; b.setAttribute("aria-label", d[1]); b.setAttribute("aria-pressed", "false");
-            if (d[2] !== "blok") b.dataset.gaya = d[2];
+            if (d[2] !== "blok" && d[2] !== "daftar" && d[2] !== "num") b.dataset.gaya = d[2];
             b.addEventListener("mousedown", function (e) { e.preventDefault(); });
             b.addEventListener("click", function () {
                 if (!inputAktif) return;
                 if (d[2] === "blok") alihBaris(inputAktif);
+                else if (d[2] === "daftar" || d[2] === "num") alihDaftar(inputAktif, d[2]);
                 else if (d[2].charAt(0) === "#") alihSimbol(inputAktif, d[2].slice(1));
                 else alihGaya(inputAktif, d[2]);
                 segarkanStatus();
