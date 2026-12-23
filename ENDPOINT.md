@@ -13,7 +13,7 @@
 
 ## Mulai cepat
 
-Gunakan `http://localhost:3000` saat menjalankan server lokal, atau `https://api.afadhili.my.id` untuk API publik. Endpoint WebSocket memakai `ws://localhost:3000` atau `wss://api.afadhili.my.id`.
+Gunakan `http://localhost:3000` saat menjalankan server lokal, atau `https://api.greskit.id` untuk API publik. Endpoint WebSocket memakai `ws://localhost:3000` atau `wss://api.greskit.id`.
 
 Buka [Scalar API Reference](http://localhost:3000/docs) untuk mencoba endpoint HTTP, atau impor [spesifikasi OpenAPI](http://localhost:3000/openapi) ke klien API. Untuk endpoint yang memerlukan login, masukkan token sesi di bagian **Authentication** dengan skema **bearerAuth**, lalu buka **Test Request**.
 
