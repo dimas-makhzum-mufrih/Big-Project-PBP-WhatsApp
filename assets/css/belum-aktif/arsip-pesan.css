@@ -1,0 +1,124 @@
+/* Banner Arsip di Atas Daftar Chat */
+.wa-archive-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(134, 150, 160, 0.15);
+  transition: background 0.2s;
+}
+
+.wa-archive-banner:hover {
+  background-color: rgba(134, 150, 160, 0.1);
+}
+
+.wa-archive-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-weight: 500;
+  font-size: 15px;
+}
+
+.wa-archive-icon {
+  color: #00a884;
+  font-size: 18px;
+}
+
+.wa-archive-count {
+  color: #00a884;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Panel Geser Arsip */
+.wa-archive-panel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 360px;
+  max-width: 100%;
+  height: 100vh;
+  background-color: #111b21;
+  color: #e9edef;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(-100%);
+  transition: transform 0.25s ease-in-out;
+  box-shadow: 2px 0 12px rgba(0, 0, 0, 0.4);
+}
+
+.wa-archive-panel.active {
+  transform: translateX(0);
+}
+
+.wa-archive-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 20px;
+  background-color: #202c33;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.wa-archive-back {
+  background: none;
+  border: none;
+  color: #e9edef;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.wa-archive-body {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.wa-archived-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(134, 150, 160, 0.12);
+}
+
+.wa-archived-item:hover {
+  background-color: #202c33;
+}
+
+.wa-chat-info h4 {
+  margin: 0 0 4px 0;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.wa-chat-info p {
+  margin: 0;
+  font-size: 13px;
+  color: #8696a0;
+}
+
+.wa-btn-unarchive {
+  background-color: transparent;
+  border: 1px solid #00a884;
+  color: #00a884;
+  padding: 5px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.wa-btn-unarchive:hover {
+  background-color: #00a884;
+  color: #111b21;
+}
+
+.wa-archive-empty {
+  text-align: center;
+  color: #8696a0;
+  padding: 48px 24px;
+  font-size: 14px;
+}

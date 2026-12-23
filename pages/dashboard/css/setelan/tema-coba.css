@@ -1,0 +1,23 @@
+/* Lembar pratinjau tema premium (tema-coba.js). Warna dari variabel tema. */
+.tema-coba-latar { position: fixed; inset: 0; z-index: 7000; display: grid; place-items: center; padding: 16px; background: rgba(10, 14, 20, .55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.tema-coba-kartu { width: min(380px, 100%); max-height: 92vh; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 18px; background: var(--bg-putih); color: var(--teks-gelap); border: 1px solid var(--border-warna); box-shadow: 0 24px 60px rgba(0, 0, 0, .38); animation: tema-coba-masuk .18s ease-out; }
+@keyframes tema-coba-masuk { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+.tema-coba-kartu h3 { margin: 4px 0 0; font-size: 1.15rem; }
+.tema-coba-pack { margin: 0; font-size: .84rem; color: var(--teks-redup); }
+.tema-coba-ciri { display: flex; flex-wrap: wrap; gap: 6px; }
+.tema-coba-ciri span { padding: 3px 10px; border-radius: 999px; font-size: .74rem; background: var(--bg-abu-input); color: var(--teks-redup); text-transform: capitalize; }
+.tema-coba-ciri span.khas { background: var(--warna-tipis); color: var(--warna-utama); font-weight: 600; }
+.tema-coba-aksi { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+.tema-coba-tbl { min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--border-warna); background: transparent; color: var(--teks-gelap); font: inherit; font-size: .88rem; font-weight: 600; cursor: pointer; }
+.tema-coba-tbl:hover { background: var(--bg-abu-input); }
+.tema-coba-tbl.utama { background: var(--warna-utama); border-color: var(--warna-utama); color: var(--teks-kontras, #fff); }
+.tema-coba-tbl.utama:hover { filter: brightness(1.06); }
+.tema-coba-tbl:focus-visible { outline: 2px solid var(--warna-utama); outline-offset: 2px; }
+
+.tema-coba-kartu { width: min(760px, 100%); }
+.tema-coba-bingkai { position: relative; width: 100%; overflow: hidden; border-radius: 12px; border: 1px solid var(--border-warna); background: var(--bg-abu-input); box-shadow: 0 6px 18px rgba(0, 0, 0, .18); }
+.tema-coba-iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; pointer-events: none; background: transparent; }
+.tema-coba-label { position: absolute; right: 8px; bottom: 8px; padding: 2px 9px; border-radius: 999px; font-size: .7rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; background: rgba(0, 0, 0, .55); color: #fff; }
+.tema-coba-kepala { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
+.tema-coba-kepala h3 { margin: 0; }
+@media (prefers-reduced-motion: reduce) { .tema-coba-kartu { animation: none; } }
