@@ -3,9 +3,10 @@
  * Isi daftar kredit di bawah (LEADER, TIM, KONTRIBUTOR, TERIMA_KASIH). Leader paling atas. */
 (function () {
     'use strict';
-    var LEADER = { judul: 'Team Leader Project & Web', nama: ['Dimas Makhzum Mufrih'] };
+    var LEADER = { judul: 'Team Leader Project & Web', nama: ['Dimas Makhzum Mufrih',] };
     var TIM = [
-        { judul: "Leader", nama: ["Mohammad Dani Anwar", "Kevin Bayu Maulidi"] },
+        { judul: "Leader Destop", nama: ["Kevin Bayu Maulidi"] },
+        { judul: "Leader Mobile", nama: ["Mohammad Dani Anwar"] },
         { judul: "Team Backend", nama: ["Muhammad Ferdli Adiatma Pamungkas", "Ahmad Farrel Hamdan", "Ahmad Isnainil Fadhili", "Febry Wulandari"] },
         { judul: "Team Promotor", nama: ["Adinda Yunita Syahrani", "Aisyah Grisseeta Az Zahra"] },
         { judul: "Team Startup", nama: ["Winnie Nadya Pranesti", "Rohma Nur Hidayah", "Aisyatul Bariroh"] }
