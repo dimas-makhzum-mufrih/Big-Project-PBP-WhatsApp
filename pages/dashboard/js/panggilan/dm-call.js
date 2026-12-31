@@ -13,6 +13,28 @@ const NgumpulPanggilanDM = (() => {
     let unsupported = false;
     const dismissed = new Set();
 
+    function ikon(id) {
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('class', 'ikon');
+        svg.setAttribute('aria-hidden', 'true');
+        const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+        use.setAttribute('href', '#' + id);
+        svg.append(use);
+        return svg;
+    }
+
+    function tombolBulat(ikonId, label, aksi, kelas = '') {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'dm-call-btn ' + kelas;
+        button.setAttribute('aria-label', label);
+        const teks = document.createElement('span');
+        teks.textContent = label;
+        button.append(ikon(ikonId), teks);
+        button.addEventListener('click', () => aksi(button));
+        return button;
+    }
+
     const peerId = call => call.callerId === idMe ? call.recipientId : call.callerId;
     const target = id => getProfilChat(id).nama;
     const endpoint = call => path + '/' + encodeURIComponent(call.id);
@@ -44,20 +66,32 @@ const NgumpulPanggilanDM = (() => {
     }
 
     function show(call, autoJoin) {
+        const nama = target(peerId(call));
         const dialog = document.createElement('dialog');
-        dialog.className = 'dm-dialog';
+        dialog.className = 'dm-dialog dm-call-dialog';
+        const head = document.createElement('div');
+        head.className = 'dm-call-head';
+        const avatar = document.createElement('div');
+        avatar.className = 'dm-call-avatar';
+        avatar.setAttribute('aria-hidden', 'true');
+        avatar.textContent = (nama || '?').trim().charAt(0).toUpperCase();
         const heading = document.createElement('h2');
         heading.id = 'judul-panggilan-dm';
-        heading.textContent = (call.kind === 'video' ? 'Panggilan video' : 'Panggilan suara') + ' · ' + target(peerId(call));
+        heading.textContent = nama;
+        const jenis = document.createElement('p');
+        jenis.className = 'dm-call-jenis';
+        jenis.textContent = call.kind === 'video' ? 'Panggilan video' : 'Panggilan suara';
+        head.append(avatar, heading, jenis);
         dialog.setAttribute('aria-labelledby', heading.id);
         const status = document.createElement('p');
+        status.className = 'dm-call-status';
         status.setAttribute('role', 'status');
         const media = document.createElement('div');
         media.className = 'dm-call-media';
         const actions = document.createElement('div');
-        actions.className = 'dm-dialog-actions';
+        actions.className = 'dm-call-actions';
         const session = { call, dialog, status, media, actions, autoJoin };
-        dialog.append(heading, status, media, actions);
+        dialog.append(head, status, media, actions);
         dialog.addEventListener('cancel', event => { event.preventDefault(); });
         document.body.append(dialog);
         current = session;
@@ -82,11 +116,11 @@ const NgumpulPanggilanDM = (() => {
         if (call.status === 'ringing') {
             if (call.recipientId === idMe) {
                 updateStatus(session, 'Panggilan masuk');
-                actions.append(tombolDM('Terima', button => change(session, 'accept', button), 'dm-primary'),
-                    tombolDM('Tolak', button => change(session, 'decline', button), 'dm-hangup'));
+                actions.append(tombolBulat('i-phone', 'Tolak', button => change(session, 'decline', button), 'dm-hangup'),
+                    tombolBulat('i-phone', 'Terima', button => change(session, 'accept', button), 'dm-terima'));
             } else {
                 updateStatus(session, 'Menunggu jawaban…');
-                actions.append(tombolDM('Batalkan', button => change(session, 'end', button), 'dm-hangup'));
+                actions.append(tombolBulat('i-phone', 'Batalkan', button => change(session, 'end', button), 'dm-hangup'));
             }
             return;
         }
@@ -95,16 +129,17 @@ const NgumpulPanggilanDM = (() => {
             if (session.room) renderMediaControls(session);
         } else {
             if (!session.mediaError) updateStatus(session, 'Panggilan masih berlangsung.');
-            actions.append(tombolDM('Gabung', () => connect(session), 'dm-primary'));
+            actions.append(tombolBulat('i-phone', 'Gabung', () => connect(session), 'dm-terima'));
         }
-        actions.append(tombolDM('Akhiri panggilan', button => change(session, 'end', button), 'dm-hangup'));
+        actions.append(tombolBulat('i-phone', 'Akhiri', button => change(session, 'end', button), 'dm-hangup'));
     }
 
     function renderMediaControls(session) {
         const room = session.room;
         const participant = room.localParticipant;
-        const control = (label, off, property, toggle) => {
-            const button = tombolDM(label, async btn => {
+        const control = (nama, ikonAktif, ikonMati, property, toggle) => {
+            const aktif = participant[property];
+            const button = tombolBulat(aktif ? ikonAktif : ikonMati, nama, async btn => {
                 btn.disabled = true;
                 try {
                     await participant[toggle](!participant[property]);
@@ -113,18 +148,18 @@ const NgumpulPanggilanDM = (() => {
                     updateStatus(session, 'Perangkat atau izin media tidak tersedia.');
                     btn.disabled = false;
                 }
-            });
-            button.textContent = participant[property] ? off : label;
-            button.setAttribute('aria-pressed', String(participant[property]));
+            }, aktif ? 'dm-nyala' : 'dm-mati');
+            button.setAttribute('aria-pressed', String(aktif));
+            button.title = (aktif ? 'Matikan ' : 'Nyalakan ') + nama.toLowerCase();
             return button;
         };
         session.actions.append(
-            control('Nyalakan mikrofon', 'Bisukan mikrofon', 'isMicrophoneEnabled', 'setMicrophoneEnabled'),
-            control('Nyalakan kamera', 'Matikan kamera', 'isCameraEnabled', 'setCameraEnabled')
+            control('Mikrofon', 'i-mic', 'i-mic-off', 'isMicrophoneEnabled', 'setMicrophoneEnabled'),
+            control('Kamera', 'i-video', 'i-video-off', 'isCameraEnabled', 'setCameraEnabled')
         );
         if (navigator.mediaDevices?.getDisplayMedia)
-            session.actions.append(control('Bagikan layar', 'Hentikan berbagi layar', 'isScreenShareEnabled', 'setScreenShareEnabled'));
-        if (!room.canPlaybackAudio) session.actions.append(tombolDM('Aktifkan audio', () => room.startAudio().catch(() => {
+            session.actions.append(control('Layar', 'i-maximize', 'i-maximize', 'isScreenShareEnabled', 'setScreenShareEnabled'));
+        if (!room.canPlaybackAudio) session.actions.append(tombolBulat('i-speaker', 'Audio', () => room.startAudio().catch(() => {
             updateStatus(session, 'Audio belum diizinkan oleh browser.');
         })));
     }
@@ -138,9 +173,13 @@ const NgumpulPanggilanDM = (() => {
         renderCall(session);
         let signalEndpoint;
         try {
-            const [{ Room, RoomEvent }, access] = await Promise.all([
+            let batas;
+            const terlalu = new Promise((_, tolak) => {
+                batas = setTimeout(() => tolak(new Error('Koneksi media terlalu lama. Coba gabung lagi.')), 20000);
+            });
+            const [{ Room, RoomEvent }, access] = await Promise.race([Promise.all([
                 NgumpulLiveKit.load(), api(endpoint(session.call) + '/token', { method: 'POST', includeOrigin: true })
-            ]);
+            ]), terlalu]).finally(() => clearTimeout(batas));
             if (current !== session) return;
             signalEndpoint = NgumpulLiveKit.resolveEndpoint(access);
             const room = new Room({ adaptiveStream: true, dynacast: true });
@@ -283,7 +322,15 @@ const NgumpulPanggilanDM = (() => {
     }
 
     async function start(peer, video = false) {
-        if (!NgumpulTeman.get(peer) || operation) return;
+        if (!peer) return;
+        if (!NgumpulTeman.get(peer)) {
+            tampilToastTema('Panggilan hanya bisa ke teman. Tambahkan dulu sebagai teman.');
+            return;
+        }
+        if (operation) {
+            tampilToastTema('Tunggu sebentar, panggilan sedang diproses.');
+            return;
+        }
         if (current) {
             tampilToastTema('Selesaikan panggilan yang sedang berlangsung.');
             return;

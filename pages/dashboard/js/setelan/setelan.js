@@ -30,11 +30,12 @@ const PACK_BARU = [
         ]
     },
     {
-        id: 'elemen', judul: 'Elemen', ket: 'Hujan, laut, dan api \u00b7 3 tema',
+        id: 'elemen', judul: 'Elemen', ket: 'Hujan, laut, api, dan kembang api \u00b7 4 tema',
         tema: [
             ['rainy', 'Rainy Window', 'Kaca berembun, bisa diusap dengan kursor'],
             ['ocean', 'Deep Ocean', 'Gelembung, ubur-ubur, sinar dari permukaan'],
-            ['campfire', 'Campfire', 'Api unggun dan bara beterbangan']
+            ['campfire', 'Campfire', 'Api unggun dan bara beterbangan'],
+            ['midnightburst', 'Midnight Burst', 'Kembang api malam, ledakan warna di langit gelap']
         ]
     }
 ];

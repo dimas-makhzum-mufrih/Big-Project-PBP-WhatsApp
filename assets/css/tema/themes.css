@@ -4,7 +4,7 @@
      <link rel="stylesheet" href="../../assets/css/variables.css">
      <link rel="stylesheet" href="../../assets/css/themes.css">
 
-   Berisi: Skyscape, Cumulus (pack Celeste, ada fase day/night)
+   Berisi: Cerulean (id skyscape), Cumulus (pack Celeste, ada fase day/night)
            Cool Mint, Choco Mint, Wind Mint, Cold Mint (pack Mint)
    Terang & Gelap dasar tetap di variables.css.
 
@@ -27,8 +27,7 @@
 html[data-theme="chocomint"],
 html[data-theme="skyscape"][data-phase="night"],
 html[data-theme="cumulus"][data-phase="night"],
-html[data-theme="moonriver"],
-html[data-theme="reignaissance"],
+html[data-theme="midnightburst"],
 html[data-theme="sakurabloom"],
 html[data-theme="aurora"],
 html[data-theme="glacier"],
@@ -591,84 +590,6 @@ body {
    PACK SINGLE (tema mandiri, tidak termasuk pack mana pun)
    Ketiganya bernada gelap, dengan gradasi di header dan latar.
    ===================================================================== */
-
-/* ---------- Moon River: malam berbulan sabit, air kebiruan berkilau ---------- */
-html[data-theme="moonriver"] {
-    --bg: #030a14;
-    --kotak: #07192a;
-    --teks: #eaf8fb;
-    --abu: #86b4c2;
-    --garis: #0f3446;
-
-    --hijau: #2fd6e0;
-    --hijau-tua: #14a9b8;
-    --warna-utama: #2fd6e0;
-    --warna-utama-hover: #14a9b8;
-    --warna-tipis: #0b2c3b;
-    --aksen-teks: #5fe6ee;
-
-    --bg-putih: #07192a;
-    --bg-abu-terang: #030a14;
-    --bg-abu-input: #0c2436;
-
-    --teks-gelap: #eaf8fb;
-    --teks-redup: #86b4c2;
-    --teks-di-utama: #021a22;
-    --teks-kontras: #021a22;
-    --teks-header: #021a22;
-    --header-bg: #2fd6e0;
-
-    --bub-kirim: #0d5a6e;
-    --bub-terima: #07192a;
-    --teks-bubble: #eaf8fb;
-
-    --border-warna: #0f3446;
-    --bg-chat: #030a14;
-    --notif-bg: #01060c;
-
-    --grad-header: linear-gradient(110deg, #1fb8c8 0%, #4fe3e6 55%, #9ff7ee 100%);
-    --grad-latar: radial-gradient(ellipse 70% 45% at 85% -8%, rgba(214, 248, 255, 0.20), transparent 62%), radial-gradient(ellipse 80% 50% at 10% 108%, rgba(31, 184, 200, 0.22), transparent 60%), linear-gradient(180deg, #030a14 0%, #05202f 100%);
-    --bg-chat-gambar: radial-gradient(ellipse 60% 40% at 80% -5%, rgba(224, 250, 255, 0.24), transparent 60%), radial-gradient(ellipse 80% 45% at 15% 112%, rgba(47, 214, 224, 0.26), transparent 58%), linear-gradient(180deg, #030a14 0%, #06222f 100%);
-}
-
-/* ---------- Reignaissance: indigo, biru listrik, dan lavender ---------- */
-html[data-theme="reignaissance"] {
-    --bg: #0b0c33;
-    --kotak: #15174f;
-    --teks: #eef0ff;
-    --abu: #a9b0e8;
-    --garis: #2a2d7a;
-
-    --hijau: #86a8ff;
-    --hijau-tua: #5f82f0;
-    --warna-utama: #86a8ff;
-    --warna-utama-hover: #5f82f0;
-    --warna-tipis: #20246f;
-    --aksen-teks: #a9c0ff;
-
-    --bg-putih: #15174f;
-    --bg-abu-terang: #0b0c33;
-    --bg-abu-input: #1c1f63;
-
-    --teks-gelap: #eef0ff;
-    --teks-redup: #a9b0e8;
-    --teks-di-utama: #0a0b30;
-    --teks-kontras: #0a0b30;
-    --teks-header: #0a0b30;
-    --header-bg: #86a8ff;
-
-    --bub-kirim: #3b3fb5;
-    --bub-terima: #15174f;
-    --teks-bubble: #eef0ff;
-
-    --border-warna: #2a2d7a;
-    --bg-chat: #0b0c33;
-    --notif-bg: #070826;
-
-    --grad-header: linear-gradient(110deg, #6f8bff 0%, #9d8cff 50%, #7fd4ff 100%);
-    --grad-latar: radial-gradient(circle at 12% 8%, rgba(127, 212, 255, 0.22), transparent 46%), radial-gradient(circle at 92% 88%, rgba(157, 140, 255, 0.26), transparent 52%), linear-gradient(160deg, #0b0c33 0%, #171a6a 60%, #251d78 100%);
-    --bg-chat-gambar: radial-gradient(circle at 15% 10%, rgba(127, 212, 255, 0.28), transparent 45%), radial-gradient(circle at 90% 85%, rgba(157, 140, 255, 0.32), transparent 50%), linear-gradient(160deg, #0b0c33 0%, #1a1c6e 55%, #2a1f7e 100%);
-}
 
 /* ---------- Sakura Bloom: pink sakura di atas rose gelap ---------- */
 html[data-theme="sakurabloom"] {

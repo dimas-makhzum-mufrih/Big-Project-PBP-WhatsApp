@@ -1,0 +1,97 @@
+/* =====================================================================
+   MIDNIGHT BURST (zona: tema)
+   Tema gelap bertema kembang api: langit malam biru-ungu, aksen emas,
+   merah muda, dan sian. Latar hidup "kembangapi" dibuat di tema-efek.js.
+   ===================================================================== */
+
+html[data-theme="midnightburst"] {
+    --bg: #070a1f;
+    --kotak: #0e1236;
+    --teks: #f1efff;
+    --abu: #aaa6d6;
+    --garis: #241d5e;
+
+    --hijau: #ffc857;
+    --hijau-tua: #f0a92b;
+    --warna-utama: #ffc857;
+    --warna-utama-hover: #f0a92b;
+    --warna-tipis: #1a1650;
+    --aksen-teks: #ffd98a;
+
+    --bg-putih: #0e1236;
+    --bg-abu-terang: #070a1f;
+    --bg-abu-input: #151a47;
+
+    --teks-gelap: #f1efff;
+    --teks-redup: #aaa6d6;
+    --teks-di-utama: #1b1235;
+    --teks-kontras: #1b1235;
+    --teks-header: #1b1235;
+    --header-bg: #ffc857;
+
+    --bub-kirim: #5a2a8e;
+    --bub-terima: #0e1236;
+    --teks-bubble: #f1efff;
+
+    --border-warna: #241d5e;
+    --bg-chat: #070a1f;
+    --notif-bg: #04061a;
+
+    --grad-header: linear-gradient(110deg, #ff9f43 0%, #ffd166 48%, #ff7aa8 100%);
+    --grad-latar: radial-gradient(circle at 18% 12%, rgba(255, 93, 143, 0.16), transparent 42%), radial-gradient(circle at 86% 20%, rgba(94, 231, 255, 0.14), transparent 40%), linear-gradient(180deg, #070a1f 0%, #120c3d 100%);
+    --bg-chat-gambar: radial-gradient(circle at 20% 15%, rgba(255, 93, 143, 0.2), transparent 40%), radial-gradient(circle at 85% 25%, rgba(94, 231, 255, 0.16), transparent 38%), radial-gradient(ellipse 90% 30% at 50% 112%, rgba(255, 200, 87, 0.18), transparent 70%), linear-gradient(180deg, #070a1f 0%, #130d40 100%);
+}
+
+/* gaya ringan: bubble bercahaya */
+html[data-theme="midnightburst"]:not([data-hiasan="polos"]) .chat-bubble.kirim {
+    background: linear-gradient(135deg, #6a2fa3, #4a2a8e);
+    box-shadow: 0 0 14px rgba(255, 200, 87, 0.22);
+}
+html[data-theme="midnightburst"]:not([data-hiasan="polos"]) .chat-bubble.terima {
+    border: 1px solid rgba(255, 200, 87, 0.28);
+    box-shadow: 0 0 10px rgba(94, 231, 255, 0.12);
+}
+html[data-theme="midnightburst"] .latar-hidup[data-jenis="kembangapi"] { opacity: .95; }
+html[data-objek="sembunyi"] .latar-hidup[data-jenis="kembangapi"] canvas { display: none; }
+
+/* efek saat kirim: ledakan kecil di dekat tombol kirim */
+.efek-kirim .kapercik {
+    position: absolute;
+    left: var(--cx);
+    top: var(--cy);
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--c);
+    box-shadow: 0 0 8px 2px var(--c);
+    opacity: 0;
+    animation: mb-ledak 1.05s ease-out forwards;
+    animation-delay: var(--d, 0s);
+}
+@keyframes mb-ledak {
+    0% { opacity: 1; transform: translate(0, 0) scale(1.2) }
+    70% { opacity: .9 }
+    100% { opacity: 0; transform: translate(var(--dx), calc(var(--dy) + 26px)) scale(.3) }
+}
+@media (prefers-reduced-motion: reduce) {
+    .efek-kirim .kapercik { animation-duration: .01s }
+}
+
+/* Bintang berkelip dan cahaya kota di dasar langit */
+.latar-hidup[data-jenis="kembangapi"]::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .75;
+    background-image:
+        radial-gradient(1.2px 1.2px at 8% 14%, #fff, transparent), radial-gradient(1px 1px at 22% 38%, #ffe9a8, transparent),
+        radial-gradient(1.4px 1.4px at 35% 9%, #fff, transparent), radial-gradient(1px 1px at 47% 27%, #bfe9ff, transparent),
+        radial-gradient(1.2px 1.2px at 61% 12%, #fff, transparent), radial-gradient(1px 1px at 74% 33%, #ffd6ec, transparent),
+        radial-gradient(1.4px 1.4px at 86% 18%, #fff, transparent), radial-gradient(1px 1px at 93% 41%, #ffe9a8, transparent),
+        radial-gradient(1px 1px at 14% 58%, #fff, transparent), radial-gradient(1.2px 1.2px at 55% 52%, #bfe9ff, transparent),
+        radial-gradient(1px 1px at 80% 62%, #fff, transparent), radial-gradient(1px 1px at 29% 71%, #ffd6ec, transparent);
+    animation: mb-kerlip 4.5s ease-in-out infinite alternate;
+}
+.latar-hidup[data-jenis="kembangapi"]::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 28%; pointer-events: none;
+    background: linear-gradient(to top, rgba(255, 140, 80, .16), rgba(255, 90, 150, .06) 55%, transparent);
+}
+@keyframes mb-kerlip { from { opacity: .35; } to { opacity: .9; } }
+@media (prefers-reduced-motion: reduce) { .latar-hidup[data-jenis="kembangapi"]::before { animation: none; } }
