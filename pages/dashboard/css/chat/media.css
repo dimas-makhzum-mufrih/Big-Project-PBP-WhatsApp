@@ -791,3 +791,59 @@
     overflow: hidden;
     overflow: clip; /* clip = tidak bisa digeser sama sekali, bahkan lewat scrollIntoView/fokus */
 }
+
+/* Perapihan kirim media: thumbnail di atas, keterangan + tombol kirim satu baris */
+.media-preview-stage {
+    background: radial-gradient(circle at 50% 40%, var(--bg-putih), var(--bg-abu-terang) 70%);
+}
+
+.media-preview-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 10px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+}
+
+.media-thumb-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 640px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.media-thumb-row .media-thumb-strip {
+    justify-content: flex-start;
+}
+
+.media-thumb-row .media-add-more-btn {
+    width: 52px;
+    height: 52px;
+}
+
+.media-preview-footer .media-preview-caption-row {
+    padding: 0;
+    gap: 10px;
+    align-items: center;
+    max-width: 640px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.media-preview-footer .media-caption-input {
+    flex: 1;
+    max-width: none;
+    min-width: 0;
+}
+
+.media-preview-footer .media-send-fab {
+    width: 46px;
+    height: 46px;
+}
+
+@media (max-width: 700px) {
+    .media-preview-header {
+        padding: 0 12px;
+    }
+}

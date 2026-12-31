@@ -2908,6 +2908,10 @@
     hideMiddle();
     $("ruang-kembali").blur();
   };
+  window.NgumpulSebutan?.pasang(text, () => (group?.anggotaIds || [])
+    .filter((id) => id !== userAktif.id)
+    .map((id) => ({ id, nama: B.nama(id), username: D.member(id)?.username || NgumpulTeman.profilDari(id)?.username })));
+  pasangTrayTerjadwal($("ruang-composer"), () => (cid ? { scope: "channel", targetId: cid } : null));
   $("ruang-composer").onsubmit = (e) => {
     e.preventDefault();
     send().catch(error);
@@ -2946,9 +2950,9 @@
         })) },
       { label: "Lokasi", ikon: "fa-location-dot", warna: "#16a34a", aksi: tangani(() => bukaLokasiDM(null, send)) },
       { label: "Polling", ikon: "fa-square-poll-horizontal", warna: "#f59e0b", aksi: tangani(() => bukaPollingDM(null, send)) },
-      { label: "Jadwalkan", ikon: "fa-clock", warna: "#e0457b", aksi: tangani(() => jadwalkanPesan("channel", channelId, text.value.trim(), reply?.id,
-        () => toast("Pesan dijadwalkan."))) },
-      { label: "Terjadwal", ikon: "fa-calendar-check", warna: "#14b8a6", aksi: tangani(() => daftarJadwal("channel", channelId)) },
+      { label: "Rencana", ikon: "fa-calendar-check", warna: "#e0457b", aksi: tangani(() => bukaRencanaDM(null, send)) },
+      { label: "Pesan terjadwal", ikon: "fa-clock", warna: "#14b8a6", aksi: tangani(() => jadwalkanPesan("channel", channelId, text.value.trim(), reply?.id,
+        () => { text.value = ""; text.dispatchEvent(new Event("input")); toast("Pesan dijadwalkan."); })) },
     ]);
   };
   $("ruang-files").onchange = (e) => {

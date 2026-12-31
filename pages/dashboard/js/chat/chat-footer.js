@@ -289,8 +289,8 @@ function bukaMenuLampiranDM() {
         { label: 'Lokasi', ikon: 'fa-location-dot', warna: '#16a34a', aksi: lewatPanel('lokasi') },
         { label: 'Polling', ikon: 'fa-square-poll-horizontal', warna: '#f59e0b', aksi: lewatPanel('polling') },
         { label: 'Bagikan username', ikon: 'fa-user', warna: '#14b8a6', aksi: lewatPanel('kontak') },
-        { label: 'Jadwalkan', ikon: 'fa-clock', warna: '#e0457b', aksi: bila(jadwalDM) },
-        { label: 'Terjadwal', ikon: 'fa-calendar-check', warna: '#0d9488', aksi: bila(daftarJadwalDM) }
+        { label: 'Rencana', ikon: 'fa-calendar-check', warna: '#e0457b', aksi: bila(bukaRencanaDM) },
+        { label: 'Pesan terjadwal', ikon: 'fa-clock', warna: '#0d9488', aksi: bila(jadwalDM) }
     ].filter(item => item.aksi);
     NgumpulMenuLampiran.buka(btnLampir, daftar);
     return true;

@@ -1,0 +1,20 @@
+/* Daftar pilihan @sebutan di ruang grup */
+.sbt-popup {
+    position: absolute; left: 12px; right: 12px; bottom: calc(100% + 6px); z-index: 70; max-width: 380px; max-height: 320px; overflow-y: auto;
+    padding: 6px; border: 1px solid var(--border-warna); border-radius: 16px; background: var(--bg-putih); color: var(--teks-gelap);
+    box-shadow: 0 16px 40px rgba(10, 15, 30, .22); animation: sbt-masuk .14s ease-out both;
+}
+.sbt-judul { padding: 6px 10px 4px; font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--teks-redup); }
+.sbt-kosong { padding: 12px 10px; font-size: .88rem; color: var(--teks-redup); }
+.sbt-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px 10px; border: 0; border-radius: 11px; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.sbt-item.aktif { background: color-mix(in srgb, var(--warna-utama) 16%, transparent); }
+.sbt-foto { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--warna-utama); color: var(--teks-kontras, #fff); font-weight: 700; font-size: .9rem; }
+.sbt-teks { display: grid; min-width: 0; line-height: 1.25; }
+.sbt-teks strong { font-size: .92rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sbt-teks small { color: var(--teks-redup); }
+@keyframes sbt-masuk { from { opacity: 0; transform: translateY(6px); } }
+
+/* Pesan yang menyebut kamu: garis kuning di tepi bubble supaya mudah dikenali */
+.chat-bubble:has(.fx-mention-saya) { box-shadow: inset 4px 0 0 #ffb300; }
+/* Chat pribadi tidak punya sebutan: tampil sebagai teks biasa */
+#box-list-pesan .fx-mention { padding: 0; background: none; color: inherit; font-weight: inherit; box-shadow: none; }

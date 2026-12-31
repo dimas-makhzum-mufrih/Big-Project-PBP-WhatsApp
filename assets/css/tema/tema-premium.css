@@ -330,18 +330,11 @@ html[data-tone="dark"] {
     --pv-acc: #cfe23c;
 }
 
-.pv-moonriver {
-    --pv-bg: radial-gradient(circle at 82% 0%, rgba(224, 250, 255, 0.55), transparent 55%), linear-gradient(160deg, #030a14, #0a6a7e);
-    --pv-border: #0f3446;
-    --pv-line: #2a6f80;
-    --pv-acc: #4fe3e6;
-}
-
-.pv-reignaissance {
-    --pv-bg: linear-gradient(150deg, #0b0c33 0%, #3a3fd0 60%, #7fd4ff 100%);
-    --pv-border: #2a2d7a;
-    --pv-line: #8c97f0;
-    --pv-acc: #ffffff;
+.pv-midnightburst {
+    --pv-bg: radial-gradient(circle at 70% 30%, rgba(255, 200, 87, 0.55), transparent 32%), radial-gradient(circle at 28% 52%, rgba(255, 93, 143, 0.5), transparent 30%), linear-gradient(160deg, #070a1f, #1d1250);
+    --pv-border: #2a2468;
+    --pv-line: #6a54c8;
+    --pv-acc: #ffc857;
 }
 
 .pv-sakurabloom {

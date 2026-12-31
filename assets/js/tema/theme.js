@@ -27,7 +27,7 @@
     var TEMA = {
         light:     { nama: "Terang",     pack: "dasar",   tone: "light", genre: ["terang", "klasik"] },
         dark:      { nama: "Gelap",      pack: "dasar",   tone: "dark", genre: ["gelap", "klasik"] },
-        skyscape:  { nama: "Skyscape",   pack: "celeste", premium: true, sky: true, genre: ["langit", "siklus"] },
+        skyscape:  { nama: "Cerulean",   pack: "celeste", premium: true, sky: true, genre: ["langit", "siklus"] },
         cumulus:   { nama: "Cumulus",    pack: "celeste", premium: true, sky: true, genre: ["langit", "siklus"] },
         coolmint:  { nama: "Cool Mint",  pack: "mint",    premium: true, tone: "light", genre: ["segar", "terang"] },
         chocomint: { nama: "Choco Mint", pack: "mint",    premium: true, tone: "dark", genre: ["gelap", "manis"] },
@@ -38,8 +38,7 @@
         lime:      { nama: "Lime",       pack: "citrus",  premium: true, tone: "light", genre: ["segar", "alam"] },
         coldlime:  { nama: "Cold Lime",  pack: "citrus",  premium: true, tone: "light", genre: ["segar", "dingin"] },
         lemonlime: { nama: "Lemon Lime", pack: "citrus",  premium: true, tone: "light", genre: ["segar", "ceria"] },
-        moonriver:     { nama: "Moon River",    pack: "single", premium: true, tone: "dark", genre: ["gelap", "langit", "gradasi"] },
-        reignaissance: { nama: "Reignaissance", pack: "single", premium: true, tone: "dark", genre: ["gelap", "gradasi", "mewah"] },
+        midnightburst: { nama: "Midnight Burst", pack: "elemen", premium: true, tone: "dark", gaya: true, baru: true, css: "midnight-burst", latar: "kembangapi", efek: "kembangapi", genre: ["elemen", "gelap", "gradasi", "bergerak", "efek"] },
         sakurabloom:   { nama: "Sakura Bloom",  pack: "single", premium: true, tone: "dark", efek: "kelopak", genre: ["gelap", "manis", "bergerak", "efek"] },
         aurora: { nama: "Aurora Borealis", pack: "aurora", premium: true, tone: "dark", aurora: true, genre: ["gelap", "bergerak", "gradasi"] },
         glacier: { nama: "Glacier", pack: "aurora", premium: true, tone: "dark", aurora: true, genre: ["gelap", "dingin", "bergerak"] },
